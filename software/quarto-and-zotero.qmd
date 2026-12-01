@@ -8,7 +8,7 @@ abstract-title: "Information"
 # Quarto and Zotero (or any other reference manager)
 
 
-## Preface
+## Preface {.unnumbered}
 
 To include citations in your Quarto projects, you need one or two files, depending on whether you work with the source or visual editor and on the output format you render.
 
@@ -52,18 +52,20 @@ If you do not specify a `.csl` file, Quarto uses Pandoc's default citation style
 
 ## .bib file
 
-The `.bib` file contains the bibliographic information of your references and a single entry (here an article) looks like this:
+The `.bib` file contains the bibliographic information of your references and a single entry (here an article with the citation key `lundberg2021`) looks like this:
  
 ```bibtex
-@article{example,
-  author = {Doe, John},
-  title = {An Example Article},
-  journal = {Journal of Examples},
-  year = {2020},
-  volume = {1},
-  number = {1},
-  pages = {1-10},
-  doi = {10.1234/example.doi}
+@article{lundberg2021,
+  title = {What {{Is}} Your Estimand? {{Defining}} the Target Quantity Connects Statistical Evidence to Theory},
+  author = {Lundberg, Ian and Johnson, Rebecca and Stewart, Brandon M.},
+  date = {2021-06},
+  journaltitle = {American Sociological Review},
+  volume = {86},
+  number = {3},
+  pages = {532--565},
+  doi = {10.1177/00031224211004187},
+  url = {http://journals.sagepub.com/doi/10.1177/00031224211004187},
+  urldate = {2023-12-07}
 }
 ```
  

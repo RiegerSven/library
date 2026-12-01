@@ -3,22 +3,14 @@ title: "Setup a Project Environment"
 date: "2026-02-13"
 published-title: "Last updated on"
 abstract: |
-  This part gives an introduction in setting up a (partly) reproducible project environment using R and Quarto. What is not covered yet, but planned is the use of [Docker](https://www.docker.com) containers and pipeline tools (e.g., `targets` [package](https://books.ropensci.org/targets/)).
+  This part gives an introduction in setting up a robust and (partly) reproducible project environment using R.
 code-line-numbers: true
 ---
 
 
-::: {.callout-important}
+## Prerequisites {.unnumbered}
 
-This chapter is under active development. 
-
-
-:::
-
-
-## Prerequisite
-
-To follow this chapter, I assume that you are familiar with the basics of RStudio or Positron, R as a programming language and Quarto as a publishing system. If not, you can check out [Chapter 2](choose-an-ide.qmd): *Choose an IDE*, [Chapter 3](#introduction-to-r): *Introduction to R* and [Chapter 4](#introduction-to-quarto): *A not so short introduction to Quarto*.
+To follow this chapter, I assume that you are familiar with the basics of RStudio or Positron, and R as a programming language. If not, you can check out [Chapter 2](choose-an-ide.qmd): *Choose an IDE*, and [Chapter 3](#introduction-to-r): *Introduction to R*.
 
 ## Working Directory
 
@@ -90,14 +82,14 @@ See also Chapter 3.1: We need to talk about `setwd("path/that/only/works/on/my/m
 
 :::
 
-### Create a working directory (project folder)
+### How to create a working directory?
 
 The easiest way to create (and manage) a working directory is to use the project feature provided by your IDE. This feature differs between RStudio and Positron. While RStudio uses so-called **R Projects**, Positron uses the Visual Studio Code approach of **workspaces and folders**.
 
 
 ::: {.column-margin}
 
-See also [Chapter 6](https://r4ds.hadley.nz/workflow-scripts.html#projects): Workflow: scripts and projects of the book [R for Data Science]
+For more on R projects, see also [Chapter 6](https://r4ds.hadley.nz/workflow-scripts.html#projects): Workflow: scripts and projects of [R for Data Science](https://r4ds.hadley.nz)
 
 :::
 
@@ -118,17 +110,12 @@ See also [Chapter 6](https://r4ds.hadley.nz/workflow-scripts.html#projects): Wor
 
 :::
 
-During project initialization, you can choose to create a Git repository and/or to use the `renv` package [@R-renv]. For a reproducible project setup, it is best practice to use both: Git for version control and `renv` for project environment management.
+During project initialization, you can choose to create a Git[^The Git option may not be available if Git is not installed on your system. How to install Git and a (very) brief overview of its functionality can be found below in the section [Version control via Git](#version-control-git).] repository and/or to use the `renv` package [@R-renv]. For a reproducible project setup, it is best practice to use both: Git for version control and the `renv` package for project environment management.
 
-::: {.callout-note title="Git option when creating a project"}
-
-The Git option may not be available if Git is not installed on your system. How to install Git and a (very) brief overview of its functionality can be found below in the section [Version control via Git {{< fa brands git-alt >}}](#version-control-git).
-
-:::
 
 ### Create (sub)directories (programmatically)
 
-First, create a file (`File > New File > R Script`) and name it, for example, `create_dirs.R`. Next, to efficiently create all (sub)directories, you need to define a character vector that contains all the directories (paths). 
+This section is totally optional. If you prefer to create the directories manually, you can skip this section. But if you need to create the same directory structure for projects over and over again, you can do this programmatically. To do this, we first define a character vector (here: `my_dirs`) that contains all the directories (paths). 
 
 ```{r}
 #| label: create-subDir-1
@@ -150,48 +137,92 @@ my_dirs <- c( # <0>
 1. The `file.path()` function constructs platform-independent file paths.
 2. No subdirectories in these two directories.  
 
-::: {.callout-important appearance="simple" title="These directories will be created in the current working directory!" collapse="true"}
 
-You may want to check the working directory using `getwd()` function. If you created a `R` Project, this is most likely not an issue, because the working directory is set to the project folder.
-
-:::
-
-<!--
-
-Finally, we used a (`for`) loop to iterate over each path and executing the `dir.create()` function. This loop also checks whether each directory already exists to prevent redundant operations. The `recursive = TRUE` argument ensures that all necessary parent directories are created if they do not exist.
+Secondly, we use the `create_dirs()` function which is shown in listing @lst-create_dirs. This function takes a character vector of directory paths and creates them using a `for` loop, if they do not already exist. It also provides options to set the permissions (mode) and whether to show warnings if a directory already exists. 
 
 ```{r}
-#| label: create-subDir-2
+#| lst-label: lst-create_dirs
+#| lst-cap: "Helper function for creating directories"
 #| eval: true
+#| echo: true
+#| code-fold: show
 
-?helpmecode::create_dirs
+create_dirs <- function(directories, mode = "0755", showWarnings = TRUE) {
+
+  if (!is.character(directories)) {
+    stop("`directories` must be a character vector.", call. = FALSE)
+  }
+
+  if (anyNA(directories) || any(!nzchar(directories))) {
+    stop("`directories` contains invalid entries.", call. = FALSE)
+  }
+
+  directories <- unique(
+    normalizePath(directories, winslash = "/", mustWork = FALSE)
+  )
+
+  created <- character()
+  skipped <- character()
+
+  for (p in directories) {
+
+    if (dir.exists(p)) {
+      skipped <- c(skipped, p)
+      next
+    }
+
+    ok <- dir.create(
+      p,
+      recursive = TRUE,
+      mode = mode,
+      showWarnings = showWarnings
+    )
+
+    if (!isTRUE(ok) && !dir.exists(p)) {
+      stop(
+        sprintf("Failed to create directory: '%s'", p),
+        call. = FALSE
+      )
+    }
+
+    if (isTRUE(ok)) {
+      created <- c(created, p)
+    }
+  }
+
+  if (length(created)) {
+    message(
+      "Directories created: ",
+      paste(created, collapse = ", ")
+    )
+  }
+
+  if (length(skipped)) {
+    message(
+      "Directories already exist, skipped:\n",
+      paste(skipped, collapse = "\n")
+    )
+  }
+
+  invisible(directories)
+}
 
 
 ```
  
 
 
-::: {.callout-caution appearance="simple" title="Exercise (10min)" collapse="show"}
+::: {.callout-caution appearance="default" title="Exercise: Create the directory structure you want to create! (10min)" collapse="true"}
 
-Create the directory structure you want to create.
+ These sub-directories will be created in the current working directory!
 
-- Adjust the `myFolders` vector accordingly.
+- Adjust the `my_dirs` vector according to your project structure.
 
-- Use the loop to create the (sub)directories (just copy it).
+- Before you create the directories, you may want to check your working directory using the `getwd()` function. 
+
+- Pass the `my_dirs` vector to the `create_dirs()` function to create the (sub)directories (you need to put the function in the environment first).
 
 :::
-
-
-
-
-
-
--->
-
-
-
-
-
 
 
 
@@ -201,25 +232,31 @@ Create the directory structure you want to create.
 
 ::: aside 
 
-How to start with Git? &rarr; [Book on Git](<https://git-scm.com/book/en/v2>)
+Find the **Book on Git** here: <https://git-scm.com/book/en/v2>
 
 :::
 
-Tracking and recording changes for all kind of files (within a project) over time through an additional program
+Version control records changes to files over time, allowing you to inspect, compare, and restore earlier versions.
 
 :::: {.columns}
 ::: {.column width="60%"}
 
+
 ::: {.fragment fragment-index=1}
-- **Backup**: Records the history of your project and allows for easy recovery of earlier versions
+- **History & Recovery**: Revisit earlier versions and undo changes
+
 :::
 
 ::: {.fragment}
-- **Collaboration**: It allows multiple people to work on the same project without overwriting each other's work.
+
+- **Collaboration**: Work together without overwriting each other's changes
+
 :::
 
 ::: {.fragment}
-- **Understanding & Traceability**: It helps to track why changes were made, who made them, and when
+
+- **Traceability**: See what changed, when, why, and by whom
+
 :::
 
 :::
@@ -236,12 +273,18 @@ Tracking and recording changes for all kind of files (within a project) over tim
 ::::
 
 
+There are [multiple version control systems](https://en.wikipedia.org/wiki/List_of_version-control_software) (e.g., Git, Subversion, Mercurial), but Git is probably the most popular one. 
+
+
 ::: {.fragment }
+
+Git is also known as the...
+
 > “Track Changes” features from Microsoft Word on steroids (<https://happygitwithr.com/big-picture>)
 :::
 
 
-### Git [{{< fa brands git-alt >}}](<https://git-scm.com>) Basics
+### Git Basics
 
 :::: {.columns}
 ::: {.column width="49.5%"}
@@ -388,7 +431,7 @@ The `renv` package does not help with the `R` version, `Pandoc` (R Markdown and 
 
 ::::
 
-## Initialization
+### Initialization
 
 **Recommendation:** Initiate the package when creating a `R` project. Alternativey, call the `renv::init()` function to set up the project infrastructure.
 
@@ -546,6 +589,3 @@ Ensure that `renv.lock`, `.Rprofile`, `renv/settings.json`, and `renv/activate.R
 ::::
 
 
-## Full in: Docker
-
--- work in progress --

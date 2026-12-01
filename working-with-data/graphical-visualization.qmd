@@ -208,12 +208,7 @@ But there are more such as Dot plots, venn diagrams, maps, networks, & many more
 
 ## The `ggplot2` package {#ggplot2-pkg}
 
-::: {.content-hidden unless-profile="slides"}
-
-### Preface
-
-:::
-
+**Preface**
 
 First of all, there are other graphical R packages such as:
 
@@ -225,7 +220,7 @@ First of all, there are other graphical R packages such as:
 
 ::: {.fragment}
 
-The `ggplot2` package [@R-ggplot2] ...
+The `ggplot2` package [@R-ggplot2; @wickham2011] ...
 
 :::
 
@@ -240,15 +235,19 @@ The `ggplot2` package [@R-ggplot2] ...
 :::
 
 
-::: aside
-::: {.fragment}
-see @wickham2011
-:::
-:::
-
-
+::: {.content-visible when-profile="book"}
 
 ### Key Components {#key-comp-ggplot}
+
+:::
+
+::: {.content-visible when-profile="slides"}
+
+## Key Components {#key-comp-ggplot}
+:::
+
+
+
 
 ::: {.fragment}
 
@@ -294,7 +293,18 @@ Whereas the *data* and the *aesthetic mappings* (`aes()`) are stated within the 
 :::
 
 
+::: {.content-visible when-profile="book"}
+
 ### Getting Started with `ggplot2` 
+
+:::
+
+::: {.content-visible when-profile="slides"}
+
+## Getting Started with `ggplot2` 
+:::
+
+
 
 
 ::: {.fragment}
