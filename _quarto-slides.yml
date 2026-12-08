@@ -7,11 +7,9 @@ project:
     - working-with-data/correlation.qmd
 
 author:
-  - name: '[Sven Rieger](<https://riegersven.github.io/>)'
-    affiliation:
-    - name: University of Tübingen
-      city: Tübingen
-      url: https://uni-tuebingen.de/
+  - name: 'Sven Rieger'
+    url: 'https://riegersven.github.io/'
+    affiliation: University of Tübingen
     email: sven.rieger@uni-tuebingen.de
     email-obfuscation: javascript
     orcid: 0000-0002-0339-0695

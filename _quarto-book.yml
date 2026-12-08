@@ -7,11 +7,9 @@ project:
 book:
   title: Coding and Teaching Library
   author:
-  - name: '[Sven Rieger](<https://riegersven.github.io/>)'
-    affiliation:
-    - name: University of Tübingen
-      city: Tübingen
-      url: https://uni-tuebingen.de/
+  - name: 'Sven Rieger'
+    url: 'https://riegersven.github.io/'
+    affiliation: University of Tübingen
     email: sven.rieger@uni-tuebingen.de
     email-obfuscation: javascript
     orcid: 0000-0002-0339-0695
@@ -28,15 +26,11 @@ book:
     chapters:
     - href: software/road-to-reproducible-projects.qmd
     - href: software/choose-an-ide.qmd
-      text: Choose an IDE (for R)
     - href: software/introduction-to-r.qmd
-      text: Introduction to R
+    - href: software/more-on-r-programming.qmd
     - href: software/introduction-to-quarto.qmd
-      text: A not so short introduction to Quarto
     - href: software/quarto-and-zotero.qmd
-      text: Use Quarto with Zotero
     - href: software/setup-a-project-environment.qmd
-      text: Setup a project environment
   - part: Example Data
     chapters:
     - href: example-data/data-hsb.qmd
