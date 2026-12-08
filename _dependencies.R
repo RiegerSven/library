@@ -4,6 +4,7 @@
 requireNamespace("parsermd", quietly = TRUE)
 requireNamespace("quarto", quietly = TRUE)
 requireNamespace("knitr", quietly = TRUE)
+requireNamespace("devtools", quietly = TRUE)
 requireNamespace("svglite", quietly = TRUE)
 
 
