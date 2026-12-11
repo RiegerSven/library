@@ -1,6 +1,6 @@
 project:
   type: default
-  execute-dir: file
+  execute-dir: project
 
 profile:
   default: book
