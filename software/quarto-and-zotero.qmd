@@ -5,7 +5,7 @@ abstract: The section explains briefly how to include citations in Quarto projec
 abstract-title: "Information"
 ---
 
-# Quarto and Zotero (or any other reference manager)
+# Quarto and Zotero^[or any other reference manager] {#sec-quarto-and-zotero}
 
 
 ## Preface {.unnumbered}
