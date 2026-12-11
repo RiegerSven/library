@@ -1,11 +1,11 @@
 ---
-title: "The Road To Reproducible Projects"
 date: "2026-02-11"
 published-title: "Last updated on"
 abstract: ""
 ---
 
 
+# The Road To Reproducible Projects {#sec-road-to-reproducible-projects}
 
 ## Definition of Reproducibility
 
@@ -44,14 +44,13 @@ While factors 1 to 3 largely depend on the goodwill (data availability) and inte
 
 ## Simplified Workflow for Data Projects
 
-@fig-road shows a general, albeit simplified and not yet reproducible, workflow for working with data. It starts with choosing an Integrated Development Environment (IDE), such as RStudio or Positron. Then, with the "help" of the IDE, you create a project environment where you can use R and/or Python for data analysis. Finally, you *should* use a publishing system (e.g., Quarto, RMarkdown, or Jupyter) to create reports, or theses.
+@fig-road-v2 shows a general, albeit simplified and not yet reproducible, workflow for working with data. It starts with choosing an Integrated Development Environment (IDE), such as RStudio or Positron. Then, with the "help" of the IDE, you create a project environment where you can use R and/or Python for data analysis. Finally, you *should* use a publishing system (e.g., Quarto, RMarkdown, or Jupyter) to create reports, or theses.
 
 
 ```{mermaid}
-%%| label: fig-road
-%%| fig-cap: "A simplified workflow for data projects."
-%%| echo: true
-%%| code-fold: true
+%%| label: road-fig-old
+%%| echo: false
+%%| eval: false
 flowchart TB
     IDE["Choose an IDE"] --> RStudio["RStudio"]
     IDE --> Positron["Positron"]
@@ -62,5 +61,92 @@ flowchart TB
 ```
 
 
-Computational reproducibility is largely established when setting up the project environment. If you have already chosen an integrated development environment (IDE) and are familiar with R and Quarto, you can jump directly to [Chapter 6](setup-a-project-environment.qmd). If not, you may want to read [Chapter 2](choose-an-ide.qmd) for *"guidance"* on choosing an IDE. In addition, you should become familiar with a programming language (e.g., R and Python are both supported by RStudio and Positron) and with the publishing system Quarto. Because I work primarily with R and Quarto, this book includes introductions to R (see [Chapter 3](introduction-to-r.qmd)) and Quarto (see [Chapter 4](introduction-to-quarto.qmd)).
+```{mermaid}
+%%| label: road-fig-v2
+%%| echo: false
+%%| eval: false
+flowchart TB
+    subgraph IDE[" "]
+    direction TB
+    OPT --> RStudio
+    OPT --> Positron
+    OPT --> PyCharm
+    OPT --> VSCode
+    OPT --> OIDE["..."]
+    end
+
+    subgraph CENV[" "]
+    direction TB
+    ENV --> R
+    ENV --> Python
+    R --> renv 
+    R --> targets
+    R --> pak
+    R --> RP["..."]
+    Python --> venv
+    Python --> uv
+    Python --> redun
+    Python --> PR["..."]
+    end
+
+    subgraph CDOC[" "]
+    direction TB
+    PS --> RMarkdown
+    PS --> Jupyter
+    PS --> Quarto
+
+    RMarkdown --> Reports 
+    Jupyter --> Reports         
+    Quarto --> Reports 
+
+    end 
+
+    IDE --> CENV
+    CENV --> CDOC
+
+OPT["IDEs"]
+ENV["Setup Project Environment"]
+PS["Publishing System"] 
+```
+
+```{mermaid}
+%%| label: fig-road-v2
+%%| fig-cap: "A simplified workflow for data projects."
+%%| echo: true
+%%| code-fold: true
+---
+config:
+  layout: elk
+  flowchart:
+    nodeSpacing: 10
+    rankSpacing: 30
+    padding: 10
+    diagramPadding: 1
+  themeVariables:
+    fontSize: "14px"
+---
+flowchart TB
+    IDE["<b>Development Environment</b><br/>RStudio · Positron · PyCharm"]
+
+    subgraph ENV["<b>Project Environment</b>"]
+        direction TB
+        A["<b>Package Management</b><br/>R: pak · Python: uv"]
+        B["<b>Dependency Management</b><br/>R: renv · Python: uv"]
+        C["<b>Computational Pipelines</b><br/>R: targets · Python: redun"]
+    end
+
+    PUB["<b>Authoring and Publishing</b><br/>R Markdown · Jupyter · Quarto"]
+    REP["Reports · Presentations · ..."]
+
+    IDE --> ENV
+    ENV --> PUB
+    PUB --> REP
+```
+
+
+
+Computational reproducibility is largely established when setting up the project environment. If you have already chosen an integrated development environment (IDE) and are familiar with 
+R and Quarto, you can jump directly to @sec-setup-a-project-environment. If not, you may want to read @sec-choose-an-ide for *"guidance"* on choosing an IDE. In addition, you should become familiar with a programming language (e.g., R and Python are both supported by RStudio and Positron) and with the publishing system Quarto. Because I work 
+primarily with R and Quarto, this book includes introductions to R (@sec-introduction-to-r) and Quarto (@sec-introduction-to-quarto).
+
 
