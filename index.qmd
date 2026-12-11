@@ -70,6 +70,7 @@ pkg_list <- c(
   "here",        # file paths
   "renv",        # dependency management
   "pak",         # package management
+  "targets",     # pipeline management
   "knitr",       # dynamic report engine
   
   # Development
