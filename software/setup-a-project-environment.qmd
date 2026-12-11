@@ -1,20 +1,23 @@
 ---
-title: "Setup a Project Environment"
-date: "2026-02-13"
+date: "2026-12-11"
 published-title: "Last updated on"
 abstract: |
-  This part gives an introduction in setting up a robust and (partly) reproducible project environment using R.
+  This chapter introduces practices for setting up an organized and reproducible project environment in R. It covers project structure (i.e., work directories and file organization), version control with Git, package dependency management with `renv`, and a pipeline workflow with the `targets` package.
 code-line-numbers: true
 ---
 
 
+# Setting Up a Reproducible Project Environment {#sec-setup-a-project-environment}
+
 ## Prerequisites {.unnumbered}
 
-To follow this chapter, I assume that you are familiar with the basics of RStudio or Positron, and R as a programming language. If not, you can check out [Chapter 2](choose-an-ide.qmd): *Choose an IDE*, and [Chapter 3](#introduction-to-r): *Introduction to R*.
+To follow this chapter, I assume that you are familiar with the basic functionality of RStudio and/or Positron, and R as a programming language. If not, you may review @sec-choose-an-ide: *Choose an IDE (for R)*, and @sec-introduction-to-r: *Introduction to R* first.
 
 ## Working Directory
 
-A robust project environment begins with a structured organization of data, code and output files within a working directory. This means, you should create a dedicated project folder with an informative name. The structure of this folder should look anything like in the following example. Different components of a project (i.e., data, code, and output-files) should be stored in separate directories. 
+### Structured Organization 
+
+A reproducible project environment begins with a structured organization of data, code and output files within a working directory. This means, you should create a dedicated project folder with an informative name. The structure of this folder should look anything like in the following examples. 
 
 ::: aside
 
@@ -22,55 +25,108 @@ A robust project environment begins with a structured organization of data, code
 
 :::
 
+::: {.panel-tabset}
 
+#### Basic project layout
 
 ```txt
-ProjectName/
+project_name/ # aka root of the directory
 ├── data/
 │   ├── raw/ # Original datasets (read-only)
-│   │   ├── rawData-1.csv 
-│   │   ├── rawData-2.csv 
+│   │   ├── raw_data_1.csv 
+│   │   ├── raw_data_2.csv 
 │   │   └── ...
 │   ├── processed/ # Cleaned, processed and final datasets
-│   │   ├── 01_dataCleaning.csv
-│   │   ├── 02_dataTransformation.csv
+│   │   ├── data_cleaned.csv
+│   │   ├── data_transformed.csv
 │   │   ├── ...
-│   │   └── dataToShare.csv
-├── code/
-│   ├── src/ # reusable (custom) functions, helper utilities
-│   │   ├── _functions.r
-│   │   └── ...
-│   ├── scripts/ # scripts for data processing and analysis
-│   │   ├── 01_dataCleaning.qmd
-│   │   ├── 02_dataTransformation.qmd
-│   │   ├── 03_analysis.qmd
-│   │   └── ...
-├── output/ # results
+│   │   └── data_to_share.csv
+├── R/ # reusable (custom) functions
+│   ├── import_data.R
+│   ├── clean_data.R
+│   ├── ...
+├── _output/ # outputs
 │   ├── figures/
 │   │   ├── histogram.png
-│   │   ├── resultPlot.png
+│   │   ├── results.png
 │   │   └── ...
 │   ├── tables/
-│   │   ├── summaryTable.csv
+│   │   ├── summary_table.csv
 │   │   └── ...
-├── report.qmd # document that combines everything
-├── report.pdf # aka rendered report.qmd  
+├── codebook.md # documentation of the dataset
 ├── images/ # images that need to be included
-├── README.md # provides a project overview
-├── .gitignore # useful when using Git 
-├── _quarto.yml # Quarto Projects only
-├── .Rprofile / renv.lock # information about evironment
-├── codebook.md
+├── AGENTS.md # (optional) instructions for AI
+├── README.md # should provide a good description and overview
 └── ...
 ```
 
+Within `data/`, original datasets are stored unchanged in `raw/`, while cleaned and transformed datasets are stored in `processed/`. (Reusable) R functions are kept in `R/`, and `report.qmd` combines narrative, code, and results to produce a report, thesis, or other document. The rendered report and generated figures and tables are stored in `_output/`, whereas `images/` contains graphical resources used as inputs to the report.
 
-To further strengthen the reproducibility of the project, adding a `README.md` file at the root of your working directory helps others to understand the structure, and usage of your project.
+Documentation accompanies this structure: `README.md` provides an overview of the project and instructions for working with it, while `codebook.md` describes the dataset variables and their coding conventions. An optional `AGENTS.md` provides project-specific instructions for AI coding assistants.
 
 
-::: {.callout-important title="No files outside the project folder!" collapse="show"}
+#### With Quarto, git, targets and renv
 
-Keep all project-related files inside the project folder. This ensures that the project is self-contained and can be shared or moved without breaking file references. This means, within a project, do not *hard-code* absolute paths (e.g., `C:/Users/YourName/Documents/ProjectName/data/raw/...`). Instead, use paths relative to the project root (e.g., `data/raw/...`). Accordingly, using `setwd()` inside project code is usually a sign of *fragile* code, as it introduces a hidden state and makes execution dependent on where and how the code is run.
+```txt
+project_name/ # aka root of the directory
+├── data/
+│   ├── raw/ # Original datasets (read-only)
+│   │   ├── raw_data_1.csv 
+│   │   ├── raw_data_2.csv 
+│   │   └── ...
+│   ├── processed/ # Cleaned, processed and final datasets
+│   │   ├── data_cleaned.csv
+│   │   ├── data_transformed.csv
+│   │   ├── ...
+│   │   └── data_to_share.csv
+├── R/ # reusable (custom) functions
+│   ├── import_data.R
+│   ├── clean_data.R
+│   ├── ...
+├── _output/ # quarto output set via `output-dir` option in `_quarto.yml`
+│   ├── report.pdf # rendered report.qmd  
+│   ├── figures/
+│   │   ├── histogram.png
+│   │   ├── results.png
+│   │   └── ...
+│   ├── tables/
+│   │   ├── summary_table.csv
+│   │   └── ...
+├── _targets.R # defines the computational pipeline for the targets package
+├── _targets/ # containing pipeline metadata and cached results
+├── renv/ # project environment managed by renv
+│   ├── .gitignore # ignore files in the renv environment
+│   └── activate.R # script to activate the renv environment
+│   └── settings.json
+│   └── library/ # contains the R packages installed by renv
+├── codebook.md # documentation of the dataset
+├── report.qmd # Quarto document which combines everything
+├── images/ # images that need to be included
+├── .gitignore # important when using Git 
+├── _quarto.yml # needed for Quarto Projects only
+├── .Rprofile # R startup code; with renv, typically activates the project environment
+├── renv.lock # records package versions and sources.
+├── AGENTS.md # (optional) instructions for AI
+├── README.md # should provide a good description and overview
+└── ...
+```
+
+Within `data/`, original datasets are stored unchanged in `raw/`, while cleaned and transformed datasets are stored in `processed/`. (Reusable) R functions are kept in `R/`, and `report.qmd` combines narrative, code, and results to produce a report, thesis, or other document. The rendered report and generated figures and tables are stored in `_output/`, whereas `images/` contains graphical resources used as inputs to the report.
+
+Documentation accompanies this structure: `README.md` provides an overview of the project and instructions for working with it, while `codebook.md` describes the dataset variables and their coding conventions. An optional `AGENTS.md` provides project-specific instructions for AI coding assistants.
+
+The remaining files and directories are associated with the tools used in the project. For example, `.gitignore` specifies which files Git should ignore, `_quarto.yml` configures the Quarto project, and `renv/` and `renv.lock` support R package dependency management, with `.Rprofile` typically activating the project environment. Projects using the targets package include a `_targets.R` file defining the computational pipeline and an automatically managed `_targets/` directory containing pipeline metadata and cached results. 
+
+
+:::
+
+
+
+
+
+::: {.callout-important title="No files outside the project folder!"}
+
+Keep all project-related files inside the project folder (except sensitive information and data that require separate storage). This ensures that the project is self-contained and can be shared or moved without breaking file references. This means, within a project, do not *hard-code* absolute paths (e.g., `C:/Users/YourName/Documents/ProjectName/data/raw/...`). Instead, use paths relative to the project root (e.g., `data/raw/...`). Accordingly, using `setwd()` inside project code is usually a sign of *fragile* code, as it introduces a hidden state and makes execution dependent on where and how the code is run.
 
 If you are struggling with file paths, consider using the `here` package [@R-here], which constructs paths relative to the project root in a robust way.
 
@@ -93,7 +149,7 @@ For more on R projects, see also [Chapter 6](https://r4ds.hadley.nz/workflow-scr
 
 :::
 
-::: {.callout-caution title="Exercise: Create a working directory through your IDE! (5 min)" collapse="true"}
+::: {.callout-caution title="Exercise: Create a working directory via your IDE! (5 min)" collapse="show"}
 
 
 ::: {.panel-tabset}
@@ -110,12 +166,14 @@ For more on R projects, see also [Chapter 6](https://r4ds.hadley.nz/workflow-scr
 
 :::
 
-During project initialization, you can choose to create a Git[^The Git option may not be available if Git is not installed on your system. How to install Git and a (very) brief overview of its functionality can be found below in the section [Version control via Git](#version-control-git).] repository and/or to use the `renv` package [@R-renv]. For a reproducible project setup, it is best practice to use both: Git for version control and the `renv` package for project environment management.
+During project initialization, you can choose to create a Git^[The Git option may not be available if Git is not installed on your system. How to install Git and a (very) brief overview of its functionality can be found below in the section [Version control via Git](#sec-version-control-git).] repository and/or to use the `renv` package [@R-renv]. For a reproducible project setup, it is best practice to use both: Git for version control (see [@sec-version-control-git]) and the renv package for project environment management (see [@sec-renv]).
 
 
 ### Create (sub)directories (programmatically)
 
-This section is totally optional. If you prefer to create the directories manually, you can skip this section. But if you need to create the same directory structure for projects over and over again, you can do this programmatically. To do this, we first define a character vector (here: `my_dirs`) that contains all the directories (paths). 
+This section is optional. You can create directories manually or what I do is to use git template repositories to reuse an existing project structure. If you do not have a template repository, you might find creating directories programmatically useful (especially when you regularly need the same structure for new projects).
+
+First, we define a character vector containing the paths of the directories we want to create.
 
 ```{r}
 #| label: create-subDir-1
@@ -123,32 +181,29 @@ This section is totally optional. If you prefer to create the directories manual
 #| output-location: column
 #| code-annotations: hover
 
-my_dirs <- c( # <0>
+my_dirs <- c(# <0>
   file.path("data", "raw"), # <1>
   file.path("data", "processed"), # <1>
-  file.path("code", "scripts"), # <1>
-  file.path("code", "src"), # <1>
-  "output", # <2>
+  "R", # <2>
   "images" # <2>
 )
 ```
 
-0. Use `c()` function to combine any values into a character vector.
+0. Use `c()` function to combine any values into a vector or list (here: a character vector because the supplied values are strings).
 1. The `file.path()` function constructs platform-independent file paths.
-2. No subdirectories in these two directories.  
+2. Top-level directories such as `R` and `images` can be specified directly as strings.
 
 
-Secondly, we use the `create_dirs()` function which is shown in listing @lst-create_dirs. This function takes a character vector of directory paths and creates them using a `for` loop, if they do not already exist. It also provides options to set the permissions (mode) and whether to show warnings if a directory already exists. 
+Secondly, we use the `create_dirs()` function which is shown in listing @lst-create_dirs. This function takes a character vector of directory paths and creates them using a for-loop, if they do not already exist. It also provides options to set the permissions (mode) and whether to show warnings if a directory already exists. 
 
 ```{r}
 #| lst-label: lst-create_dirs
 #| lst-cap: "Helper function for creating directories"
 #| eval: true
 #| echo: true
-#| code-fold: show
+#| code-fold: true
 
 create_dirs <- function(directories, mode = "0755", showWarnings = TRUE) {
-
   if (!is.character(directories)) {
     stop("`directories` must be a character vector.", call. = FALSE)
   }
@@ -165,7 +220,6 @@ create_dirs <- function(directories, mode = "0755", showWarnings = TRUE) {
   skipped <- character()
 
   for (p in directories) {
-
     if (dir.exists(p)) {
       skipped <- c(skipped, p)
       next
@@ -206,8 +260,6 @@ create_dirs <- function(directories, mode = "0755", showWarnings = TRUE) {
 
   invisible(directories)
 }
-
-
 ```
  
 
@@ -226,20 +278,26 @@ create_dirs <- function(directories, mode = "0755", showWarnings = TRUE) {
 
 
 
-## Version control via Git {{< fa brands git-alt >}} {#version-control-git}
+## Version Control via Git []{.bi .bi-git} {#sec-version-control-git}
 
-### What is version control and why you should use it?
+First of all, there are several version control systems, such as Git, Subversion, and Mercurial (for a comprehensive list, see [wikipedia](https://en.wikipedia.org/wiki/List_of_version-control_software)). Git has become the standard for version control, due to its widespread use, its integration with development tools and code hosting platforms (see [below](#hosting-platforms)).
 
-::: aside 
+::: {.column-margin} 
 
 Find the **Book on Git** here: <https://git-scm.com/book/en/v2>
 
 :::
 
-Version control records changes to files over time, allowing you to inspect, compare, and restore earlier versions.
+### What is Version Control? {#version-control}
 
-:::: {.columns}
-::: {.column width="60%"}
+In brief, version control records changes to files over time, allowing you to inspect, compare, and restore earlier versions. 
+
+::: {.column-margin}
+
+Happy Git and GitHub for the useR: <https://happygitwithr.com/>
+<br>
+:::
+
 
 
 ::: {.fragment fragment-index=1}
@@ -259,98 +317,277 @@ Version control records changes to files over time, allowing you to inspect, com
 
 :::
 
-:::
-::: {.column width="1%"}
-:::
+::: {.column-margin}
 
-::: {.column width="39%"}
-
-::: {.fragment fragment-index=1}
-![Time machine analogy^[Image was created with ChatGPT]](../images/chatgpt-time-machine.png){fig-align="left" width=70%}
-:::
+![Back to the Future^[Retrieved from [giphy](https://giphy.com)]](images/back_to_the_future_GIF.gif)
 
 :::
-::::
 
-
-There are [multiple version control systems](https://en.wikipedia.org/wiki/List_of_version-control_software) (e.g., Git, Subversion, Mercurial), but Git is probably the most popular one. 
-
-
-::: {.fragment }
-
-Git is also known as the...
+Two analogies may help to understand version control. First, think of it as a time machine [@Hunt2011] for your project. Each time you create a commit, you save a snapshot of your project that you can revisit later. Secondly, Git is described as the...
 
 > “Track Changes” features from Microsoft Word on steroids (<https://happygitwithr.com/big-picture>)
-:::
+
+
+
+
 
 
 ### Git Basics
+
+
+
+::: {.fragment .fade-up}
+1. **Repository (repo)**: A project's version-controlled files and their history. A local repository lives on your computer.
+:::
+
+:::: {.columns}
+
+:::{.column width="55%"} 
+
+::: {.fragment .fade-up}
+2. **Staging area**: The changes selected for your next commit. Staging lets you decide which changes belong together.
+
+:::
+
+::: {.fragment .fade-up}
+3. **Commit**: A recorded snapshot of your project, created from the staging area. Each commit has a unique identifier and a message explaining the changes (see @fig-local-workflow).
+
+:::
+
+
+
+:::
+
+:::{.column width="1%"} 
+:::
+
+:::{.column width="44%"} 
+
+
+```{mermaid}
+%%| label: fig-local-workflow
+%%| fig-cap: An Example Local Git Workflow[^local_note]
+%%| echo: false
+---
+config:
+  layout: elk
+  flowchart:
+    nodeSpacing: 12
+    rankSpacing: 30
+    padding: 10
+    diagramPadding: 1
+  themeVariables:
+    fontSize: "14px"
+---
+graph TD
+    A[Edit] -->|"`git add your_file`"| B[Stage]
+    B -->|"`git commit -m 'message'`"| C["`Commit`"]
+```
+
+[^local_note]: *Note:* A commit records changes locally; it does not upload them to a remote.
+
+:::
+
+
+
+::::
+
+
+
+::: {.fragment .fade-up}
+4. **Branch**: A separate line of development with its own sequence of commits. Branches share a history up to the point where they diverge. For example, `develop` can hold *"experimental"* work while `main` contains the stable version.
+:::
+
+::: {.column-margin}
+
+List all branches in the local repository
+
+```{bash}
+#| label: list-branches
+#| eval: false
+#| code-line-numbers: false
+git branch --list
+```
+
+Create and switch to a new branch
+
+```{bash}
+#| label: create-switch-branch
+#| eval: false
+#| code-line-numbers: false
+git switch -c develop
+```
+
+:::
+
+:::: {.columns}
+::: {.column width="55%"}
+
+
+
+::: {.fragment .fade-up}
+5. **Merge**: Integrating changes from one branch into another. For example, when work on `develop` is finished, merge it back into `main`. Git combines the changes (see @fig-git-graph); conflicting edits require resolution (see next bullet).
+:::
+
+
+
+
+:::
+
+:::{.column width="1%"} 
+:::
+
+:::{.column width="44%"} 
+
+
+```{mermaid}
+%%| label: fig-git-graph
+%%| fig-cap: An Example Git diagram^[Retrieved from [Mermaid GitGraph Diagrams](https://mermaid.ai/open-source/syntax/gitgraph.html).]
+%%| echo: false
+
+---
+config:
+  layout: elk
+  flowchart:
+    nodeSpacing: 12
+    rankSpacing: 30
+    padding: 10
+    diagramPadding: 1
+  themeVariables:
+    fontSize: "14px"
+---
+gitGraph
+   commit
+   commit
+   branch develop
+   checkout develop
+   commit
+   commit
+   checkout main
+   merge develop
+   commit
+   commit
+
+```
+
+:::
+
+::::
+
+::: {.column-margin styles="padding-top: 1em;"}
+
+Switch to the `main` branch and merge the `develop` branch into it
+
+```{bash}
+#| label: merge-branches
+#| eval: false
+#| code-line-numbers: false
+git switch main
+git merge develop
+```
+
+:::
+
+::: {.fragment .fade-up}
+6. **Merge conflict**: A situation in which Git cannot automatically combine changes. You must review the affected files and resolve the conflicting edits.
+:::
+
+
+
+::: {.fragment .fade-up}
+7. **Remote**: A named connection to another repository, often hosted on Codeberg, GitHub or GitLab. The conventional name for the remote you cloned from is `origin`.
+:::
+
+
+
+::: {.callout-warning title="Work in progress: Collaboration with Git"}
+
+Clone, Push, Fetch, Pull...
+
+:::
+
+::: {.callout-tip title="Combine Git with a Code Hosting Platform" collapse="show" #hosting-platforms}
+
+Code Hosting Platforms such as Codeberg (<https://codeberg.org/>), GitHub (<https://github.com/>), or GitLab (<https://gitlab.com/>) provide a remote location to host and manage Git repositories, facilitating collaboration and distributed version control.
+
+:::
+
+<!--
+
+### Git Basics: Collaboration
 
 :::: {.columns}
 ::: {.column width="49.5%"}
 
 ::: {.fragment .fade-up}
-1. **Repository (Repo)**: The place where your project lives. It contains all the files and the entire revision history.
-:::
-::: {.fragment .fade-up}
-2. **Commit**: Making a commit is making a snapshot of your repository at a specific time point. Each commit records the current state of your project and has a unique identifier.
-:::
-::: {.fragment .fade-up}
-3. **Branch**: A branch may be a separate line of project development (e.g., to try out new ideas in a isolated area). The 'main' (or previous 'master') branch is usually considered the definitive branch.
-:::
-:::
-::: {.column width="1%"}
-:::
-::: {.column width="49.5%"}
-::: {.fragment .fade-up}
-4. **Merge**: Merging means to incorporate changes from a different branch into the the main branch.
-:::
-::: {.fragment .fade-up}
-5. **Pull Request**: When collaborating, you make changes in your branch and then ask others to review and merge them. This request is called a pull request.
-:::
-::: {.fragment .fade-up}
-6. **Clone**: Making a local copy of a remote repository. 
-<!-- For example, creating a repo on GitHub and then clone it to a local folder on your computer. -->
+1. **Clone**: Create a local copy of an existing repository, including its history. Cloning usually also sets up a connection to the original repository as a remote.
 :::
 
 ::: {.fragment .fade-up}
-7. **Fork**: Copy a project from somebody else without affecting the original project.
+2. **Push**: Upload local commits to a remote repository. You need permission to update the destination branch.
+:::
+
+::: {.fragment .fade-up}
+3. **Fetch**: Download information about remote branches and their commits without changing your working files.
+:::
+
+::: {.fragment .fade-up}
+4. **Pull**: Fetch changes and integrate them into your current branch, usually by merging or rebasing, depending on your configuration. Conflicts may require resolution.
+:::
+
+:::
+
+::: {.column width="1%"}
+:::
+
+:::: {.column width="49.5%"}
+
+::: {.fragment .fade-up}
+5. **Fork**: A separate copy of a repository on a hosting platform (e.g., Codeberg or GitHub), usually under your own account. It lets you develop changes without modifying the original repository.
+:::
+
+::: {.fragment .fade-up}
+6. **Pull request (PR)**: A request on a hosting platform to review and merge changes from one branch into another. The branches can belong to the same repository or to a repository and its fork.
+:::
+
+::: {.fragment .fade-up}
+**Example collaboration workflow:**
+
+Clone → Create a branch → Edit, stage, and commit → Push → Open a pull request → Review and merge
 :::
 
 :::
 ::::
 
-::: aside
+-->
 
-Happy Git and GitHub for the useR: <https://happygitwithr.com/>
-
-:::
+###  Git in RStudio/Positron
 
 
-###  Git in IDEs
+::: {.column-margin}
 
-Download & install Git {{< fa brands git-alt >}}: <https://git-scm.com/downloads> 
+Download and install Git: <https://git-scm.com/downloads>
 
-While installing Git on Windows is straightforward (just run `git-current-version.exe`), on macOS it requires an additional step of installing a package manager (here: [Homebrew](<https://brew.sh/>)), before proceeding with the Git installation.
+<br>
 
+On **Windows**, download and run the installer.
 
-::: {.callout-warning appearance="simple" title="Git installation for macOS only." collapse="true"}
+On **macOS**, install Apple's Command Line Tools by running
+`xcode-select --install` in Terminal and following the prompts.
+These tools include Git. Alternatively, if you already use
+[Homebrew](https://brew.sh/), run `brew install git`.
 
-Copy and paste the following comand in a macOS terminal. Follow the steps.
+<br>
 
-```{bash}
-#| eval: false
-#| code-line-numbers: false
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-
-Then: 
+To check your installation, run the following command in Terminal.
 
 ```{bash}
+#| label: check-git-version
 #| eval: false
 #| code-line-numbers: false
-$ brew install git
+git --version
 ```
+
 
 :::
 
@@ -385,64 +622,53 @@ Enable it when creating a `R` project: Click 'Create a git repository'
 
 ### Git in Positron
 
-Positron usually detects Git [{{< fa brands git-alt >}}](<https://git-scm.com/downloads>). Because Positron is a fork of the IDE [Visual Studio Code](<https://code.visualstudio.com/>), it has integrated source control management (SCM) and includes Git support. If you encounter any problem, you find help here: <https://code.visualstudio.com/docs/sourcecontrol/overview>
+Positron usually detects Git automatically if it is installed. Because Positron is built on [Visual Studio Code](<https://code.visualstudio.com/>), it has integrated source control management (SCM) with Git support. If you encounter any problems, you can find help here: <https://code.visualstudio.com/docs/sourcecontrol/overview>
 
-:::
-
-::: aside
-
-After installation, you might want to check the installed version of git. Copy and paste the following comand in the terminal.
-
-```{bash}
-#| label: check-git-version
-#| eval: false
-#| code-line-numbers: false
-git --version
-```
+![](images/positron_left_sidebar.png){fig-align="center"}
 
 :::
 
 
-### Combine it with GitHub {{< fa brands github >}}
 
-GitHub provides a home for Git-based projects and allows other people to see the project ... forgejo .. gitlab
 
-## Creating a reproducible environment: The `renv` package
 
-In `R`, the `renv` package [@R-renv] is desigend to create a reproducible environment. 
 
-How does it work? When initiating a project with the `renv` package, it...
 
-- creates a separate library (instead of having one library containing the packages used in all projects) 
-   
-- creates a lockfile (i.e., `renv.lock`) that records metadata about all packages
+## Package and Dependency Management
 
-- creates a `.Rprofile` file that is automatically run every time you start the project
+While project organization (i.e., the structure of the working directory) and version control apply across programming languages, dependency management relies on language-specific tools. In R, this can be implemented with the `renv` [@R-renv] and the `pak` [@R-pak] package.
 
-::: {.callout-warning title="But...no panacea for reproducibility" appearance="simple"}
+### `renv` Overview {#sec-renv}
 
-The `renv` package does not help with the `R` version, `Pandoc` (R Markdown and Quarto rely on pandoc) and the operating system, versions of system libraries, compiler versions.
+The `renv` package helps make projects reproducible by managing project-specific package dependencies. It can also use `pak` for package installation (see below [.Rprofile](#rprofile)), which provides efficient package installation and dependency resolution.
 
+::: {.column-margin}
+For more information, see the [renv documentation](https://rstudio.github.io/renv/articles/renv.html).
 :::
 
-::: aside
 
-<https://rstudio.github.io/renv/articles/renv.html>
+Initializing a project with `renv`...
 
-::::
+- creates a project-specific package library, allowing different projects to use different package versions;
+- creates a lockfile (`renv.lock`) that records package versions, installation sources, and other metadata;
+- adds activation code to the project's `.Rprofile`, creating the file if necessary, so that the project library is activated when R starts in the project directory.
 
-### Initialization
+As the project develops, use `renv::snapshot()` to update the lockfile. On another machine, or when returning to an earlier project state, use `renv::restore()` to restore the package library from the lockfile.
 
-**Recommendation:** Initiate the package when creating a `R` project. Alternativey, call the `renv::init()` function to set up the project infrastructure.
+::: {.callout-important title="R Version, Pandoc, and System Dependencies" collapse="show"}
 
-```{r}
-#| label: renv-1
-#| echo: true
-#| eval: false
-#| code-line-numbers: false
-#| column: margin
-renv::init()
-```
+`renv` manages R package dependencies, but does not reproduce the entire computational environment. It records the R version in the lockfile but does not install or switch R versions. It also does not manage Pandoc, the operating system, system libraries, or compilers. These components may affect whether a project can be reproduced and should be documented where relevant.
+:::
+
+::: {.column-margin}
+To install and switch between R versions, you can use `rig`. RStudio and Positron also allow you to select among installed R versions (see the [Posit documentation](https://docs.posit.co/ide/user/ide/guide/environments/r/managing-r.html#managing-r-versions)).
+:::
+
+
+### Initialize `renv`
+
+There are two options to initialize a project environment with `renv`. Either by selecting the corresponding option when creating a new R project in RStudio or Positron (see the images below), or by running `renv::init()` from the project's root directory in the R console.
+
 
 ::: {.panel-tabset}
 
@@ -461,13 +687,12 @@ renv::init()
 
 
 
-### `renv.lock`
+### The `renv.lock` File
 
-The `renv.lock` file captures the exact state of an `R` project’s environment (stored as a [**JSON**](<https://en.wikipedia.org/wiki/JSON>)^[From wikipedia: **J**ava**S**cript **O**bject **N**otation is an open standard file format and data interchange format that uses human-readable text to store and transmit data objects consisting of attribute–value pairs and arrays (or other serializable values)] format). 
+The `renv.lock` file captures the exact state of an R project’s environment. The file contains information about the R version, package versions, installation sources, and other metadata necessary to reproduce the project environment. The information is stored in a [**JSON**](<https://en.wikipedia.org/wiki/JSON>)^[From wikipedia: **J**ava**S**cript **O**bject **N**otation is an open standard file format and data interchange format that uses human-readable text to store and transmit data objects consisting of attribute–value pairs and arrays (or other serializable values)] format (see @lst-content-renv-lock). 
 
-#### After initialization
 
-```json
+```{.json #lst-content-renv-lock lst-cap="Example `renv.lock`"}
 {
   "R": {
     "Version": "4.4.1",
@@ -494,33 +719,24 @@ The `renv.lock` file captures the exact state of an `R` project’s environment 
 
 ```
 
-#### Monitoring (used) packages
+### Monitoring (used) packages
 
 ::: {.callout-caution appearance="simple" title="Exercise (10min)" collapse="false"}
 
-To understand the functionality of the package:
-
-1. Create a `R` script
-2. Install any package [e.g., `jsonlite`, @R-jsonlite]
-3. Use a function of the package (e.g., `toJSON()`)
+To understand the functionality of the package, create a small example project (with `renv` initialized) and follow the steps below:
 
 ```{r}
 #| label: install-jsonlite
 #| eval: false
 
-renv::install("jsonlite")
-
-jsonlite::toJSON(list(name = "JohnDoe", age = 25))
+renv::install("jsonlite") # <1>
+jsonlite::toJSON(list(name = "JohnDoe", age = 25)) # <2>
+renv::snapshot(type = "implicit") # <3>
 ```
 
-4. Call `renv::snapshot()`:
-
-```{r}
-#| label: call-snapshot
-#| eval: false
-
-renv::snapshot(type = "implicit") # default
-```
+1. Install any package [e.g., `jsonlite`, @R-jsonlite]
+2. Use a function of the package (e.g., `toJSON()`) in a script (and save it)
+3. Call `renv::status()` and then `renv::snapshot()` in the R console
 
 :::
 
@@ -564,28 +780,484 @@ The updated `renv.lock` file looks now as follows:
 ```
 
 
-The `renv` package offers more useful functions such as `renv::restore()` or `renv::update()` (see the package documentation: <https://rstudio.github.io/renv/articles/renv.html>). 
+### The `.Rprofile` File {#rprofile}
 
+In general, the `.Rprofile` file is a user-controllable file that enables the user to set default options (e.g., `options(digits = 4)`) and environment variables either on the user or the project level (see [https://docs.posit.co/](<https://docs.posit.co/ide/user/ide/guide/environments/r/managing-r.html#rprofile>)). The `.Rprofile` file is run automatically every time you start R or a certain project.
 
-### `.Rprofile`
-
-In general, the `.Rprofile` file is a user-controllable file that enables the user to set default options (e.g., `options(digits = 4)`) and environment variables either on the user or the project level (see [here](<https://support.posit.co/hc/en-us/articles/360047157094-Managing-R-with-Rprofile-Renviron-Rprofile-site-Renviron-site-rsession-conf-and-repos-conf#:~:text=Rprofile%20files%20are%20user%2Dcontrollable,base%20of%20the%20project%20directory.>)). The `.Rprofile` file is run automatically every time you start `R` or a certain project.
-
-In the context of `renv` package, it sources the `activate.R` script that was created by the `renv` package. Recall, this script is run, everytime you (or somebody else) open(s) the project and creates the project environment (e.g., project-specific library).
+In the context of the `renv` package, it sources the `activate.R` script that was created by the `renv` package (see listing @lst-content-rprofile). It is convenient to combine it with the `renv.config.pak.enabled = TRUE` option to enable the use of the `pak` package for installing dependencies.
 
 ```{r}
-#| label: content-rprofile
+#| lst-label: lst-content-rprofile
+#| lst-cap: Example `.Rprofile`
 #| eval: false
-#| code-line-numbers: false
-#| column: margin
+#| echo: true
+#| code-line-numbers: true
+
 source("renv/activate.R")
+options(renv.config.pak.enabled = TRUE) # optional
+```
+
+Recall, this script is run, every time you (or somebody else) open(s) the project and creates the project environment (e.g., project-specific library).
+
+
+::: {.callout-important title="Collaboration and the use of version control"}
+
+Ensure that `renv.lock`, `.Rprofile`, `renv/settings.json`, and `renv/activate.R` are committed to version control. Without these files, the environment cannot be recreated.
+
+::::
+
+
+
+## Computational Pipelines
+
+### What are pipelines and why you should construe them
+
+> A pipeline is a series of interconnected (computational) steps/tasks that perform a specific operation and are executed in a specific order.  ([missing reference](https://en.wikipedia.org/wiki/Pipeline_(computing)))
+
+
+As the definition suggests, there is no predefined structure for pipelines; they can be designed according to the specific requirements of the project. In our context, we often focus either on data processing pipelines (see @fig-pipeline-data) or on research project (i.e., a single paper) pipelines (see @fig-pipeline-research). 
+
+::: {layout-ncol=2}
+
+
+
+```{mermaid}
+%%| label: fig-pipeline-data
+%%| fig-cap: "A simplified workflow for data processing pipelines."
+%%| echo: false
+---
+config:
+  layout: elk
+  flowchart:
+    nodeSpacing: 10
+    rankSpacing: 20
+    padding: 5
+    diagramPadding: 1
+  themeVariables:
+    fontSize: "14px"
+---
+flowchart TB
+    RD[Raw Data] --> DP
+    subgraph DP[Data Processing]
+    direction TB
+        C[Cleaning] --> T[Transformation]
+        T --> Comp[Derived variables]
+        Comp --> M[Merging]
+    end
+    DP --> PD[Data]
 ```
 
 
-::: {.callout-important appearance="simple" title="Collaboration and the use of version control" collapse="false"}
 
-Ensure that `renv.lock`, `.Rprofile`, `renv/settings.json`, and `renv/activate.R` are commited to version control. Without these files, the environment cannot be recreated.
+```{mermaid}
+%%| label: fig-pipeline-research
+%%| fig-cap: "A simplified workflow for research project pipelines."
+%%| echo: false
+---
+config:
+  layout: elk
+  flowchart:
+    nodeSpacing: 10
+    rankSpacing: 30
+    padding: 5
+    diagramPadding: 1
+  themeVariables:
+    fontSize: "14px"
+---
+flowchart TB
+    D[Data] --> DPDA
 
-::::
+    subgraph DPDA["<br/>"]
+      direction LR
+
+    subgraph DP["Data Processing<br/>"]
+      direction TB
+        V[Validation] --> T[Transformation]
+        T --> Comp[Derived variables]
+    end
+
+
+    subgraph DA["Data Analysis<br/>"]
+    direction TB
+        Descr[Descriptives] --> Mod[Modeling]
+        Mod --> Results 
+        Results --> Viz[Visualization]
+    end
+    DP --> DA
+    end
+    DPDA --> R[Report]
+    
+    style V text-align:left
+    style T text-align:left
+    style Comp text-align:left
+    style Descr text-align:left
+    style Mod text-align:left
+```
+
+
+
+:::
+
+```{mermaid}
+%%| label: pipeline-data
+%%| echo: false
+%%| eval: false
+
+stateDiagram-v2
+    RD --> DP
+    state DP {
+       C --> T
+       T --> Comp
+       Comp --> M
+    }
+    DP --> PD
+
+    RD: <b>Raw Data</b>
+    DP: <b>Data Processing</b>
+    C: <b>Cleaning</b><br/>• Missing/invalid values<br/>• Outliers<br/>• Standardize text
+    T: <b>Transformation</b><br/>• Transform variables<br/>• Aggregate variables <br/>• ... 
+    Comp: <b>Derived variables</b><br/>• Compute scores<br/>• Create indicator variables
+    M: <b>Merging</b><br/>• Combine datasets<br/>• ...
+    PD: <b>Data</b>
+
+    style M text-align:left
+    style C text-align:left
+    style T text-align:left
+    style Comp text-align:left
+```
+
+```{mermaid}
+%%| label: pipeline-research
+%%| echo: false
+%%| eval: false
+---
+config:
+  layout: elk
+  flowchart:
+    nodeSpacing: 10
+    rankSpacing: 30
+    padding: 10
+    diagramPadding: 1
+  themeVariables:
+    fontSize: "14px"
+---
+stateDiagram-v2
+    D --> DP
+    
+    state DP {
+        V --> T
+        T --> Comp
+    }
+
+    state DA {
+        Descr --> Mod
+        Mod --> Viz
+    }
+    
+    DP --> DA 
+    DA --> R
+
+    D: <b>Data</b>
+    DP: <b>Data Processing</b>
+    DA: <b>Data Analysis</b>
+    V: <b>Validation</b>
+    T: <b>Transformation</b>
+    Comp: <b>Derived variables</b>
+    Descr: <b>Descriptives</b>
+    Mod: <b>Modeling</b>
+    Viz: <b>Visualization</b>
+    R: <b>Report</b>
+
+    style V text-align:left
+    style C text-align:left
+    style T text-align:left
+    style Comp text-align:left
+    style Descr text-align:left
+    style Mod text-align:left
+```
+
+
+Using pipelines for data projects comes with several benefits:
+
+- Improve maintainability. Organize the analysis into clearly defined, reusable steps. In R, a typical approach with targets is to write a small function for each task.
+- Support reproducibility. Specify the inputs, code, and dependencies for each step so that others can rerun the analysis with the same data and software environment.
+- Make results traceable. Follow a reported estimate, table, or figure back to the data and processing decisions that produced it.
+- Simplify validation and debugging. Check intermediate outputs and pinpoint where a problem first appears, such as a merge that unexpectedly duplicates student records.
+- Reduce computation time. Workflow managers such as targets can reuse up-to-date results, rerun steps affected by a change, and run independent tasks in parallel.
+- Facilitate collaboration. Explicit inputs and outputs help team members work on separate steps and see which downstream tasks depend on their changes.
+
+
+
+### Set up a Pipeline with targets
+
+To create a pipeline with the `targets` package, you first need to set up your project using the `use_targets()` function, which will generate the `_targets.R` script in which you define the pipeline. You can inspect the generated template in @lst-targets-script-full. An uncommented, slightly leaner, and split version of the template is shown in @lst-targets-preamble @lst-targets-script-altered. 
+
+
+
+
+
+::: {.column-margin}
+
+The {targets} R package user manual can be found at: <https://books.ropensci.org/targets/>
+
+<br>
+
+Do not forget to install the `targets` package before using it.
+
+```{r}
+#| label: targets-version
+#| code-line-numbers: false
+# install.packages("targets")
+packageVersion("targets")
+```
+
+:::
+
+```{r}
+#| label: setup-targets-workflow
+#| include: false
+library(targets)
+demo_dir <- tempfile("targets-demo-")
+dir.create(demo_dir)
+dir.create(file.path(demo_dir, "R"))
+helper_dir <- normalizePath("R")
+previous_root <- knitr::opts_knit$get("root.dir")
+knitr::opts_knit$set(root.dir = demo_dir)
+
+write_pipeline <- function(target_list_chunk) {
+  code <- knitr::knit_code$get
+  writeLines(c(code("targets-preamble"), "", code(target_list_chunk)), "_targets.R")
+}
+```
+
+
+
+```{r}
+#| label: create-targets-template
+#| include: false
+targets::use_targets()
+```
+
+```{r}
+#| label: targets-script-full
+#| lst-label: lst-targets-script-full
+#| lst-cap: "The generated _targets.R template"
+#| code: !expr readLines(file.path(demo_dir, "_targets.R"))
+#| eval: false
+#| code-fold: true
+```
+
+```{r}
+#| label: targets-preamble
+#| lst-label: lst-targets-preamble
+#| lst-cap: "First part of the _targets.R template"
+#| eval: false
+#| echo: true
+
+library(targets)
+
+tar_option_set(packages = "tibble")
+
+tar_source("R")
+```
+
+```{r}
+#| label: targets-script-altered
+#| lst-label: lst-targets-script-altered
+#| lst-cap: "The second part of _targets.R template (simple pipeline)"
+#| eval: false
+#| echo: true
+
+list( # pipeline definition
+  tar_target(
+    name = data,
+    command = tibble(x = rnorm(100), y = rnorm(100))
+  ),
+  tar_target(
+    name = model,
+    command = coefficients(lm(y ~ x, data = data))
+  )
+)
+```
+
+The first target is the `data` target which generates two independent standard normal distributed variables. The `model` target fits a regression and returns its estimated coefficients. Because its command uses `data`, `targets` knows which step must run first.
+
+
+```{r}
+#| label: write-initial-pipeline
+#| include: false
+write_pipeline("targets-script-altered")
+```
+
+### Running the Pipeline
+
+The first call to `tar_make()` runs the pipeline and caches the results in `_targets/`. The `targets` package automatically detects the dependencies between targets and runs them in the correct order. 
+
+```{r}
+#| label: tar-make-1
+#| code-line-numbers: false
+tar_make()
+```
+
+When you run the pipeline again, `targets` checks whether any target code or inputs have changed. If targets are up-to-date, it skips them and the cached results are reused. If something changes, it reruns only the affected targets and updates the cache.
+
+```{r}
+#| label: tar-make-rerun
+#| code-line-numbers: false
+tar_make()
+```
+
+### Working on the Pipeline
+
+The next step is to extend the pipeline. In the present example, , we made a change to second target (i.e., `summary()`) and extend the pipeline by adding a third target. The third target creates a table of the estimated coefficients. The `table` target depends on the `model` target, so it will run after `model` is complete.
+
+2 changes
+
+```{r}
+#| label: targets-script-table
+#| eval: false
+
+list( # pipeline definition
+  tar_target(
+    name = data,
+    command = tibble(x = rnorm(100), y = rnorm(100))
+  ),
+  tar_target(
+    name = model,
+    command = coefficients(summary(lm(y ~ x, data = data)))
+  ),
+  tar_target(
+    name = table,
+    command = knitr::kable(model, format = "pipe", digits = 3)
+  )
+)
+
+```
+
+
+```{r}
+#| label: write-targets-script-table
+#| include: false
+write_pipeline("targets-script-table")
+```
+
+
+
+```{r}
+#| label: tar-make-table
+#| eval: true
+#| code-line-numbers: false
+tar_make()
+```
+
+To access the results, read the stored objects by using either the `tar_read` or `tar_load`function. For example, to retrieve the `table` target, use:
+
+```{r}
+#| label: tar-read-table
+#| code-line-numbers: false
+tar_read(table)
+```
+
+### Use Functions instead of Inline Commands
+
+As commands grow, it is recommended to move them into functions and keep the dependencies visible in `_targets.R`. Save each function below in its own file under `R/`. This version also changes the simulation. The default slope is now 2, so the fitted slope estimates a known nonzero value.
+
+```{r}
+#| label: prepare-target-functions
+#| include: false
+helper_files <- c("sim_data_targets.R", "fit_model.R", "make_results_table.R")
+stopifnot(all(file.copy(file.path(helper_dir, helper_files), "R", overwrite = TRUE)))
+```
+
+::: {.panel-tabset}
+
+#### sim_data_targets.R
+
+```{r}
+#| label: sim-data-targets
+#| code: !expr readLines(file.path(demo_dir, "R", "sim_data_targets.R"), warn = FALSE)
+#| eval: false
+```
+
+#### fit_model.R
+
+```{r}
+#| label: fit-model
+#| code: !expr readLines(file.path(demo_dir, "R", "fit_model.R"), warn = FALSE)
+#| eval: false
+```
+
+#### make_results_table.R
+
+```{r}
+#| label: make-results-table
+#| code: !expr readLines(file.path(demo_dir, "R", "make_results_table.R"), warn = FALSE)
+#| eval: false
+```
+
+:::
+
+Keep the first part at the top of `_targets.R` and replace its target list with the function calls.
+
+```{r}
+#| label: targets-script-sim-data
+#| eval: false
+list(
+  tar_target(data, sim_data_targets()),
+  tar_target(model, fit_model(data)),
+  tar_target(table, make_results_table(model))
+)
+```
+
+```{r}
+#| label: write-targets-script-table-2
+#| include: false
+write_pipeline("targets-script-sim-data")
+```
+
+All three commands have changed, so all targets are outdated. Which targets are outdated can be checked with `tar_outdated()`. 
+
+```{r}
+#| label: tar-outdated
+#| code-line-numbers: false
+tar_outdated()
+```
+
+The output shows the names of the targets. 
+
+```{r}
+#| label: tar-make-2
+#| code-line-numbers: false
+tar_make()
+```
+
+### Inspect the Pipeline
+
+Use `tar_manifest()` to inspect the commands that define the current pipeline.
+
+```{r}
+#| label: tar-manifest
+#| code-line-numbers: false
+tar_manifest()
+```
+
+With the optional `visNetwork` package installed, use `tar_visnetwork()` to see how the inputs to each target connect the three steps.
+
+```{r}
+#| label: tar-visnetwork
+#| code-line-numbers: true
+tar_visnetwork(
+  targets_only = FALSE,
+  outdated = TRUE
+)
+```
+
+```{r}
+#| label: restore-targets-workflow-directory
+#| echo: false
+#| include: false
+knitr::opts_knit$set(root.dir = previous_root)
+```
+
 
 
