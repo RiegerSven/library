@@ -2,18 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.10">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-03-04">
 
-<title>9&nbsp; Graphical Visualization (with ggplot2) – Coding and Teaching Library</title>
+<title>10&nbsp; Graphical Visualization (with ggplot2) – Coding and Teaching Library</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -90,15 +96,15 @@ div.csl-indent {
 <link href="../example-data/data-pre-post.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-cd11bcd1b437ec35c0dee322a6d3547e.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ed01ea5ea51b7811f2dbb77888d42e76.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-fea265e4d3f15a2eb5779d71a5c43514.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -128,7 +134,7 @@ div.csl-indent {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -161,17 +167,17 @@ window.Quarto = {
 <link rel="stylesheet" href="../include/webex.css">
 </head>
 
-<body class="nav-sidebar floating slimcontent quarto-light">
+<body class="nav-sidebar floating slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../working-with-data/graphical-visualization.html">Working with Data</a></li><li class="breadcrumb-item"><a href="../working-with-data/graphical-visualization.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Graphical Visualization (with <code>ggplot2</code>)</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../working-with-data/graphical-visualization.html">Working with Data</a></li><li class="breadcrumb-item"><a href="../working-with-data/graphical-visualization.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Graphical Visualization (with <code>ggplot2</code>)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -182,11 +188,12 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Coding and Teaching Library</a> 
-        <div class="sidebar-tools-main">
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://bsky.app" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-bluesky"></i></a>
     <a href="https://github.com/RiegerSven/library" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
   <div class="quarto-reader-toggle-btn">
@@ -211,13 +218,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Software</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Software</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../software/road-to-reproducible-projects.html" class="sidebar-item-text sidebar-link">
@@ -238,72 +242,72 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../software/more-on-r-programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">More on R Programming</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../software/introduction-to-quarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A not so short introduction to Quarto</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">A not so short introduction to Quarto</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../software/quarto-and-zotero.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Use Quarto with Zotero</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Quarto and Zotero</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../software/setup-a-project-environment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Setup a project environment</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Setting Up a Reproducible Project Environment</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Example Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Example Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../example-data/data-hsb.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">High School and Beyond</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">High School and Beyond</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../example-data/data-pre-post.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Simulated Pre- and Post-Test Data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Simulated Pre- and Post-Test Data</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Working with Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Working with Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../working-with-data/graphical-visualization.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Graphical Visualization (with <code>ggplot2</code>)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Graphical Visualization (with <code>ggplot2</code>)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../working-with-data/descriptive-statistics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../working-with-data/correlation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Correlation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Correlation</span></span></a>
   </div>
 </li>
       </ul>
@@ -320,56 +324,56 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
   <li><a href="#revealjs-presentation" id="toc-revealjs-presentation" class="nav-link active" data-scroll-target="#revealjs-presentation">Revealjs Presentation</a></li>
-  <li><a href="#purpose-of-data-visualizing" id="toc-purpose-of-data-visualizing" class="nav-link" data-scroll-target="#purpose-of-data-visualizing"><span class="header-section-number">9.1</span> Purpose of Data Visualizing</a></li>
-  <li><a href="#some-example-diagrams" id="toc-some-example-diagrams" class="nav-link" data-scroll-target="#some-example-diagrams"><span class="header-section-number">9.2</span> (Some) Example Diagrams</a></li>
-  <li><a href="#ggplot2-pkg" id="toc-ggplot2-pkg" class="nav-link" data-scroll-target="#ggplot2-pkg"><span class="header-section-number">9.3</span> The <code>ggplot2</code> package</a>
+  <li><a href="#purpose-of-data-visualizing" id="toc-purpose-of-data-visualizing" class="nav-link" data-scroll-target="#purpose-of-data-visualizing"><span class="header-section-number">10.1</span> Purpose of Data Visualizing</a></li>
+  <li><a href="#some-example-diagrams" id="toc-some-example-diagrams" class="nav-link" data-scroll-target="#some-example-diagrams"><span class="header-section-number">10.2</span> (Some) Example Diagrams</a></li>
+  <li><a href="#ggplot2-pkg" id="toc-ggplot2-pkg" class="nav-link" data-scroll-target="#ggplot2-pkg"><span class="header-section-number">10.3</span> The <code>ggplot2</code> package</a>
   <ul class="collapse">
-  <li><a href="#key-comp-ggplot" id="toc-key-comp-ggplot" class="nav-link" data-scroll-target="#key-comp-ggplot"><span class="header-section-number">9.3.1</span> Key Components</a></li>
-  <li><a href="#getting-started-with-ggplot2" id="toc-getting-started-with-ggplot2" class="nav-link" data-scroll-target="#getting-started-with-ggplot2"><span class="header-section-number">9.3.2</span> Getting Started with <code>ggplot2</code></a></li>
+  <li><a href="#key-comp-ggplot" id="toc-key-comp-ggplot" class="nav-link" data-scroll-target="#key-comp-ggplot"><span class="header-section-number">10.3.1</span> Key Components</a></li>
+  <li><a href="#getting-started-with-ggplot2" id="toc-getting-started-with-ggplot2" class="nav-link" data-scroll-target="#getting-started-with-ggplot2"><span class="header-section-number">10.3.2</span> Getting Started with <code>ggplot2</code></a></li>
   </ul></li>
-  <li><a href="#example-data-1" id="toc-example-data-1" class="nav-link" data-scroll-target="#example-data-1"><span class="header-section-number">9.4</span> Example Data</a></li>
-  <li><a href="#mapping-plot-types-to-geom_-layers" id="toc-mapping-plot-types-to-geom_-layers" class="nav-link" data-scroll-target="#mapping-plot-types-to-geom_-layers"><span class="header-section-number">9.5</span> Mapping Plot Types to <code>geom_*</code> Layers</a></li>
-  <li><a href="#barplot" id="toc-barplot" class="nav-link" data-scroll-target="#barplot"><span class="header-section-number">9.6</span> Bar Chart</a>
+  <li><a href="#example-data-1" id="toc-example-data-1" class="nav-link" data-scroll-target="#example-data-1"><span class="header-section-number">10.4</span> Example Data</a></li>
+  <li><a href="#mapping-plot-types-to-geom_-layers" id="toc-mapping-plot-types-to-geom_-layers" class="nav-link" data-scroll-target="#mapping-plot-types-to-geom_-layers"><span class="header-section-number">10.5</span> Mapping Plot Types to <code>geom_*</code> Layers</a></li>
+  <li><a href="#barplot" id="toc-barplot" class="nav-link" data-scroll-target="#barplot"><span class="header-section-number">10.6</span> Bar Chart</a>
   <ul class="collapse">
-  <li><a href="#geom_bar-layer-basic" id="toc-geom_bar-layer-basic" class="nav-link" data-scroll-target="#geom_bar-layer-basic"><span class="header-section-number">9.6.1</span> <code>geom_bar</code> layer (basic)</a></li>
-  <li><a href="#geom_bar-layer-customized" id="toc-geom_bar-layer-customized" class="nav-link" data-scroll-target="#geom_bar-layer-customized"><span class="header-section-number">9.6.2</span> <code>geom_bar</code> layer (customized)</a></li>
+  <li><a href="#geom_bar-layer-basic" id="toc-geom_bar-layer-basic" class="nav-link" data-scroll-target="#geom_bar-layer-basic"><span class="header-section-number">10.6.1</span> <code>geom_bar</code> layer (basic)</a></li>
+  <li><a href="#geom_bar-layer-customized" id="toc-geom_bar-layer-customized" class="nav-link" data-scroll-target="#geom_bar-layer-customized"><span class="header-section-number">10.6.2</span> <code>geom_bar</code> layer (customized)</a></li>
   </ul></li>
-  <li><a href="#hist" id="toc-hist" class="nav-link" data-scroll-target="#hist"><span class="header-section-number">9.7</span> Histogram</a>
+  <li><a href="#hist" id="toc-hist" class="nav-link" data-scroll-target="#hist"><span class="header-section-number">10.7</span> Histogram</a>
   <ul class="collapse">
-  <li><a href="#geom_histogram-layer-basic" id="toc-geom_histogram-layer-basic" class="nav-link" data-scroll-target="#geom_histogram-layer-basic"><span class="header-section-number">9.7.1</span> <code>geom_histogram</code> layer (basic)</a></li>
-  <li><a href="#hist-cust" id="toc-hist-cust" class="nav-link" data-scroll-target="#hist-cust"><span class="header-section-number">9.7.2</span> <code>geom_histogram</code> layer (customized)</a></li>
+  <li><a href="#geom_histogram-layer-basic" id="toc-geom_histogram-layer-basic" class="nav-link" data-scroll-target="#geom_histogram-layer-basic"><span class="header-section-number">10.7.1</span> <code>geom_histogram</code> layer (basic)</a></li>
+  <li><a href="#hist-cust" id="toc-hist-cust" class="nav-link" data-scroll-target="#hist-cust"><span class="header-section-number">10.7.2</span> <code>geom_histogram</code> layer (customized)</a></li>
   </ul></li>
-  <li><a href="#scatterplot" id="toc-scatterplot" class="nav-link" data-scroll-target="#scatterplot"><span class="header-section-number">9.8</span> Scatterplot</a>
+  <li><a href="#scatterplot" id="toc-scatterplot" class="nav-link" data-scroll-target="#scatterplot"><span class="header-section-number">10.8</span> Scatterplot</a>
   <ul class="collapse">
-  <li><a href="#geom_point-layer-basic" id="toc-geom_point-layer-basic" class="nav-link" data-scroll-target="#geom_point-layer-basic"><span class="header-section-number">9.8.1</span> <code>geom_point</code> layer (basic)</a></li>
-  <li><a href="#geom_point-layer-customized" id="toc-geom_point-layer-customized" class="nav-link" data-scroll-target="#geom_point-layer-customized"><span class="header-section-number">9.8.2</span> <code>geom_point</code> layer (customized)</a></li>
-  <li><a href="#geom_point-layer-colored-by-group" id="toc-geom_point-layer-colored-by-group" class="nav-link" data-scroll-target="#geom_point-layer-colored-by-group"><span class="header-section-number">9.8.3</span> <code>geom_point</code> layer (colored by group)</a></li>
+  <li><a href="#geom_point-layer-basic" id="toc-geom_point-layer-basic" class="nav-link" data-scroll-target="#geom_point-layer-basic"><span class="header-section-number">10.8.1</span> <code>geom_point</code> layer (basic)</a></li>
+  <li><a href="#geom_point-layer-customized" id="toc-geom_point-layer-customized" class="nav-link" data-scroll-target="#geom_point-layer-customized"><span class="header-section-number">10.8.2</span> <code>geom_point</code> layer (customized)</a></li>
+  <li><a href="#geom_point-layer-colored-by-group" id="toc-geom_point-layer-colored-by-group" class="nav-link" data-scroll-target="#geom_point-layer-colored-by-group"><span class="header-section-number">10.8.3</span> <code>geom_point</code> layer (colored by group)</a></li>
   </ul></li>
-  <li><a href="#boxplot" id="toc-boxplot" class="nav-link" data-scroll-target="#boxplot"><span class="header-section-number">9.9</span> Boxplot</a>
+  <li><a href="#boxplot" id="toc-boxplot" class="nav-link" data-scroll-target="#boxplot"><span class="header-section-number">10.9</span> Boxplot</a>
   <ul class="collapse">
-  <li><a href="#geom_boxplot-layer-basic" id="toc-geom_boxplot-layer-basic" class="nav-link" data-scroll-target="#geom_boxplot-layer-basic"><span class="header-section-number">9.9.1</span> <code>geom_boxplot</code> layer (basic)</a></li>
-  <li><a href="#geom_boxplot-layer-customized" id="toc-geom_boxplot-layer-customized" class="nav-link" data-scroll-target="#geom_boxplot-layer-customized"><span class="header-section-number">9.9.2</span> <code>geom_boxplot</code> layer (customized)</a></li>
+  <li><a href="#geom_boxplot-layer-basic" id="toc-geom_boxplot-layer-basic" class="nav-link" data-scroll-target="#geom_boxplot-layer-basic"><span class="header-section-number">10.9.1</span> <code>geom_boxplot</code> layer (basic)</a></li>
+  <li><a href="#geom_boxplot-layer-customized" id="toc-geom_boxplot-layer-customized" class="nav-link" data-scroll-target="#geom_boxplot-layer-customized"><span class="header-section-number">10.9.2</span> <code>geom_boxplot</code> layer (customized)</a></li>
   </ul></li>
-  <li><a href="#more-adjustment-options" id="toc-more-adjustment-options" class="nav-link" data-scroll-target="#more-adjustment-options"><span class="header-section-number">9.10</span> More Adjustment Options</a>
+  <li><a href="#more-adjustment-options" id="toc-more-adjustment-options" class="nav-link" data-scroll-target="#more-adjustment-options"><span class="header-section-number">10.10</span> More Adjustment Options</a>
   <ul class="collapse">
-  <li><a href="#facetting-plots" id="toc-facetting-plots" class="nav-link" data-scroll-target="#facetting-plots"><span class="header-section-number">9.10.1</span> Facetting plots</a></li>
-  <li><a href="#labeling-factors" id="toc-labeling-factors" class="nav-link" data-scroll-target="#labeling-factors"><span class="header-section-number">9.10.2</span> Labeling factors</a></li>
+  <li><a href="#facetting-plots" id="toc-facetting-plots" class="nav-link" data-scroll-target="#facetting-plots"><span class="header-section-number">10.10.1</span> Facetting plots</a></li>
+  <li><a href="#labeling-factors" id="toc-labeling-factors" class="nav-link" data-scroll-target="#labeling-factors"><span class="header-section-number">10.10.2</span> Labeling factors</a></li>
   </ul></li>
-  <li><a href="#some-questions" id="toc-some-questions" class="nav-link" data-scroll-target="#some-questions"><span class="header-section-number">9.11</span> Some Questions</a></li>
+  <li><a href="#some-questions" id="toc-some-questions" class="nav-link" data-scroll-target="#some-questions"><span class="header-section-number">10.11</span> Some Questions</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/RiegerSven/library/edit/main/working-with-data/graphical-visualization.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/RiegerSven/library/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/RiegerSven/library/blob/main/working-with-data/graphical-visualization.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../working-with-data/graphical-visualization.html">Working with Data</a></li><li class="breadcrumb-item"><a href="../working-with-data/graphical-visualization.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Graphical Visualization (with <code>ggplot2</code>)</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../working-with-data/graphical-visualization.html">Working with Data</a></li><li class="breadcrumb-item"><a href="../working-with-data/graphical-visualization.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Graphical Visualization (with <code>ggplot2</code>)</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Graphical Visualization (with <code>ggplot2</code>)</span></h1>
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Graphical Visualization (with <code>ggplot2</code>)</span></h1>
 </div>
 
 
@@ -405,8 +409,8 @@ window.Quarto = {
 <p><iframe class="responsive-iframe" src="../_slides/working-with-data/graphical-visualization.html"></iframe></p>
 </div>
 </section>
-<section id="purpose-of-data-visualizing" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="purpose-of-data-visualizing"><span class="header-section-number">9.1</span> Purpose of Data Visualizing</h2>
+<section id="purpose-of-data-visualizing" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="purpose-of-data-visualizing"><span class="header-section-number">10.1</span> Purpose of Data Visualizing</h2>
 <p>The purpose of data visualizing is versatile as it…</p>
 <div class="incremental">
 <ul class="incremental">
@@ -418,8 +422,8 @@ window.Quarto = {
 </ul>
 </div>
 </section>
-<section id="some-example-diagrams" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="some-example-diagrams"><span class="header-section-number">9.2</span> (Some) Example Diagrams</h2>
+<section id="some-example-diagrams" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="some-example-diagrams"><span class="header-section-number">10.2</span> (Some) Example Diagrams</h2>
 <div class="quarto-layout-panel" data-layout="[[1,1,1],[1,1,1]]">
 <div class="quarto-layout-row">
 <div class="fragment quarto-layout-cell" data-fragment-index="1" style="flex-basis: 33.3%;justify-content: flex-start;">
@@ -485,17 +489,18 @@ window.Quarto = {
 <p>But there are more such as Dot plots, venn diagrams, maps, networks, &amp; many more…!</p>
 </div>
 </section>
-<section id="ggplot2-pkg" class="level2 page-columns page-full" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="ggplot2-pkg"><span class="header-section-number">9.3</span> The <code>ggplot2</code> package</h2>
+<section id="ggplot2-pkg" class="level2 page-columns page-full" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="ggplot2-pkg"><span class="header-section-number">10.3</span> The <code>ggplot2</code> package</h2>
+<p><strong>Preface</strong></p>
 <p>First of all, there are other graphical R packages such as:</p>
 <ul>
-<li>the <code>base</code> <span class="citation" data-cites="R-base">(<a href="../references.html#ref-R-base" role="doc-biblioref">R Core Team, 2025</a>)</span> solution (e.g., <code>plot()</code> function)</li>
+<li>the <code>base</code> <span class="citation" data-cites="R-base">(<a href="../references.html#ref-R-base" role="doc-biblioref">R Core Team, 2026</a>)</span> solution (e.g., <code>plot()</code> function)</li>
 <li><code>lattice</code> package <span class="citation" data-cites="lattice2008">(<a href="../references.html#ref-lattice2008" role="doc-biblioref">Sarkar, 2008</a>)</span></li>
 <li><code>plotly</code> package <span class="citation" data-cites="R-plotly">(<a href="../references.html#ref-R-plotly" role="doc-biblioref">Sievert et al., 2026</a>)</span></li>
 <li>…</li>
 </ul>
 <div class="fragment">
-<p>The <code>ggplot2</code> package <span class="citation" data-cites="R-ggplot2">(<a href="../references.html#ref-R-ggplot2" role="doc-biblioref">Wickham et al., 2026</a>)</span> …</p>
+<p>The <code>ggplot2</code> package <span class="citation" data-cites="R-ggplot2 wickham2011">(<a href="../references.html#ref-wickham2011" role="doc-biblioref">Wickham, 2011</a>; <a href="../references.html#ref-R-ggplot2" role="doc-biblioref"><span class="nocase">Wickham et al.</span>, 2026</a>)</span> …</p>
 </div>
 <div class="incremental">
 <ul class="incremental">
@@ -505,21 +510,16 @@ window.Quarto = {
 <li><p>belongs to the <code>tidyverse</code> <span class="citation" data-cites="R-tidyverse">(<a href="../references.html#ref-R-tidyverse" role="doc-biblioref">Wickham, 2023</a>)</span> package collection</p></li>
 </ul>
 </div>
-
-<div class="no-row-height column-margin column-container"><div class="margin-aside">
-<div class="fragment">
-<p>see <span class="citation" data-cites="wickham2011">Wickham (<a href="../references.html#ref-wickham2011" role="doc-biblioref">2011</a>)</span></p>
-</div>
-</div></div><section id="key-comp-ggplot" class="level3 page-columns page-full" data-number="9.3.1">
-<h3 data-number="9.3.1" class="anchored" data-anchor-id="key-comp-ggplot"><span class="header-section-number">9.3.1</span> Key Components</h3>
+<section id="key-comp-ggplot" class="level3 page-columns page-full" data-number="10.3.1">
+<h3 data-number="10.3.1" class="anchored" data-anchor-id="key-comp-ggplot"><span class="header-section-number">10.3.1</span> Key Components</h3>
 <div class="fragment">
 <p>Every <code>ggplot</code> needs <span class="fragment highlight-blue">3 components</span> to produce a plot:</p>
 </div>
 <div class="fragment">
 <div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-20"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-20" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-20-1" class="code-annotation-target"><a href="#annotated-cell-20-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> diamonds,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-20" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-20-2" class="code-annotation-target"><a href="#annotated-cell-20-2"></a>       <span class="fu">aes</span>(<span class="at">x =</span> price, <span class="at">y =</span> carat)) <span class="sc">+</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-20" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-20-3" class="code-annotation-target"><a href="#annotated-cell-20-3"></a>    <span class="fu">geom_point</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-20"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-20" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-20-1" class="code-annotation-target"><a href="#annotated-cell-20-1" aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> diamonds,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-20" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-20-2" class="code-annotation-target"><a href="#annotated-cell-20-2" aria-label="2"></a>       <span class="fu">aes</span>(<span class="at">x =</span> price, <span class="at">y =</span> carat)) <span class="sc">+</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-20" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-20-3" class="code-annotation-target"><a href="#annotated-cell-20-3" aria-label="3"></a>    <span class="fu">geom_point</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-20" data-target-annotation="1">1</dt>
@@ -557,13 +557,13 @@ Note
 <p><a href="https://ggplot2-book.org/getting-started" class="uri">https://ggplot2-book.org/getting-started</a></p>
 </div>
 </div></div></section>
-<section id="getting-started-with-ggplot2" class="level3" data-number="9.3.2">
-<h3 data-number="9.3.2" class="anchored" data-anchor-id="getting-started-with-ggplot2"><span class="header-section-number">9.3.2</span> Getting Started with <code>ggplot2</code></h3>
+<section id="getting-started-with-ggplot2" class="level3" data-number="10.3.2">
+<h3 data-number="10.3.2" class="anchored" data-anchor-id="getting-started-with-ggplot2"><span class="header-section-number">10.3.2</span> Getting Started with <code>ggplot2</code></h3>
 <div class="fragment">
 <p>First, install and load the package.</p>
 <div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="co">#install.packages("ggplot2")</span></span>
-<span id="cb1-2"><a href="#cb1-2"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co">#install.packages("ggplot2")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="fragment" style="padding-top: 0.5em;">
@@ -575,15 +575,15 @@ Note
 <div class="fragment" style="padding-top: 0.5em;">
 <p>Further, you can customize the theme by using <code>theme_update()</code> function. For example, you can change the text size, font family, and color.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a><span class="co"># install.packages("extrafont") # this may take a while</span></span>
-<span id="cb3-2"><a href="#cb3-2"></a>extrafont<span class="sc">::</span><span class="fu">loadfonts</span>() </span>
-<span id="cb3-3"><a href="#cb3-3"></a><span class="fu">theme_update</span>(<span class="at">text =</span> <span class="fu">element_text</span>(</span>
-<span id="cb3-4"><a href="#cb3-4"></a>    <span class="at">size=</span><span class="dv">25</span>,</span>
-<span id="cb3-5"><a href="#cb3-5"></a>    <span class="at">family=</span><span class="st">"Helvetica"</span>,</span>
-<span id="cb3-6"><a href="#cb3-6"></a>    <span class="at">color =</span> <span class="st">"blue"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="co"># install.packages("extrafont") # this may take a while</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>extrafont<span class="sc">::</span><span class="fu">loadfonts</span>() </span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a><span class="fu">theme_update</span>(<span class="at">text =</span> <span class="fu">element_text</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a>    <span class="at">size=</span><span class="dv">25</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a>    <span class="at">family=</span><span class="st">"Helvetica"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>    <span class="at">color =</span> <span class="st">"blue"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="callout callout-style-default callout-warning callout-titled" title="Or going crazy with a custom theme...">
+<div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -596,34 +596,34 @@ Note
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a><span class="co">#extrafont::loadfonts()</span></span>
-<span id="cb4-2"><a href="#cb4-2"></a>myTheme <span class="ot">&lt;-</span> <span class="fu">theme_set</span>(<span class="fu">theme_classic</span>()) <span class="sc">+</span></span>
-<span id="cb4-3"><a href="#cb4-3"></a>  <span class="fu">theme</span>(</span>
-<span id="cb4-4"><a href="#cb4-4"></a>    <span class="at">text =</span> <span class="fu">element_text</span>(</span>
-<span id="cb4-5"><a href="#cb4-5"></a>        <span class="at">size =</span> <span class="dv">25</span>, </span>
-<span id="cb4-6"><a href="#cb4-6"></a>        <span class="at">family =</span> <span class="st">"Comic Sans MS"</span>,</span>
-<span id="cb4-7"><a href="#cb4-7"></a>        <span class="at">color =</span> <span class="st">"pink"</span>),</span>
-<span id="cb4-8"><a href="#cb4-8"></a>    <span class="at">panel.grid.major.y =</span> <span class="fu">element_line</span>(</span>
-<span id="cb4-9"><a href="#cb4-9"></a>      <span class="at">color =</span> <span class="st">"red"</span>,</span>
-<span id="cb4-10"><a href="#cb4-10"></a>      <span class="at">linewidth =</span> <span class="fl">0.5</span>,</span>
-<span id="cb4-11"><a href="#cb4-11"></a>      <span class="at">linetype =</span> <span class="dv">2</span></span>
-<span id="cb4-12"><a href="#cb4-12"></a>    )</span>
-<span id="cb4-13"><a href="#cb4-13"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="co">#extrafont::loadfonts()</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>myTheme <span class="ot">&lt;-</span> <span class="fu">theme_set</span>(<span class="fu">theme_classic</span>()) <span class="sc">+</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>  <span class="fu">theme</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>    <span class="at">text =</span> <span class="fu">element_text</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a>        <span class="at">size =</span> <span class="dv">25</span>, </span>
+<span id="cb4-6"><a href="#cb4-6" aria-label="6"></a>        <span class="at">family =</span> <span class="st">"Comic Sans MS"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-label="7"></a>        <span class="at">color =</span> <span class="st">"pink"</span>),</span>
+<span id="cb4-8"><a href="#cb4-8" aria-label="8"></a>    <span class="at">panel.grid.major.y =</span> <span class="fu">element_line</span>(</span>
+<span id="cb4-9"><a href="#cb4-9" aria-label="9"></a>      <span class="at">color =</span> <span class="st">"red"</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-label="10"></a>      <span class="at">linewidth =</span> <span class="fl">0.5</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-label="11"></a>      <span class="at">linetype =</span> <span class="dv">2</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-label="12"></a>    )</span>
+<span id="cb4-13"><a href="#cb4-13" aria-label="13"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
 </section>
 </section>
-<section id="example-data-1" class="level2 page-columns page-full" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="example-data-1"><span class="header-section-number">9.4</span> Example Data</h2>
-<p>For this exercise, we use (again) a subset of the HSB dataset which is provided in the <code>merTools</code> package <span class="citation" data-cites="R-merTools">(<a href="../references.html#ref-R-merTools" role="doc-biblioref">Knowles &amp; Frederick, 2025</a>)</span>:</p>
+<section id="example-data-1" class="level2 page-columns page-full" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="example-data-1"><span class="header-section-number">10.4</span> Example Data</h2>
+<p>For this exercise, we use (again) a subset of the HSB dataset which is provided in the <code>merTools</code> package <span class="citation" data-cites="R-merTools">(<a href="../references.html#ref-R-merTools" role="doc-biblioref">Knowles &amp; Frederick, 2026</a>)</span>:</p>
 
 <div class="no-row-height column-margin column-container"><div class="">
 <p>For more details on the dataset, see Chapter <a href="../example-data/data-hsb.html">High School and Beyond</a>.</p>
 </div></div><div class="cell" data-output-location="column-fragment">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a>dat <span class="ot">&lt;-</span> merTools<span class="sc">::</span>hsb</span>
-<span id="cb5-2"><a href="#cb5-2"></a><span class="fu">head</span>(dat[,<span class="dv">1</span><span class="sc">:</span><span class="dv">7</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>dat <span class="ot">&lt;-</span> merTools<span class="sc">::</span>hsb</span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="fu">head</span>(dat[,<span class="dv">1</span><span class="sc">:</span><span class="dv">7</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  schid minority female    ses mathach size schtype
 1  1224        0      1 -1.528   5.876  842       0
@@ -635,8 +635,8 @@ Note
 </div>
 </div>
 </section>
-<section id="mapping-plot-types-to-geom_-layers" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="mapping-plot-types-to-geom_-layers"><span class="header-section-number">9.5</span> Mapping Plot Types to <code>geom_*</code> Layers</h2>
+<section id="mapping-plot-types-to-geom_-layers" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="mapping-plot-types-to-geom_-layers"><span class="header-section-number">10.5</span> Mapping Plot Types to <code>geom_*</code> Layers</h2>
 <p>To create different types of plots, you need to use different <code>geom_*</code> layers. Here are some examples:</p>
 <ul>
 <li>bar chart → <code>geom_bar()</code> (<a href="#barplot">jump</a>)</li>
@@ -648,14 +648,14 @@ Note
 <li>…</li>
 </ul>
 </section>
-<section id="barplot" class="level2" data-number="9.6">
-<h2 data-number="9.6" class="anchored" data-anchor-id="barplot"><span class="header-section-number">9.6</span> Bar Chart</h2>
-<section id="geom_bar-layer-basic" class="level3" data-number="9.6.1">
-<h3 data-number="9.6.1" class="anchored" data-anchor-id="geom_bar-layer-basic"><span class="header-section-number">9.6.1</span> <code>geom_bar</code> layer (basic)</h3>
+<section id="barplot" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="barplot"><span class="header-section-number">10.6</span> Bar Chart</h2>
+<section id="geom_bar-layer-basic" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="geom_bar-layer-basic"><span class="header-section-number">10.6.1</span> <code>geom_bar</code> layer (basic)</h3>
 <div class="cell" data-code-annotations="true" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="0" onclick="event.preventDefault();">0</a><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>p_bp <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
-<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2"></a>                <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(female))) <span class="sc">+</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-3" class="code-annotation-target"><a href="#annotated-cell-2-3"></a>            <span class="fu">geom_bar</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="0" onclick="event.preventDefault();">0</a><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1" aria-label="1"></a>p_bp <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
+<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2" aria-label="2"></a>                <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(female))) <span class="sc">+</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-3" class="code-annotation-target"><a href="#annotated-cell-2-3" aria-label="3"></a>            <span class="fu">geom_bar</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-2" data-target-annotation="0">0</dt>
@@ -683,18 +683,18 @@ Note
 </div>
 </div>
 </section>
-<section id="geom_bar-layer-customized" class="level3" data-number="9.6.2">
-<h3 data-number="9.6.2" class="anchored" data-anchor-id="geom_bar-layer-customized"><span class="header-section-number">9.6.2</span> <code>geom_bar</code> layer (customized)</h3>
+<section id="geom_bar-layer-customized" class="level3" data-number="10.6.2">
+<h3 data-number="10.6.2" class="anchored" data-anchor-id="geom_bar-layer-customized"><span class="header-section-number">10.6.2</span> <code>geom_bar</code> layer (customized)</h3>
 <div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-4-1"><a href="#annotated-cell-4-1"></a>p_bp_c <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
-<span id="annotated-cell-4-2"><a href="#annotated-cell-4-2"></a>                <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(female))) <span class="sc">+</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-3" class="code-annotation-target"><a href="#annotated-cell-4-3"></a>            <span class="fu">geom_bar</span>(<span class="at">color =</span> <span class="st">"blue"</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-4-4" class="code-annotation-target"><a href="#annotated-cell-4-4"></a>                     <span class="at">linewidth =</span> <span class="fl">1.5</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-4-5" class="code-annotation-target"><a href="#annotated-cell-4-5"></a>                     <span class="at">fill =</span> <span class="st">"pink"</span>) <span class="sc">+</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-4-6" class="code-annotation-target"><a href="#annotated-cell-4-6"></a>            <span class="fu">scale_x_discrete</span>(</span>
-<span id="annotated-cell-4-7"><a href="#annotated-cell-4-7"></a>               <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"0"</span> <span class="ot">=</span> <span class="st">"Male"</span>,</span>
-<span id="annotated-cell-4-8"><a href="#annotated-cell-4-8"></a>                         <span class="st">"1"</span> <span class="ot">=</span> <span class="st">"Female"</span>)) <span class="sc">+</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-4-9" class="code-annotation-target"><a href="#annotated-cell-4-9"></a>            <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Count"</span>, <span class="at">x =</span> <span class="st">"Gender"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-4-1"><a href="#annotated-cell-4-1" aria-label="1"></a>p_bp_c <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
+<span id="annotated-cell-4-2"><a href="#annotated-cell-4-2" aria-label="2"></a>                <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(female))) <span class="sc">+</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-3" class="code-annotation-target"><a href="#annotated-cell-4-3" aria-label="3"></a>            <span class="fu">geom_bar</span>(<span class="at">color =</span> <span class="st">"blue"</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-4-4" class="code-annotation-target"><a href="#annotated-cell-4-4" aria-label="4"></a>                     <span class="at">linewidth =</span> <span class="fl">1.5</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-4-5" class="code-annotation-target"><a href="#annotated-cell-4-5" aria-label="5"></a>                     <span class="at">fill =</span> <span class="st">"pink"</span>) <span class="sc">+</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-4-6" class="code-annotation-target"><a href="#annotated-cell-4-6" aria-label="6"></a>            <span class="fu">scale_x_discrete</span>(</span>
+<span id="annotated-cell-4-7"><a href="#annotated-cell-4-7" aria-label="7"></a>               <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"0"</span> <span class="ot">=</span> <span class="st">"Male"</span>,</span>
+<span id="annotated-cell-4-8"><a href="#annotated-cell-4-8" aria-label="8"></a>                         <span class="st">"1"</span> <span class="ot">=</span> <span class="st">"Female"</span>)) <span class="sc">+</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-4-9" class="code-annotation-target"><a href="#annotated-cell-4-9" aria-label="9"></a>            <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Count"</span>, <span class="at">x =</span> <span class="st">"Gender"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
@@ -735,14 +735,14 @@ Note
 </div>
 </section>
 </section>
-<section id="hist" class="level2" data-number="9.7">
-<h2 data-number="9.7" class="anchored" data-anchor-id="hist"><span class="header-section-number">9.7</span> Histogram</h2>
-<section id="geom_histogram-layer-basic" class="level3" data-number="9.7.1">
-<h3 data-number="9.7.1" class="anchored" data-anchor-id="geom_histogram-layer-basic"><span class="header-section-number">9.7.1</span> <code>geom_histogram</code> layer (basic)</h3>
+<section id="hist" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="hist"><span class="header-section-number">10.7</span> Histogram</h2>
+<section id="geom_histogram-layer-basic" class="level3" data-number="10.7.1">
+<h3 data-number="10.7.1" class="anchored" data-anchor-id="geom_histogram-layer-basic"><span class="header-section-number">10.7.1</span> <code>geom_histogram</code> layer (basic)</h3>
 <div class="cell" data-code-annotations="below" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="0" onclick="event.preventDefault();">0</a><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>p_hist <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
-<span id="annotated-cell-6-2"><a href="#annotated-cell-6-2"></a>                 <span class="fu">aes</span>(<span class="at">x =</span> mathach)) <span class="sc">+</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-6-3" class="code-annotation-target"><a href="#annotated-cell-6-3"></a>            <span class="fu">geom_histogram</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="0" onclick="event.preventDefault();">0</a><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1" aria-label="1"></a>p_hist <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
+<span id="annotated-cell-6-2"><a href="#annotated-cell-6-2" aria-label="2"></a>                 <span class="fu">aes</span>(<span class="at">x =</span> mathach)) <span class="sc">+</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-6-3" class="code-annotation-target"><a href="#annotated-cell-6-3" aria-label="3"></a>            <span class="fu">geom_histogram</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-6" data-target-annotation="0">0</dt>
@@ -773,20 +773,20 @@ Note
 </div>
 </div>
 </section>
-<section id="hist-cust" class="level3" data-number="9.7.2">
-<h3 data-number="9.7.2" class="anchored" data-anchor-id="hist-cust"><span class="header-section-number">9.7.2</span> <code>geom_histogram</code> layer (customized)</h3>
+<section id="hist-cust" class="level3" data-number="10.7.2">
+<h3 data-number="10.7.2" class="anchored" data-anchor-id="hist-cust"><span class="header-section-number">10.7.2</span> <code>geom_histogram</code> layer (customized)</h3>
 <div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-8-1"><a href="#annotated-cell-8-1"></a>p_hist_c <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,  </span>
-<span id="annotated-cell-8-2"><a href="#annotated-cell-8-2"></a>                   <span class="fu">aes</span>(<span class="at">x =</span> mathach)) <span class="sc">+</span> </span>
-<span id="annotated-cell-8-3"><a href="#annotated-cell-8-3"></a>                <span class="fu">geom_histogram</span>(  </span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-8-4" class="code-annotation-target"><a href="#annotated-cell-8-4"></a>                    <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-8-5" class="code-annotation-target"><a href="#annotated-cell-8-5"></a>                    <span class="at">fill =</span> <span class="st">"white"</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-8-6" class="code-annotation-target"><a href="#annotated-cell-8-6"></a>                    <span class="at">bins =</span> <span class="dv">30</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-8-7" class="code-annotation-target"><a href="#annotated-cell-8-7"></a>                    <span class="at">binwidth =</span> <span class="fl">1.5</span></span>
-<span id="annotated-cell-8-8"><a href="#annotated-cell-8-8"></a>                    ) <span class="sc">+</span> </span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-8-9" class="code-annotation-target"><a href="#annotated-cell-8-9"></a>                <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Count"</span>,</span>
-<span id="annotated-cell-8-10"><a href="#annotated-cell-8-10"></a>                     <span class="at">x =</span> <span class="st">"Math Achievement"</span>,</span>
-<span id="annotated-cell-8-11"><a href="#annotated-cell-8-11"></a>                     <span class="at">title =</span> <span class="st">"My nice histogram"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-8-1"><a href="#annotated-cell-8-1" aria-label="1"></a>p_hist_c <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,  </span>
+<span id="annotated-cell-8-2"><a href="#annotated-cell-8-2" aria-label="2"></a>                   <span class="fu">aes</span>(<span class="at">x =</span> mathach)) <span class="sc">+</span> </span>
+<span id="annotated-cell-8-3"><a href="#annotated-cell-8-3" aria-label="3"></a>                <span class="fu">geom_histogram</span>(  </span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-8-4" class="code-annotation-target"><a href="#annotated-cell-8-4" aria-label="4"></a>                    <span class="at">color =</span> <span class="st">"black"</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-8-5" class="code-annotation-target"><a href="#annotated-cell-8-5" aria-label="5"></a>                    <span class="at">fill =</span> <span class="st">"white"</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-8-6" class="code-annotation-target"><a href="#annotated-cell-8-6" aria-label="6"></a>                    <span class="at">bins =</span> <span class="dv">30</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-8-7" class="code-annotation-target"><a href="#annotated-cell-8-7" aria-label="7"></a>                    <span class="at">binwidth =</span> <span class="fl">1.5</span></span>
+<span id="annotated-cell-8-8"><a href="#annotated-cell-8-8" aria-label="8"></a>                    ) <span class="sc">+</span> </span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-8-9" class="code-annotation-target"><a href="#annotated-cell-8-9" aria-label="9"></a>                <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Count"</span>,</span>
+<span id="annotated-cell-8-10"><a href="#annotated-cell-8-10" aria-label="10"></a>                     <span class="at">x =</span> <span class="st">"Math Achievement"</span>,</span>
+<span id="annotated-cell-8-11"><a href="#annotated-cell-8-11" aria-label="11"></a>                     <span class="at">title =</span> <span class="st">"My nice histogram"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-8" data-target-annotation="1">1</dt>
@@ -827,14 +827,14 @@ Note
 </div>
 </section>
 </section>
-<section id="scatterplot" class="level2" data-number="9.8">
-<h2 data-number="9.8" class="anchored" data-anchor-id="scatterplot"><span class="header-section-number">9.8</span> Scatterplot</h2>
-<section id="geom_point-layer-basic" class="level3" data-number="9.8.1">
-<h3 data-number="9.8.1" class="anchored" data-anchor-id="geom_point-layer-basic"><span class="header-section-number">9.8.1</span> <code>geom_point</code> layer (basic)</h3>
+<section id="scatterplot" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="scatterplot"><span class="header-section-number">10.8</span> Scatterplot</h2>
+<section id="geom_point-layer-basic" class="level3" data-number="10.8.1">
+<h3 data-number="10.8.1" class="anchored" data-anchor-id="geom_point-layer-basic"><span class="header-section-number">10.8.1</span> <code>geom_point</code> layer (basic)</h3>
 <div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="0" onclick="event.preventDefault();">0</a><span id="annotated-cell-10-1" class="code-annotation-target"><a href="#annotated-cell-10-1"></a>p_scp <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
-<span id="annotated-cell-10-2"><a href="#annotated-cell-10-2"></a>                <span class="fu">aes</span>(<span class="at">y =</span> mathach, <span class="at">x =</span> ses)) <span class="sc">+</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-10-3" class="code-annotation-target"><a href="#annotated-cell-10-3"></a>            <span class="fu">geom_point</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="0" onclick="event.preventDefault();">0</a><span id="annotated-cell-10-1" class="code-annotation-target"><a href="#annotated-cell-10-1" aria-label="1"></a>p_scp <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
+<span id="annotated-cell-10-2"><a href="#annotated-cell-10-2" aria-label="2"></a>                <span class="fu">aes</span>(<span class="at">y =</span> mathach, <span class="at">x =</span> ses)) <span class="sc">+</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-10-3" class="code-annotation-target"><a href="#annotated-cell-10-3" aria-label="3"></a>            <span class="fu">geom_point</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-10" data-target-annotation="0">0</dt>
@@ -862,20 +862,20 @@ Note
 </div>
 </div>
 </section>
-<section id="geom_point-layer-customized" class="level3" data-number="9.8.2">
-<h3 data-number="9.8.2" class="anchored" data-anchor-id="geom_point-layer-customized"><span class="header-section-number">9.8.2</span> <code>geom_point</code> layer (customized)</h3>
+<section id="geom_point-layer-customized" class="level3" data-number="10.8.2">
+<h3 data-number="10.8.2" class="anchored" data-anchor-id="geom_point-layer-customized"><span class="header-section-number">10.8.2</span> <code>geom_point</code> layer (customized)</h3>
 <div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-12"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-12-1"><a href="#annotated-cell-12-1"></a>p_scp_c <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,  </span>
-<span id="annotated-cell-12-2"><a href="#annotated-cell-12-2"></a>                  <span class="fu">aes</span>(<span class="at">y =</span> mathach, <span class="at">x =</span> ses)) <span class="sc">+</span> </span>
-<span id="annotated-cell-12-3"><a href="#annotated-cell-12-3"></a>            <span class="fu">geom_point</span>(  </span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-12-4" class="code-annotation-target"><a href="#annotated-cell-12-4"></a>                <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-12-5" class="code-annotation-target"><a href="#annotated-cell-12-5"></a>                <span class="at">fill =</span> <span class="st">"white"</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-12-6" class="code-annotation-target"><a href="#annotated-cell-12-6"></a>                <span class="at">size =</span> <span class="dv">3</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-12-7" class="code-annotation-target"><a href="#annotated-cell-12-7"></a>                <span class="at">shape =</span> <span class="dv">21</span></span>
-<span id="annotated-cell-12-8"><a href="#annotated-cell-12-8"></a>                ) <span class="sc">+</span> </span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-12-9" class="code-annotation-target"><a href="#annotated-cell-12-9"></a>            <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Math Achievement"</span>,</span>
-<span id="annotated-cell-12-10"><a href="#annotated-cell-12-10"></a>                 <span class="at">x =</span> <span class="st">"Socioeconomic status"</span>,</span>
-<span id="annotated-cell-12-11"><a href="#annotated-cell-12-11"></a>                 <span class="at">title =</span> <span class="st">"A scatterplot"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-12"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-12-1"><a href="#annotated-cell-12-1" aria-label="1"></a>p_scp_c <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,  </span>
+<span id="annotated-cell-12-2"><a href="#annotated-cell-12-2" aria-label="2"></a>                  <span class="fu">aes</span>(<span class="at">y =</span> mathach, <span class="at">x =</span> ses)) <span class="sc">+</span> </span>
+<span id="annotated-cell-12-3"><a href="#annotated-cell-12-3" aria-label="3"></a>            <span class="fu">geom_point</span>(  </span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-12-4" class="code-annotation-target"><a href="#annotated-cell-12-4" aria-label="4"></a>                <span class="at">color =</span> <span class="st">"black"</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-12-5" class="code-annotation-target"><a href="#annotated-cell-12-5" aria-label="5"></a>                <span class="at">fill =</span> <span class="st">"white"</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-12-6" class="code-annotation-target"><a href="#annotated-cell-12-6" aria-label="6"></a>                <span class="at">size =</span> <span class="dv">3</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-12-7" class="code-annotation-target"><a href="#annotated-cell-12-7" aria-label="7"></a>                <span class="at">shape =</span> <span class="dv">21</span></span>
+<span id="annotated-cell-12-8"><a href="#annotated-cell-12-8" aria-label="8"></a>                ) <span class="sc">+</span> </span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-12-9" class="code-annotation-target"><a href="#annotated-cell-12-9" aria-label="9"></a>            <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Math Achievement"</span>,</span>
+<span id="annotated-cell-12-10"><a href="#annotated-cell-12-10" aria-label="10"></a>                 <span class="at">x =</span> <span class="st">"Socioeconomic status"</span>,</span>
+<span id="annotated-cell-12-11"><a href="#annotated-cell-12-11" aria-label="11"></a>                 <span class="at">title =</span> <span class="st">"A scatterplot"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-12" data-target-annotation="1">1</dt>
@@ -915,22 +915,22 @@ Note
 </div>
 </div>
 </section>
-<section id="geom_point-layer-colored-by-group" class="level3" data-number="9.8.3">
-<h3 data-number="9.8.3" class="anchored" data-anchor-id="geom_point-layer-colored-by-group"><span class="header-section-number">9.8.3</span> <code>geom_point</code> layer (colored by group)</h3>
+<section id="geom_point-layer-colored-by-group" class="level3" data-number="10.8.3">
+<h3 data-number="10.8.3" class="anchored" data-anchor-id="geom_point-layer-colored-by-group"><span class="header-section-number">10.8.3</span> <code>geom_point</code> layer (colored by group)</h3>
 <div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-14"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-14-1"><a href="#annotated-cell-14-1"></a>p_scp_c2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,  </span>
-<span id="annotated-cell-14-2"><a href="#annotated-cell-14-2"></a>                   <span class="fu">aes</span>(<span class="at">y =</span> mathach, <span class="at">x =</span> ses)) <span class="sc">+</span> </span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-14-3" class="code-annotation-target"><a href="#annotated-cell-14-3"></a>                <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> <span class="fu">factor</span>(female)),</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-14-4" class="code-annotation-target"><a href="#annotated-cell-14-4"></a>                           <span class="at">alpha =</span> .<span class="dv">5</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-14-5" class="code-annotation-target"><a href="#annotated-cell-14-5"></a>                           <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-14-6" class="code-annotation-target"><a href="#annotated-cell-14-6"></a>                <span class="fu">scale_color_manual</span>(</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-14-7" class="code-annotation-target"><a href="#annotated-cell-14-7"></a>                  <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"red"</span>),</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="6" onclick="event.preventDefault();">6</a><span id="annotated-cell-14-8" class="code-annotation-target"><a href="#annotated-cell-14-8"></a>                  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0"</span> <span class="ot">=</span> <span class="st">"Male"</span>,</span>
-<span id="annotated-cell-14-9"><a href="#annotated-cell-14-9"></a>                             <span class="st">"1"</span> <span class="ot">=</span> <span class="st">"Female"</span>)) <span class="sc">+</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="7" onclick="event.preventDefault();">7</a><span id="annotated-cell-14-10" class="code-annotation-target"><a href="#annotated-cell-14-10"></a>                <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Math Achievement"</span>,</span>
-<span id="annotated-cell-14-11"><a href="#annotated-cell-14-11"></a>                     <span class="at">x =</span> <span class="st">"Socioeconomic status"</span>,</span>
-<span id="annotated-cell-14-12"><a href="#annotated-cell-14-12"></a>                     <span class="at">color =</span> <span class="st">"Gender"</span>,</span>
-<span id="annotated-cell-14-13"><a href="#annotated-cell-14-13"></a>                     <span class="at">title =</span> <span class="st">"A customized scatterplot"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-14"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-14-1"><a href="#annotated-cell-14-1" aria-label="1"></a>p_scp_c2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,  </span>
+<span id="annotated-cell-14-2"><a href="#annotated-cell-14-2" aria-label="2"></a>                   <span class="fu">aes</span>(<span class="at">y =</span> mathach, <span class="at">x =</span> ses)) <span class="sc">+</span> </span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-14-3" class="code-annotation-target"><a href="#annotated-cell-14-3" aria-label="3"></a>                <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> <span class="fu">factor</span>(female)),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-14-4" class="code-annotation-target"><a href="#annotated-cell-14-4" aria-label="4"></a>                           <span class="at">alpha =</span> .<span class="dv">5</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-14-5" class="code-annotation-target"><a href="#annotated-cell-14-5" aria-label="5"></a>                           <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-14-6" class="code-annotation-target"><a href="#annotated-cell-14-6" aria-label="6"></a>                <span class="fu">scale_color_manual</span>(</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-14-7" class="code-annotation-target"><a href="#annotated-cell-14-7" aria-label="7"></a>                  <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"red"</span>),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="6" onclick="event.preventDefault();">6</a><span id="annotated-cell-14-8" class="code-annotation-target"><a href="#annotated-cell-14-8" aria-label="8"></a>                  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0"</span> <span class="ot">=</span> <span class="st">"Male"</span>,</span>
+<span id="annotated-cell-14-9"><a href="#annotated-cell-14-9" aria-label="9"></a>                             <span class="st">"1"</span> <span class="ot">=</span> <span class="st">"Female"</span>)) <span class="sc">+</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="7" onclick="event.preventDefault();">7</a><span id="annotated-cell-14-10" class="code-annotation-target"><a href="#annotated-cell-14-10" aria-label="10"></a>                <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Math Achievement"</span>,</span>
+<span id="annotated-cell-14-11"><a href="#annotated-cell-14-11" aria-label="11"></a>                     <span class="at">x =</span> <span class="st">"Socioeconomic status"</span>,</span>
+<span id="annotated-cell-14-12"><a href="#annotated-cell-14-12" aria-label="12"></a>                     <span class="at">color =</span> <span class="st">"Gender"</span>,</span>
+<span id="annotated-cell-14-13"><a href="#annotated-cell-14-13" aria-label="13"></a>                     <span class="at">title =</span> <span class="st">"A customized scatterplot"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-14" data-target-annotation="1">1</dt>
@@ -979,15 +979,15 @@ Note
 </div>
 </section>
 </section>
-<section id="boxplot" class="level2" data-number="9.9">
-<h2 data-number="9.9" class="anchored" data-anchor-id="boxplot"><span class="header-section-number">9.9</span> Boxplot</h2>
-<section id="geom_boxplot-layer-basic" class="level3" data-number="9.9.1">
-<h3 data-number="9.9.1" class="anchored" data-anchor-id="geom_boxplot-layer-basic"><span class="header-section-number">9.9.1</span> <code>geom_boxplot</code> layer (basic)</h3>
+<section id="boxplot" class="level2" data-number="10.9">
+<h2 data-number="10.9" class="anchored" data-anchor-id="boxplot"><span class="header-section-number">10.9</span> Boxplot</h2>
+<section id="geom_boxplot-layer-basic" class="level3" data-number="10.9.1">
+<h3 data-number="10.9.1" class="anchored" data-anchor-id="geom_boxplot-layer-basic"><span class="header-section-number">10.9.1</span> <code>geom_boxplot</code> layer (basic)</h3>
 <div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-16"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-16" data-target-annotation="0" onclick="event.preventDefault();">0</a><span id="annotated-cell-16-1" class="code-annotation-target"><a href="#annotated-cell-16-1"></a>p_boxp <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
-<span id="annotated-cell-16-2"><a href="#annotated-cell-16-2"></a>                <span class="fu">aes</span>(<span class="at">y =</span> mathach,</span>
-<span id="annotated-cell-16-3"><a href="#annotated-cell-16-3"></a>                    <span class="at">x =</span> <span class="fu">factor</span>(schtype))) <span class="sc">+</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-16" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-16-4" class="code-annotation-target"><a href="#annotated-cell-16-4"></a>            <span class="fu">geom_boxplot</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-16"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-16" data-target-annotation="0" onclick="event.preventDefault();">0</a><span id="annotated-cell-16-1" class="code-annotation-target"><a href="#annotated-cell-16-1" aria-label="1"></a>p_boxp <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
+<span id="annotated-cell-16-2"><a href="#annotated-cell-16-2" aria-label="2"></a>                <span class="fu">aes</span>(<span class="at">y =</span> mathach,</span>
+<span id="annotated-cell-16-3"><a href="#annotated-cell-16-3" aria-label="3"></a>                    <span class="at">x =</span> <span class="fu">factor</span>(schtype))) <span class="sc">+</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-16" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-16-4" class="code-annotation-target"><a href="#annotated-cell-16-4" aria-label="4"></a>            <span class="fu">geom_boxplot</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-16" data-target-annotation="0">0</dt>
@@ -1015,21 +1015,21 @@ Note
 </div>
 </div>
 </section>
-<section id="geom_boxplot-layer-customized" class="level3" data-number="9.9.2">
-<h3 data-number="9.9.2" class="anchored" data-anchor-id="geom_boxplot-layer-customized"><span class="header-section-number">9.9.2</span> <code>geom_boxplot</code> layer (customized)</h3>
+<section id="geom_boxplot-layer-customized" class="level3" data-number="10.9.2">
+<h3 data-number="10.9.2" class="anchored" data-anchor-id="geom_boxplot-layer-customized"><span class="header-section-number">10.9.2</span> <code>geom_boxplot</code> layer (customized)</h3>
 <div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-18"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-18-1"><a href="#annotated-cell-18-1"></a>p_boxp_c <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,  </span>
-<span id="annotated-cell-18-2"><a href="#annotated-cell-18-2"></a>                   <span class="fu">aes</span>(<span class="at">y =</span> mathach,</span>
-<span id="annotated-cell-18-3"><a href="#annotated-cell-18-3"></a>                       <span class="at">x =</span> <span class="fu">factor</span>(schtype))) <span class="sc">+</span> </span>
-<span id="annotated-cell-18-4"><a href="#annotated-cell-18-4"></a>                <span class="fu">geom_boxplot</span>(  </span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-18-5" class="code-annotation-target"><a href="#annotated-cell-18-5"></a>                    <span class="at">color =</span> <span class="st">"#00ff00"</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-18-6" class="code-annotation-target"><a href="#annotated-cell-18-6"></a>                    <span class="at">fill =</span> <span class="st">"salmon"</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-18-7" class="code-annotation-target"><a href="#annotated-cell-18-7"></a>                    <span class="at">size =</span> <span class="dv">3</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-18-8" class="code-annotation-target"><a href="#annotated-cell-18-8"></a>                    <span class="at">width =</span> <span class="fl">0.5</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-18-9" class="code-annotation-target"><a href="#annotated-cell-18-9"></a>                    <span class="at">staplewidth =</span> <span class="fl">0.25</span>) <span class="sc">+</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="6" onclick="event.preventDefault();">6</a><span id="annotated-cell-18-10" class="code-annotation-target"><a href="#annotated-cell-18-10"></a>                <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Math Achievement"</span>,</span>
-<span id="annotated-cell-18-11"><a href="#annotated-cell-18-11"></a>                     <span class="at">x =</span> <span class="st">"School Type"</span>,</span>
-<span id="annotated-cell-18-12"><a href="#annotated-cell-18-12"></a>                     <span class="at">title =</span> <span class="st">"A customized boxplot"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-18"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-18-1"><a href="#annotated-cell-18-1" aria-label="1"></a>p_boxp_c <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> dat,  </span>
+<span id="annotated-cell-18-2"><a href="#annotated-cell-18-2" aria-label="2"></a>                   <span class="fu">aes</span>(<span class="at">y =</span> mathach,</span>
+<span id="annotated-cell-18-3"><a href="#annotated-cell-18-3" aria-label="3"></a>                       <span class="at">x =</span> <span class="fu">factor</span>(schtype))) <span class="sc">+</span> </span>
+<span id="annotated-cell-18-4"><a href="#annotated-cell-18-4" aria-label="4"></a>                <span class="fu">geom_boxplot</span>(  </span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-18-5" class="code-annotation-target"><a href="#annotated-cell-18-5" aria-label="5"></a>                    <span class="at">color =</span> <span class="st">"#00ff00"</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-18-6" class="code-annotation-target"><a href="#annotated-cell-18-6" aria-label="6"></a>                    <span class="at">fill =</span> <span class="st">"salmon"</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-18-7" class="code-annotation-target"><a href="#annotated-cell-18-7" aria-label="7"></a>                    <span class="at">size =</span> <span class="dv">3</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-18-8" class="code-annotation-target"><a href="#annotated-cell-18-8" aria-label="8"></a>                    <span class="at">width =</span> <span class="fl">0.5</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-18-9" class="code-annotation-target"><a href="#annotated-cell-18-9" aria-label="9"></a>                    <span class="at">staplewidth =</span> <span class="fl">0.25</span>) <span class="sc">+</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="6" onclick="event.preventDefault();">6</a><span id="annotated-cell-18-10" class="code-annotation-target"><a href="#annotated-cell-18-10" aria-label="10"></a>                <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Math Achievement"</span>,</span>
+<span id="annotated-cell-18-11"><a href="#annotated-cell-18-11" aria-label="11"></a>                     <span class="at">x =</span> <span class="st">"School Type"</span>,</span>
+<span id="annotated-cell-18-12"><a href="#annotated-cell-18-12" aria-label="12"></a>                     <span class="at">title =</span> <span class="st">"A customized boxplot"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-18" data-target-annotation="1">1</dt>
@@ -1074,24 +1074,24 @@ Note
 </div>
 </section>
 </section>
-<section id="more-adjustment-options" class="level2" data-number="9.10">
-<h2 data-number="9.10" class="anchored" data-anchor-id="more-adjustment-options"><span class="header-section-number">9.10</span> More Adjustment Options</h2>
-<section id="facetting-plots" class="level3" data-number="9.10.1">
-<h3 data-number="9.10.1" class="anchored" data-anchor-id="facetting-plots"><span class="header-section-number">9.10.1</span> Facetting plots</h3>
+<section id="more-adjustment-options" class="level2" data-number="10.10">
+<h2 data-number="10.10" class="anchored" data-anchor-id="more-adjustment-options"><span class="header-section-number">10.10</span> More Adjustment Options</h2>
+<section id="facetting-plots" class="level3" data-number="10.10.1">
+<h3 data-number="10.10.1" class="anchored" data-anchor-id="facetting-plots"><span class="header-section-number">10.10.1</span> Facetting plots</h3>
 <p>Facetting allows to split data into subsets and display them across different plots. This can be done with the <code>facet_wrap()</code> or <code>facet_grid()</code> functions. To demonstrate the <code>facet_grid()</code> option, I used the customized histogram (<code>p_hist_c</code>) which was generated <a href="#hist-cust">here</a>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="" aria-current="page">row dimension</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">column dimension</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">row and column dimension</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a>p_hist_c <span class="sc">+</span></span>
-<span id="cb17-2"><a href="#cb17-2"></a>     <span class="fu">facet_grid</span>(<span class="at">rows =</span> <span class="fu">vars</span>(female)) <span class="sc">+</span></span>
-<span id="cb17-3"><a href="#cb17-3"></a>     <span class="fu">labs</span>(<span class="at">title =</span> <span class="fu">paste</span>(</span>
-<span id="cb17-4"><a href="#cb17-4"></a>          <span class="st">"Overwrite the title"</span>, </span>
-<span id="cb17-5"><a href="#cb17-5"></a>          <span class="st">"to demonstrate facet_grid"</span>,</span>
-<span id="cb17-6"><a href="#cb17-6"></a>          <span class="st">"(row dimension)"</span>, </span>
-<span id="cb17-7"><a href="#cb17-7"></a>          <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb17-8"><a href="#cb17-8"></a>          )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-label="1"></a>p_hist_c <span class="sc">+</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-label="2"></a>     <span class="fu">facet_grid</span>(<span class="at">rows =</span> <span class="fu">vars</span>(female)) <span class="sc">+</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-label="3"></a>     <span class="fu">labs</span>(<span class="at">title =</span> <span class="fu">paste</span>(</span>
+<span id="cb17-4"><a href="#cb17-4" aria-label="4"></a>          <span class="st">"Overwrite the title"</span>, </span>
+<span id="cb17-5"><a href="#cb17-5" aria-label="5"></a>          <span class="st">"to demonstrate facet_grid"</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-label="6"></a>          <span class="st">"(row dimension)"</span>, </span>
+<span id="cb17-7"><a href="#cb17-7" aria-label="7"></a>          <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-label="8"></a>          )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1103,14 +1103,14 @@ Note
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a>p_hist_c <span class="sc">+</span></span>
-<span id="cb18-2"><a href="#cb18-2"></a>     <span class="fu">facet_grid</span>(<span class="at">cols =</span> <span class="fu">vars</span>(female)) <span class="sc">+</span></span>
-<span id="cb18-3"><a href="#cb18-3"></a>     <span class="fu">labs</span>(<span class="at">title =</span> <span class="fu">paste</span>(</span>
-<span id="cb18-4"><a href="#cb18-4"></a>          <span class="st">"Overwrite the title"</span>, </span>
-<span id="cb18-5"><a href="#cb18-5"></a>          <span class="st">"to demonstrate facet_grid"</span>,</span>
-<span id="cb18-6"><a href="#cb18-6"></a>          <span class="st">"(column dimension)"</span>, </span>
-<span id="cb18-7"><a href="#cb18-7"></a>          <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb18-8"><a href="#cb18-8"></a>          )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-label="1"></a>p_hist_c <span class="sc">+</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-label="2"></a>     <span class="fu">facet_grid</span>(<span class="at">cols =</span> <span class="fu">vars</span>(female)) <span class="sc">+</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-label="3"></a>     <span class="fu">labs</span>(<span class="at">title =</span> <span class="fu">paste</span>(</span>
+<span id="cb18-4"><a href="#cb18-4" aria-label="4"></a>          <span class="st">"Overwrite the title"</span>, </span>
+<span id="cb18-5"><a href="#cb18-5" aria-label="5"></a>          <span class="st">"to demonstrate facet_grid"</span>,</span>
+<span id="cb18-6"><a href="#cb18-6" aria-label="6"></a>          <span class="st">"(column dimension)"</span>, </span>
+<span id="cb18-7"><a href="#cb18-7" aria-label="7"></a>          <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-label="8"></a>          )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1122,15 +1122,15 @@ Note
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1"></a>p_hist_c <span class="sc">+</span></span>
-<span id="cb19-2"><a href="#cb19-2"></a>     <span class="fu">facet_grid</span>(<span class="at">cols =</span> <span class="fu">vars</span>(female),</span>
-<span id="cb19-3"><a href="#cb19-3"></a>                <span class="at">rows =</span> <span class="fu">vars</span>(minority)) <span class="sc">+</span></span>
-<span id="cb19-4"><a href="#cb19-4"></a>     <span class="fu">labs</span>(<span class="at">title =</span> <span class="fu">paste</span>(</span>
-<span id="cb19-5"><a href="#cb19-5"></a>          <span class="st">"Overwrite the title"</span>, </span>
-<span id="cb19-6"><a href="#cb19-6"></a>          <span class="st">"to demonstrate facet_grid"</span>,</span>
-<span id="cb19-7"><a href="#cb19-7"></a>          <span class="st">"(column and row dimension)"</span>, </span>
-<span id="cb19-8"><a href="#cb19-8"></a>          <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb19-9"><a href="#cb19-9"></a>          )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-label="1"></a>p_hist_c <span class="sc">+</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-label="2"></a>     <span class="fu">facet_grid</span>(<span class="at">cols =</span> <span class="fu">vars</span>(female),</span>
+<span id="cb19-3"><a href="#cb19-3" aria-label="3"></a>                <span class="at">rows =</span> <span class="fu">vars</span>(minority)) <span class="sc">+</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-label="4"></a>     <span class="fu">labs</span>(<span class="at">title =</span> <span class="fu">paste</span>(</span>
+<span id="cb19-5"><a href="#cb19-5" aria-label="5"></a>          <span class="st">"Overwrite the title"</span>, </span>
+<span id="cb19-6"><a href="#cb19-6" aria-label="6"></a>          <span class="st">"to demonstrate facet_grid"</span>,</span>
+<span id="cb19-7"><a href="#cb19-7" aria-label="7"></a>          <span class="st">"(column and row dimension)"</span>, </span>
+<span id="cb19-8"><a href="#cb19-8" aria-label="8"></a>          <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-label="9"></a>          )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1143,15 +1143,15 @@ Note
 </div>
 </div>
 </section>
-<section id="labeling-factors" class="level3" data-number="9.10.2">
-<h3 data-number="9.10.2" class="anchored" data-anchor-id="labeling-factors"><span class="header-section-number">9.10.2</span> Labeling factors</h3>
+<section id="labeling-factors" class="level3" data-number="10.10.2">
+<h3 data-number="10.10.2" class="anchored" data-anchor-id="labeling-factors"><span class="header-section-number">10.10.2</span> Labeling factors</h3>
 <p>Labeling factors may helpful for data visualization (not necessarily for data analyses!), because <code>ggplot2</code> then directly access the labels. This can be done with the <code>levels</code> and <code>labels</code> arguments of the <code>factor()</code> function.</p>
 <div class="fragment">
 <div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-30"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-30" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-30-1" class="code-annotation-target"><a href="#annotated-cell-30-1"></a>dat<span class="sc">$</span>Gender <span class="ot">&lt;-</span> <span class="fu">factor</span>(dat<span class="sc">$</span>female,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-30" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-30-2" class="code-annotation-target"><a href="#annotated-cell-30-2"></a>                     <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-30" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-30-3" class="code-annotation-target"><a href="#annotated-cell-30-3"></a>                     <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"male"</span>,</span>
-<span id="annotated-cell-30-4"><a href="#annotated-cell-30-4"></a>                                <span class="st">"female"</span>))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-30"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-30" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-30-1" class="code-annotation-target"><a href="#annotated-cell-30-1" aria-label="1"></a>dat<span class="sc">$</span>Gender <span class="ot">&lt;-</span> <span class="fu">factor</span>(dat<span class="sc">$</span>female,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-30" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-30-2" class="code-annotation-target"><a href="#annotated-cell-30-2" aria-label="2"></a>                     <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-30" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-30-3" class="code-annotation-target"><a href="#annotated-cell-30-3" aria-label="3"></a>                     <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"male"</span>,</span>
+<span id="annotated-cell-30-4"><a href="#annotated-cell-30-4" aria-label="4"></a>                                <span class="st">"female"</span>))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-30" data-target-annotation="1">1</dt>
@@ -1186,11 +1186,11 @@ Note
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
-<span id="cb21-2"><a href="#cb21-2"></a>       <span class="fu">aes</span>(<span class="at">y =</span> mathach, <span class="at">x =</span> <span class="fu">factor</span>(female))) <span class="sc">+</span></span>
-<span id="cb21-3"><a href="#cb21-3"></a>     <span class="fu">geom_boxplot</span>(<span class="at">width =</span> .<span class="dv">2</span>,</span>
-<span id="cb21-4"><a href="#cb21-4"></a>                  <span class="at">staplewidth =</span> .<span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb21-5"><a href="#cb21-5"></a>     <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Boxplot with original female variable"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
+<span id="cb21-2"><a href="#cb21-2" aria-label="2"></a>       <span class="fu">aes</span>(<span class="at">y =</span> mathach, <span class="at">x =</span> <span class="fu">factor</span>(female))) <span class="sc">+</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-label="3"></a>     <span class="fu">geom_boxplot</span>(<span class="at">width =</span> .<span class="dv">2</span>,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-label="4"></a>                  <span class="at">staplewidth =</span> .<span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-label="5"></a>     <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Boxplot with original female variable"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1205,11 +1205,11 @@ Note
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
-<span id="cb22-2"><a href="#cb22-2"></a>       <span class="fu">aes</span>(<span class="at">y =</span> mathach, <span class="at">x =</span> Gender)) <span class="sc">+</span></span>
-<span id="cb22-3"><a href="#cb22-3"></a>     <span class="fu">geom_boxplot</span>(<span class="at">width =</span> .<span class="dv">2</span>,</span>
-<span id="cb22-4"><a href="#cb22-4"></a>                  <span class="at">staplewidth =</span> .<span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb22-5"><a href="#cb22-5"></a>     <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Boxplot with transformed female variable Gender"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> dat,</span>
+<span id="cb22-2"><a href="#cb22-2" aria-label="2"></a>       <span class="fu">aes</span>(<span class="at">y =</span> mathach, <span class="at">x =</span> Gender)) <span class="sc">+</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-label="3"></a>     <span class="fu">geom_boxplot</span>(<span class="at">width =</span> .<span class="dv">2</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-label="4"></a>                  <span class="at">staplewidth =</span> .<span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-label="5"></a>     <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Boxplot with transformed female variable Gender"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1224,9 +1224,9 @@ Note
 </div>
 </section>
 </section>
-<section id="some-questions" class="level2" data-number="9.11">
-<h2 data-number="9.11" class="anchored" data-anchor-id="some-questions"><span class="header-section-number">9.11</span> Some Questions</h2>
-<div class="callout callout-style-default callout-note callout-titled" title="This is work in progress...">
+<section id="some-questions" class="level2" data-number="10.11">
+<h2 data-number="10.11" class="anchored" data-anchor-id="some-questions"><span class="header-section-number">10.11</span> Some Questions</h2>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1245,10 +1245,10 @@ Note
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
 <div id="ref-R-merTools" class="csl-entry" role="listitem">
-Knowles, J. E., &amp; Frederick, C. (2025). <em>merTools: Tools for analyzing mixed effect regression models</em>. <a href="https://doi.org/10.32614/CRAN.package.merTools">https://doi.org/10.32614/CRAN.package.merTools</a>
+Knowles, J. E., &amp; Frederick, C. (2026). <em>merTools: Tools for analyzing mixed effect regression models</em>. <a href="https://jknowles.github.io/merTools/">https://jknowles.github.io/merTools/</a>
 </div>
 <div id="ref-R-base" class="csl-entry" role="listitem">
-R Core Team. (2025). <em>R: A language and environment for statistical computing</em>. R Foundation for Statistical Computing. <a href="https://www.R-project.org/">https://www.R-project.org/</a>
+R Core Team. (2026). <em>R: A language and environment for statistical computing</em>. R Foundation for Statistical Computing. <a href="https://doi.org/10.32614/R.manuals">https://doi.org/10.32614/R.manuals</a>
 </div>
 <div id="ref-lattice2008" class="csl-entry" role="listitem">
 Sarkar, D. (2008). <em>Lattice: Multivariate data visualization with r</em>. Springer. <a href="http://lmdvr.r-forge.r-project.org">http://lmdvr.r-forge.r-project.org</a>
@@ -1263,7 +1263,7 @@ Wickham, H. (2011). Ggplot2. <em>WIREs Computational Statistics</em>, <em>3</em>
 Wickham, H. (2023). <em>Tidyverse: Easily install and load the tidyverse</em>. <a href="https://tidyverse.tidyverse.org">https://tidyverse.tidyverse.org</a>
 </div>
 <div id="ref-R-ggplot2" class="csl-entry" role="listitem">
-Wickham, H., Chang, W., Henry, L., Pedersen, T. L., Takahashi, K., Wilke, C., Woo, K., Yutani, H., Dunnington, D., &amp; van den Brand, T. (2026). <em>ggplot2: Create elegant data visualisations using the grammar of graphics</em>. <a href="https://ggplot2.tidyverse.org">https://ggplot2.tidyverse.org</a>
+<span class="nocase">Wickham, H., Chang, W., Henry, L., Pedersen, T. L., Takahashi, K., Wilke, C., Woo, K., Yutani, H., Dunnington, D., &amp; van den Brand, T.</span> (2026). <em>ggplot2: Create elegant data visualisations using the grammar of graphics</em>. <a href="https://ggplot2.tidyverse.org">https://ggplot2.tidyverse.org</a>
 </div>
 <div id="ref-wilkinson2005" class="csl-entry" role="listitem">
 Wilkinson, L., &amp; Wills, G. (2005). <em>The grammar of graphics</em> (2nd ed). Springer.
@@ -1271,7 +1271,7 @@ Wilkinson, L., &amp; Wills, G. (2005). <em>The grammar of graphics</em> (2nd ed)
 </div>
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script>
 
 /* update total correct if #webex-total_correct exists */
@@ -1552,11 +1552,30 @@ window.onload = function() {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1570,8 +1589,70 @@ window.onload = function() {
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1585,6 +1666,7 @@ window.onload = function() {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1747,44 +1829,54 @@ window.onload = function() {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1883,15 +1975,18 @@ window.onload = function() {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../example-data/data-pre-post.html" class="pagination-link" aria-label="Simulated Pre- and Post-Test Data">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Simulated Pre- and Post-Test Data</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Simulated Pre- and Post-Test Data</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../working-with-data/descriptive-statistics.html" class="pagination-link" aria-label="Descriptive Statistics">
-        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

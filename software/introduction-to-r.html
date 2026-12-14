@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.10">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -10,10 +10,16 @@
 
 <title>3&nbsp; Introduction to R – Coding and Teaching Library</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -86,21 +92,19 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../software/introduction-to-quarto.html" rel="next">
+<link href="../software/more-on-r-programming.html" rel="next">
 <link href="../software/choose-an-ide.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-cd11bcd1b437ec35c0dee322a6d3547e.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ed01ea5ea51b7811f2dbb77888d42e76.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fea265e4d3f15a2eb5779d71a5c43514.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -130,7 +134,7 @@ div.csl-indent {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -163,17 +167,17 @@ window.Quarto = {
 <link rel="stylesheet" href="../include/webex.css">
 </head>
 
-<body class="nav-sidebar floating slimcontent quarto-light">
+<body class="nav-sidebar floating slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../software/road-to-reproducible-projects.html">Software</a></li><li class="breadcrumb-item"><a href="../software/introduction-to-r.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Introduction to R</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../software/road-to-reproducible-projects.html">Software</a></li><li class="breadcrumb-item"><a href="../software/introduction-to-r.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Introduction to R</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -184,11 +188,12 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Coding and Teaching Library</a> 
-        <div class="sidebar-tools-main">
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://bsky.app" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-bluesky"></i></a>
     <a href="https://github.com/RiegerSven/library" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
   <div class="quarto-reader-toggle-btn">
@@ -213,13 +218,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Software</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Software</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../software/road-to-reproducible-projects.html" class="sidebar-item-text sidebar-link">
@@ -240,72 +242,72 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../software/more-on-r-programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">More on R Programming</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../software/introduction-to-quarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A not so short introduction to Quarto</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">A not so short introduction to Quarto</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../software/quarto-and-zotero.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Use Quarto with Zotero</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Quarto and Zotero</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../software/setup-a-project-environment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Setup a project environment</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Setting Up a Reproducible Project Environment</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Example Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Example Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../example-data/data-hsb.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">High School and Beyond</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">High School and Beyond</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../example-data/data-pre-post.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Simulated Pre- and Post-Test Data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Simulated Pre- and Post-Test Data</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Working with Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Working with Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../working-with-data/graphical-visualization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Graphical Visualization (with <code>ggplot2</code>)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Graphical Visualization (with <code>ggplot2</code>)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../working-with-data/descriptive-statistics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../working-with-data/correlation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Correlation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Correlation</span></span></a>
   </div>
 </li>
       </ul>
@@ -322,7 +324,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -333,22 +335,17 @@ window.Quarto = {
   <li><a href="#data-types" id="toc-data-types" class="nav-link" data-scroll-target="#data-types"><span class="header-section-number">3.2.2</span> Data Types</a></li>
   <li><a href="#data-structure" id="toc-data-structure" class="nav-link" data-scroll-target="#data-structure"><span class="header-section-number">3.2.3</span> Data Structures</a></li>
   </ul></li>
-  <li><a href="#baseR-tidyverse" id="toc-baseR-tidyverse" class="nav-link" data-scroll-target="#baseR-tidyverse"><span class="header-section-number">3.3</span> Base <i class="fa-brands fa-r-project fa-l" aria-label="r-project"></i>, Additional Packages and tidyverse</a></li>
-  <li><a href="#more-about-r" id="toc-more-about-r" class="nav-link" data-scroll-target="#more-about-r"><span class="header-section-number">3.4</span> More about R Programming</a>
-  <ul class="collapse">
-  <li><a href="#functions" id="toc-functions" class="nav-link" data-scroll-target="#functions"><span class="header-section-number">3.4.1</span> Functions</a></li>
-  <li><a href="#loops-in-r" id="toc-loops-in-r" class="nav-link" data-scroll-target="#loops-in-r"><span class="header-section-number">3.4.2</span> Loops</a></li>
-  </ul></li>
-  <li><a href="#some-questions" id="toc-some-questions" class="nav-link" data-scroll-target="#some-questions"><span class="header-section-number">3.5</span> Some Questions</a></li>
+  <li><a href="#baseR-tidyverse" id="toc-baseR-tidyverse" class="nav-link" data-scroll-target="#baseR-tidyverse"><span class="header-section-number">3.3</span> Base {{&lt; fa brands r-project size=l &gt;}}, Additional Packages and tidyverse</a></li>
+  <li><a href="#some-questions" id="toc-some-questions" class="nav-link" data-scroll-target="#some-questions"><span class="header-section-number">3.4</span> Some Questions</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/RiegerSven/library/edit/main/software/introduction-to-r.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/RiegerSven/library/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/RiegerSven/library/blob/main/software/introduction-to-r.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../software/road-to-reproducible-projects.html">Software</a></li><li class="breadcrumb-item"><a href="../software/introduction-to-r.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Introduction to R</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../software/road-to-reproducible-projects.html">Software</a></li><li class="breadcrumb-item"><a href="../software/introduction-to-r.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Introduction to R</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Introduction to R</span></h1>
+<h1 class="title"><span id="sec-introduction-to-r" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Introduction to R</span></span></h1>
 </div>
 
 
@@ -467,9 +464,9 @@ window.Quarto = {
 <!-- empty column to create gap -->
 </div><div class="column" style="width:49%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1"></a>a <span class="ot">&lt;-</span> <span class="dv">2</span></span>
-<span id="cb6-2"><a href="#cb6-2"></a>b <span class="ot">&lt;-</span> <span class="dv">4</span></span>
-<span id="cb6-3"><a href="#cb6-3"></a>a <span class="sc">+</span> b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a>a <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>b <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>a <span class="sc">+</span> b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 6</code></pre>
 </div>
@@ -485,10 +482,10 @@ window.Quarto = {
 <!-- empty column to create gap -->
 </div><div class="column" style="width:49%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb8-2"><a href="#cb8-2"></a>  <span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
-<span id="cb8-3"><a href="#cb8-3"></a>  <span class="at">y =</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">6</span></span>
-<span id="cb8-4"><a href="#cb8-4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  <span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>  <span class="at">y =</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">6</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -499,7 +496,7 @@ window.Quarto = {
 <div id="tbl-data-type-R" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-type-R-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3.1: Basic data types in <i class="fa-brands fa-r-project fa-l" aria-label="r-project"></i>
+Table&nbsp;3.1: Basic data types in {{&lt; fa brands r-project size=l &gt;}}
 </figcaption>
 <div aria-describedby="tbl-data-type-R-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -600,15 +597,15 @@ Table&nbsp;3.1: Basic data types in <i class="fa-brands fa-r-project fa-l" aria-
 </div><div class="column" style="width:53%;">
 <p><br></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1"></a>vec <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">6</span>, <span class="sc">-</span><span class="dv">83</span>)</span>
-<span id="cb13-2"><a href="#cb13-2"></a>vec</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a>vec <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">6</span>, <span class="sc">-</span><span class="dv">83</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-label="2"></a>vec</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  45   6 -83</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip callout-titled" title="More on Handling Vectors">
+<div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -622,16 +619,16 @@ Table&nbsp;3.1: Basic data types in <i class="fa-brands fa-r-project fa-l" aria-
 <div class="callout-body-container callout-body">
 <p>Create a vector with the <code>c()</code> function</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1"></a>v <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">6</span>, <span class="sc">-</span><span class="dv">83</span>, <span class="dv">23</span>, <span class="dv">61</span>)</span>
-<span id="cb15-2"><a href="#cb15-2"></a>v</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a>v <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">6</span>, <span class="sc">-</span><span class="dv">83</span>, <span class="dv">23</span>, <span class="dv">61</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-label="2"></a>v</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  45   6 -83  23  61</code></pre>
 </div>
 </div>
 <p>Or a named vector…</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a>vNam <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="dv">45</span>, <span class="at">b =</span> <span class="dv">6</span>, <span class="at">c =</span> <span class="sc">-</span><span class="dv">83</span>, <span class="at">d =</span> <span class="dv">23</span>, <span class="at">e =</span> <span class="dv">61</span>)</span>
-<span id="cb17-2"><a href="#cb17-2"></a>vNam</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-label="1"></a>vNam <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="dv">45</span>, <span class="at">b =</span> <span class="dv">6</span>, <span class="at">c =</span> <span class="sc">-</span><span class="dv">83</span>, <span class="at">d =</span> <span class="dv">23</span>, <span class="at">e =</span> <span class="dv">61</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-label="2"></a>vNam</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  a   b   c   d   e 
  45   6 -83  23  61 </code></pre>
@@ -639,34 +636,34 @@ Table&nbsp;3.1: Basic data types in <i class="fa-brands fa-r-project fa-l" aria-
 </div>
 <p>Count the elements of items contained in vector</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1"></a><span class="fu">length</span>(v)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-label="1"></a><span class="fu">length</span>(v)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 5</code></pre>
 </div>
 </div>
 <p>Vector indexing (by position)</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1"></a>v[<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-label="1"></a>v[<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 45</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1"></a>v[<span class="sc">-</span><span class="dv">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-label="1"></a>v[<span class="sc">-</span><span class="dv">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 45  6 23 61</code></pre>
 </div>
 </div>
 <p>Slicing vectors</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1"></a>v[<span class="dv">3</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-label="1"></a>v[<span class="dv">3</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] -83  23  61</code></pre>
 </div>
 </div>
 <p>Generate regular sequences using <code>seq</code> function</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1"></a><span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">0</span>,</span>
-<span id="cb27-2"><a href="#cb27-2"></a>    <span class="at">to =</span> <span class="dv">20</span>,</span>
-<span id="cb27-3"><a href="#cb27-3"></a>    <span class="at">by =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-label="1"></a><span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">0</span>,</span>
+<span id="cb27-2"><a href="#cb27-2" aria-label="2"></a>    <span class="at">to =</span> <span class="dv">20</span>,</span>
+<span id="cb27-3"><a href="#cb27-3" aria-label="3"></a>    <span class="at">by =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1]  0  2  4  6  8 10 12 14 16 18 20</code></pre>
 </div>
@@ -688,12 +685,12 @@ Table&nbsp;3.1: Basic data types in <i class="fa-brands fa-r-project fa-l" aria-
 </div><div class="column" style="width:53%;">
 <p><br></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1"></a><span class="fu">matrix</span>(</span>
-<span id="cb29-2"><a href="#cb29-2"></a>  <span class="at">data =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">45</span>),</span>
-<span id="cb29-3"><a href="#cb29-3"></a>  <span class="at">nrow =</span> <span class="dv">2</span>,</span>
-<span id="cb29-4"><a href="#cb29-4"></a>  <span class="at">ncol =</span> <span class="dv">2</span>,</span>
-<span id="cb29-5"><a href="#cb29-5"></a>  <span class="at">byrow =</span> <span class="cn">TRUE</span></span>
-<span id="cb29-6"><a href="#cb29-6"></a> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-label="1"></a><span class="fu">matrix</span>(</span>
+<span id="cb29-2"><a href="#cb29-2" aria-label="2"></a>  <span class="at">data =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">45</span>),</span>
+<span id="cb29-3"><a href="#cb29-3" aria-label="3"></a>  <span class="at">nrow =</span> <span class="dv">2</span>,</span>
+<span id="cb29-4"><a href="#cb29-4" aria-label="4"></a>  <span class="at">ncol =</span> <span class="dv">2</span>,</span>
+<span id="cb29-5"><a href="#cb29-5" aria-label="5"></a>  <span class="at">byrow =</span> <span class="cn">TRUE</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-label="6"></a> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     [,1] [,2]
 [1,]    1    2
@@ -702,7 +699,7 @@ Table&nbsp;3.1: Basic data types in <i class="fa-brands fa-r-project fa-l" aria-
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip callout-titled" title="More on Handling Matrices">
+<div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -716,11 +713,11 @@ Table&nbsp;3.1: Basic data types in <i class="fa-brands fa-r-project fa-l" aria-
 <div class="callout-body-container callout-body">
 <p>The <code>matrix()</code> function creates a matrix from the given set of values</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1"></a>m <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">45</span>, <span class="dv">36</span>, <span class="dv">52</span>),</span>
-<span id="cb31-2"><a href="#cb31-2"></a>            <span class="at">nrow =</span> <span class="dv">2</span>,</span>
-<span id="cb31-3"><a href="#cb31-3"></a>            <span class="at">ncol =</span> <span class="dv">3</span>,</span>
-<span id="cb31-4"><a href="#cb31-4"></a>            <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb31-5"><a href="#cb31-5"></a>m</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-label="1"></a>m <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">45</span>, <span class="dv">36</span>, <span class="dv">52</span>),</span>
+<span id="cb31-2"><a href="#cb31-2" aria-label="2"></a>            <span class="at">nrow =</span> <span class="dv">2</span>,</span>
+<span id="cb31-3"><a href="#cb31-3" aria-label="3"></a>            <span class="at">ncol =</span> <span class="dv">3</span>,</span>
+<span id="cb31-4"><a href="#cb31-4" aria-label="4"></a>            <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb31-5"><a href="#cb31-5" aria-label="5"></a>m</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     [,1] [,2] [,3]
 [1,]    1    2    3
@@ -754,9 +751,9 @@ Table&nbsp;3.1: Basic data types in <i class="fa-brands fa-r-project fa-l" aria-
 </div><div class="column" style="width:53%;">
 <p><br></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1"></a>arr <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>,</span>
-<span id="cb35-2"><a href="#cb35-2"></a>             <span class="at">dim =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>))</span>
-<span id="cb35-3"><a href="#cb35-3"></a>arr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-label="1"></a>arr <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>,</span>
+<span id="cb35-2"><a href="#cb35-2" aria-label="2"></a>             <span class="at">dim =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>))</span>
+<span id="cb35-3"><a href="#cb35-3" aria-label="3"></a>arr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     [,1] [,2] [,3] [,4]
 [1,]    1    4    7   10
@@ -766,7 +763,7 @@ Table&nbsp;3.1: Basic data types in <i class="fa-brands fa-r-project fa-l" aria-
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip callout-titled" title="More on Handling Arrays">
+<div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -780,8 +777,8 @@ Table&nbsp;3.1: Basic data types in <i class="fa-brands fa-r-project fa-l" aria-
 <div class="callout-body-container callout-body">
 <p>Create an array with the array function (here 3×4 matrix):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1"></a>arr <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>, <span class="at">dim =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>))</span>
-<span id="cb37-2"><a href="#cb37-2"></a>arr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-label="1"></a>arr <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>, <span class="at">dim =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>))</span>
+<span id="cb37-2"><a href="#cb37-2" aria-label="2"></a>arr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     [,1] [,2] [,3] [,4]
 [1,]    1    4    7   10
@@ -791,8 +788,8 @@ Table&nbsp;3.1: Basic data types in <i class="fa-brands fa-r-project fa-l" aria-
 </div>
 <p>A 3D array (2 “sheets” of 3×4):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1"></a>arr3d <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">24</span>, <span class="at">dim =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">2</span>))</span>
-<span id="cb39-2"><a href="#cb39-2"></a>arr3d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-label="1"></a>arr3d <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">24</span>, <span class="at">dim =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">2</span>))</span>
+<span id="cb39-2"><a href="#cb39-2" aria-label="2"></a>arr3d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>, , 1
 
@@ -811,18 +808,18 @@ Table&nbsp;3.1: Basic data types in <i class="fa-brands fa-r-project fa-l" aria-
 </div>
 <p>Check the dimensions:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1"></a><span class="fu">dim</span>(arr3d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-label="1"></a><span class="fu">dim</span>(arr3d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3 4 2</code></pre>
 </div>
 </div>
 <p>Indexing (row, column, layer):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1"></a>arr3d[<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>]   <span class="co"># element in row 2, col 3, layer 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-label="1"></a>arr3d[<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>]   <span class="co"># element in row 2, col 3, layer 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 8</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1"></a>arr3d[ , , <span class="dv">2</span>]  <span class="co"># layer 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-label="1"></a>arr3d[ , , <span class="dv">2</span>]  <span class="co"># layer 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     [,1] [,2] [,3] [,4]
 [1,]   13   16   19   22
@@ -832,7 +829,7 @@ Table&nbsp;3.1: Basic data types in <i class="fa-brands fa-r-project fa-l" aria-
 </div>
 <p>Slicing across dimensions:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1"></a>arr3d[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, , ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-label="1"></a>arr3d[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, , ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>, , 1
 
@@ -879,7 +876,7 @@ NULL</code></pre>
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip callout-titled" title="More on Handling Lists">
+<div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -893,9 +890,9 @@ NULL</code></pre>
 <div class="callout-body-container callout-body">
 <p>Create lists (with different elements, i.e., numbers and letters) with the <code>list()</code> function</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1"></a>l1 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span>
-<span id="cb51-2"><a href="#cb51-2"></a>l2 <span class="ot">&lt;-</span> <span class="fu">list</span>(letters[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>])</span>
-<span id="cb51-3"><a href="#cb51-3"></a>l3 <span class="ot">&lt;-</span> <span class="fu">list</span>(LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-label="1"></a>l1 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span>
+<span id="cb51-2"><a href="#cb51-2" aria-label="2"></a>l2 <span class="ot">&lt;-</span> <span class="fu">list</span>(letters[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>])</span>
+<span id="cb51-3"><a href="#cb51-3" aria-label="3"></a>l3 <span class="ot">&lt;-</span> <span class="fu">list</span>(LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Create a nested list…</p>
 <div class="cell">
@@ -919,10 +916,10 @@ NULL</code></pre>
 </div>
 <p>…or a named (nested) list</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1"></a>l4Nam <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="st">"Numbers"</span> <span class="ot">=</span> l1,</span>
-<span id="cb54-2"><a href="#cb54-2"></a>              <span class="st">"SmallLetters"</span> <span class="ot">=</span> l2,</span>
-<span id="cb54-3"><a href="#cb54-3"></a>              <span class="st">"CaptialLetters"</span> <span class="ot">=</span> l3)</span>
-<span id="cb54-4"><a href="#cb54-4"></a>l4Nam</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-label="1"></a>l4Nam <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="st">"Numbers"</span> <span class="ot">=</span> l1,</span>
+<span id="cb54-2"><a href="#cb54-2" aria-label="2"></a>              <span class="st">"SmallLetters"</span> <span class="ot">=</span> l2,</span>
+<span id="cb54-3"><a href="#cb54-3" aria-label="3"></a>              <span class="st">"CaptialLetters"</span> <span class="ot">=</span> l3)</span>
+<span id="cb54-4"><a href="#cb54-4" aria-label="4"></a>l4Nam</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>$Numbers
 $Numbers[[1]]
@@ -994,11 +991,11 @@ NULL</code></pre>
 </div><div class="column" style="width:53%;">
 <p><br></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1"></a><span class="fu">data.frame</span>(</span>
-<span id="cb68-2"><a href="#cb68-2"></a>  <span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
-<span id="cb68-3"><a href="#cb68-3"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">13</span>, <span class="dv">12</span>, <span class="dv">14</span>),</span>
-<span id="cb68-4"><a href="#cb68-4"></a>  <span class="at">sex =</span> <span class="fu">c</span>(<span class="st">"male"</span>, <span class="st">"female"</span>, <span class="st">"female"</span>, <span class="st">"male"</span>)</span>
-<span id="cb68-5"><a href="#cb68-5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-label="1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb68-2"><a href="#cb68-2" aria-label="2"></a>  <span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb68-3"><a href="#cb68-3" aria-label="3"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">13</span>, <span class="dv">12</span>, <span class="dv">14</span>),</span>
+<span id="cb68-4"><a href="#cb68-4" aria-label="4"></a>  <span class="at">sex =</span> <span class="fu">c</span>(<span class="st">"male"</span>, <span class="st">"female"</span>, <span class="st">"female"</span>, <span class="st">"male"</span>)</span>
+<span id="cb68-5"><a href="#cb68-5" aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  id age    sex
 1  1  12   male
@@ -1009,7 +1006,7 @@ NULL</code></pre>
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip callout-titled" title="More on Handling Data Frames">
+<div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1022,12 +1019,12 @@ NULL</code></pre>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1"></a>ex_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb70-2"><a href="#cb70-2"></a>  <span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
-<span id="cb70-3"><a href="#cb70-3"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">13</span>, <span class="dv">12</span>, <span class="dv">14</span>),</span>
-<span id="cb70-4"><a href="#cb70-4"></a>  <span class="at">sex =</span> <span class="fu">c</span>(<span class="st">"male"</span>, <span class="st">"female"</span>, <span class="st">"female"</span>, <span class="st">"male"</span>)</span>
-<span id="cb70-5"><a href="#cb70-5"></a>)</span>
-<span id="cb70-6"><a href="#cb70-6"></a>ex_df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-label="1"></a>ex_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb70-2"><a href="#cb70-2" aria-label="2"></a>  <span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb70-3"><a href="#cb70-3" aria-label="3"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">13</span>, <span class="dv">12</span>, <span class="dv">14</span>),</span>
+<span id="cb70-4"><a href="#cb70-4" aria-label="4"></a>  <span class="at">sex =</span> <span class="fu">c</span>(<span class="st">"male"</span>, <span class="st">"female"</span>, <span class="st">"female"</span>, <span class="st">"male"</span>)</span>
+<span id="cb70-5"><a href="#cb70-5" aria-label="5"></a>)</span>
+<span id="cb70-6"><a href="#cb70-6" aria-label="6"></a>ex_df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  id age    sex
 1  1  12   male
@@ -1090,7 +1087,7 @@ NULL</code></pre>
 </section>
 </section>
 <section id="baseR-tidyverse" class="level2 page-columns page-full" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="baseR-tidyverse"><span class="header-section-number">3.3</span> Base <i class="fa-brands fa-r-project fa-l" aria-label="r-project"></i>, Additional Packages and tidyverse</h2>
+<h2 data-number="3.3" class="anchored" data-anchor-id="baseR-tidyverse"><span class="header-section-number">3.3</span> Base {{&lt; fa brands r-project size=l &gt;}}, Additional Packages and tidyverse</h2>
 <p>R has a large ecosystem of libraries (often called packages) that extend the functionality of base R. Base R itself consists of a set of packages that are loaded by default when you start an R session. These can be checked with the <code>sessionInfo()</code> function.</p>
 
 <div class="no-row-height column-margin column-container"><div class="">
@@ -1104,10 +1101,10 @@ NULL</code></pre>
 </div>
 <p>On the Comprehensive R Archive Network (CRAN), there are <em>innumerable</em> packages available that can be installed and loaded to add specific functionalities such as enhanced data manipulation, specific data analyses (e.g., linear mixed models, structural equation modeling), or data visualization to R. The following example demonstrates how to install a package (i.e., <code>ggplot2</code> for data visualization) from CRAN, and load it into a R session.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1"></a><span class="fu">install.packages</span>(<span class="st">"ggplot2"</span>) </span>
-<span id="cb86-2"><a href="#cb86-2"></a><span class="fu">library</span>(ggplot2) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-label="1"></a><span class="fu">install.packages</span>(<span class="st">"ggplot2"</span>) </span>
+<span id="cb86-2"><a href="#cb86-2" aria-label="2"></a><span class="fu">library</span>(ggplot2) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="Modern package manager for R">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1117,17 +1114,17 @@ NULL</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>You might also want to consider using the <code>pak</code> package <span class="citation" data-cites="R-pak">(<a href="../references.html#ref-R-pak" role="doc-biblioref">Csárdi &amp; Hester, 2025</a>)</span> for installing packages. <code>pak</code> is a modern package manager and is a faster, a more efficient (e.g., regarding dependency management) and a more user-friendly (e.g., improved error handling) way to install and manage R packages than the <code>install.packages()</code> function.</p>
+<p>You might also want to consider using the <code>pak</code> package <span class="citation" data-cites="R-pak">(<a href="../references.html#ref-R-pak" role="doc-biblioref">Csárdi &amp; Hester, 2026</a>)</span> for installing packages. <code>pak</code> is a modern package manager and is a faster, a more efficient (e.g., regarding dependency management) and a more user-friendly (e.g., improved error handling) way to install and manage R packages than the <code>install.packages()</code> function.</p>
 </div>
 </div>
 <p>For educational research, you may be interested in the following list of packages that are well established and can be used <em>without concerns</em> regarding their reliability and maintenance:</p>
 <ul>
 <li>dplyr <span class="citation" data-cites="R-dplyr">(<a href="../references.html#ref-R-dplyr" role="doc-biblioref">Wickham, François, et al., 2026</a>)</span> for data manipulation (see also below)</li>
 <li>psych <span class="citation" data-cites="R-psych">(<a href="../references.html#ref-R-psych" role="doc-biblioref">Revelle, 2026</a>)</span> for psychometric analyses</li>
-<li>survey <span class="citation" data-cites="R-survey">(<a href="../references.html#ref-R-survey" role="doc-biblioref">Lumley et al., 2025</a>)</span> for complex survey analysis</li>
-<li>lme4 <span class="citation" data-cites="R-lme4">(<a href="../references.html#ref-R-lme4" role="doc-biblioref">Bates et al., 2025</a>)</span> for linear mixed-effects models</li>
-<li>lavaan <span class="citation" data-cites="R-lavaan">(<a href="../references.html#ref-R-lavaan" role="doc-biblioref">Rosseel et al., 2025</a>)</span> for structural equation modeling</li>
-<li>ggplot2 <span class="citation" data-cites="R-ggplot2">(<a href="../references.html#ref-R-ggplot2" role="doc-biblioref">Wickham, Chang, et al., 2026</a>)</span> for data visualization</li>
+<li>survey <span class="citation" data-cites="R-survey">(<a href="../references.html#ref-R-survey" role="doc-biblioref">Gao et al., 2026</a>)</span> for complex survey analysis</li>
+<li>lme4 <span class="citation" data-cites="R-lme4">(<a href="../references.html#ref-R-lme4" role="doc-biblioref">Bates et al., 2026</a>)</span> for linear mixed-effects models</li>
+<li>lavaan <span class="citation" data-cites="R-lavaan">(<a href="../references.html#ref-R-lavaan" role="doc-biblioref">Rosseel et al., 2026</a>)</span> for structural equation modeling</li>
+<li>ggplot2 <span class="citation" data-cites="R-ggplot2">(<a href="../references.html#ref-R-ggplot2" role="doc-biblioref"><span class="nocase">Wickham, Chang, et al.</span>, 2026</a>)</span> for data visualization</li>
 <li>…</li>
 </ul>
 <p>Finally, there is the so-called <code>tidyverse</code> <span class="citation" data-cites="R-tidyverse">(<a href="../references.html#ref-R-tidyverse" role="doc-biblioref">Wickham, 2023</a>)</span> within R. The <code>tidyverse</code> is a collection of R packages (see <a href="#fig-tidyverse" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>) that <em>“share an underlying design philosophy, grammar, and data structures”</em> and are (specifically) designed for data science.</p>
@@ -1144,8 +1141,8 @@ Figure&nbsp;3.1: tidyverse package collection
 </div>
 </figure>
 </div>
-<p>Within the <code>tidyverse</code> package collection, the <code>dplyr</code> package <span class="citation" data-cites="R-dplyr">(<a href="../references.html#ref-R-dplyr" role="doc-biblioref">Wickham, François, et al., 2026</a>)</span> provides a set of convenient functions for manipulating data. Together with the pipe operator <code>%&gt;%</code> from the <code>magrittr</code> package <span class="citation" data-cites="R-magrittr">(<a href="../references.html#ref-R-magrittr" role="doc-biblioref">Bache &amp; Wickham, 2025</a>)</span>, it is an extremely powerful approach to manipulate data in a clear and comprehensible way. The native<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> R pipe <code>|&gt;</code> was introduced with R <a href="https://cran.r-project.org/bin/windows/base/old/4.1.0/NEWS.R-4.1.0.html">v4.1.0</a> and since <a href="https://cran.r-project.org/bin/windows/base/old/4.3.0/NEWS.R-4.3.0.html">R 4.3.0</a>, the base pipe provides all the features from <code>magrittr</code>.</p>
-<div id="what-is-pipe-op" class="callout callout-style-default callout-tip callout-titled" title="What does the pipe operator |> do?">
+<p>Within the <code>tidyverse</code> package collection, the <code>dplyr</code> package <span class="citation" data-cites="R-dplyr">(<a href="../references.html#ref-R-dplyr" role="doc-biblioref">Wickham, François, et al., 2026</a>)</span> provides a set of convenient functions for manipulating data. Together with the pipe operator <code>%&gt;%</code> from the <code>magrittr</code> package <span class="citation" data-cites="R-magrittr">(<a href="../references.html#ref-R-magrittr" role="doc-biblioref">Bache &amp; Wickham, 2026</a>)</span>, it is an extremely powerful approach to manipulate data in a clear and comprehensible way. The native<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> R pipe <code>|&gt;</code> was introduced with R <a href="https://cran.r-project.org/bin/windows/base/old/4.1.0/NEWS.R-4.1.0.html">v4.1.0</a> and since <a href="https://cran.r-project.org/bin/windows/base/old/4.3.0/NEWS.R-4.3.0.html">R 4.3.0</a>, the base pipe provides all the features from <code>magrittr</code>.</p>
+<div id="what-is-pipe-op" class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1161,35 +1158,35 @@ Figure&nbsp;3.1: tidyverse package collection
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1"></a>ex_dat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb87-2"><a href="#cb87-2"></a>  <span class="at">X =</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="at">mean =</span> <span class="dv">2</span>, <span class="at">sd =</span> <span class="dv">1</span>),</span>
-<span id="cb87-3"><a href="#cb87-3"></a>  <span class="at">Y =</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="at">mean =</span> <span class="dv">3</span>, <span class="at">sd =</span> <span class="dv">1</span>) </span>
-<span id="cb87-4"><a href="#cb87-4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-label="1"></a>ex_dat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb87-2"><a href="#cb87-2" aria-label="2"></a>  <span class="at">X =</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="at">mean =</span> <span class="dv">2</span>, <span class="at">sd =</span> <span class="dv">1</span>),</span>
+<span id="cb87-3"><a href="#cb87-3" aria-label="3"></a>  <span class="at">Y =</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="at">mean =</span> <span class="dv">3</span>, <span class="at">sd =</span> <span class="dv">1</span>) </span>
+<span id="cb87-4"><a href="#cb87-4" aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>In the following, the use of the base R pipe operator is demonstrated through a simple table creatation example.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-91"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-91" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-91-1" class="code-annotation-target"><a href="#annotated-cell-91-1"></a>ex_dat <span class="sc">|&gt;</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-91" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-91-2" class="code-annotation-target"><a href="#annotated-cell-91-2"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(X, Y) <span class="sc">|&gt;</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-91" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-91-3" class="code-annotation-target"><a href="#annotated-cell-91-3"></a>  psych<span class="sc">::</span><span class="fu">describe</span>(<span class="at">fast=</span><span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-91" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-91-4" class="code-annotation-target"><a href="#annotated-cell-91-4"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-88"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-88" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-88-1" class="code-annotation-target"><a href="#annotated-cell-88-1" aria-label="1"></a>ex_dat <span class="sc">|&gt;</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-88" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-88-2" class="code-annotation-target"><a href="#annotated-cell-88-2" aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(X, Y) <span class="sc">|&gt;</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-88" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-88-3" class="code-annotation-target"><a href="#annotated-cell-88-3" aria-label="3"></a>  psych<span class="sc">::</span><span class="fu">describe</span>(<span class="at">fast=</span><span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-88" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-88-4" class="code-annotation-target"><a href="#annotated-cell-88-4" aria-label="4"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-91" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-88" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-91" data-code-lines="1" data-code-annotation="1"><strong>Take</strong> the data frame <code>ex_dat</code> <strong>and then</strong></span>
+<span data-code-cell="annotated-cell-88" data-code-lines="1" data-code-annotation="1"><strong>Take</strong> the data frame <code>ex_dat</code> <strong>and then</strong></span>
 </dd>
-<dt data-target-cell="annotated-cell-91" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-88" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-91" data-code-lines="2" data-code-annotation="2">Select the variables: <code>X</code> and <code>Y</code> <strong>and then</strong></span>
+<span data-code-cell="annotated-cell-88" data-code-lines="2" data-code-annotation="2">Select the variables: <code>X</code> and <code>Y</code> <strong>and then</strong></span>
 </dd>
-<dt data-target-cell="annotated-cell-91" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-88" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-91" data-code-lines="3" data-code-annotation="3">Calculate descriptive statistics using the <code>describe</code> function from the <code>psych</code> package <span class="citation" data-cites="R-psych">(<a href="../references.html#ref-R-psych" role="doc-biblioref">Revelle, 2026</a>)</span> <strong>and then</strong></span>
+<span data-code-cell="annotated-cell-88" data-code-lines="3" data-code-annotation="3">Calculate descriptive statistics using the <code>describe</code> function from the <code>psych</code> package <span class="citation" data-cites="R-psych">(<a href="../references.html#ref-R-psych" role="doc-biblioref">Revelle, 2026</a>)</span> <strong>and then</strong></span>
 </dd>
-<dt data-target-cell="annotated-cell-91" data-target-annotation="4">4</dt>
+<dt data-target-cell="annotated-cell-88" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-91" data-code-lines="4" data-code-annotation="4">Create a table with the <code>kable</code> function from the <code>knitr</code> package <span class="citation" data-cites="R-knitr">(<a href="../references.html#ref-R-knitr" role="doc-biblioref">Xie, 2025</a>)</span></span>
+<span data-code-cell="annotated-cell-88" data-code-lines="4" data-code-annotation="4">Create a table with the <code>kable</code> function from the <code>knitr</code> package <span class="citation" data-cites="R-knitr">(<a href="../references.html#ref-R-knitr" role="doc-biblioref">Xie, 2026</a>)</span></span>
 </dd>
 </dl>
 </div>
@@ -1202,7 +1199,7 @@ Figure&nbsp;3.1: tidyverse package collection
 <col style="width: 7%">
 <col style="width: 7%">
 <col style="width: 10%">
-<col style="width: 9%">
+<col style="width: 7%">
 <col style="width: 7%">
 <col style="width: 9%">
 <col style="width: 9%">
@@ -1230,36 +1227,36 @@ Figure&nbsp;3.1: tidyverse package collection
 <td style="text-align: left;">X</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">0.99</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">-0.89</td>
-<td style="text-align: right;">4.19</td>
-<td style="text-align: right;">5.08</td>
-<td style="text-align: right;">-0.23</td>
-<td style="text-align: right;">-0.02</td>
-<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">2.07</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">2.05</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">5.56</td>
+<td style="text-align: right;">5.35</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">1.22</td>
+<td style="text-align: right;">0.09</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Y</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">1.05</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">0.63</td>
-<td style="text-align: right;">5.52</td>
-<td style="text-align: right;">4.89</td>
-<td style="text-align: right;">0.04</td>
-<td style="text-align: right;">-0.40</td>
-<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">3.08</td>
+<td style="text-align: right;">1.03</td>
+<td style="text-align: right;">3.02</td>
+<td style="text-align: right;">0.73</td>
+<td style="text-align: right;">5.10</td>
+<td style="text-align: right;">4.37</td>
+<td style="text-align: right;">-0.26</td>
+<td style="text-align: right;">-0.57</td>
+<td style="text-align: right;">0.10</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <p><br></p>
-<p>If you are convinced by the pipe approach, you can stop reading here and jump to the next section <a href="#more-about-r">More about R Programming</a>. If not, let us compare the pipe approach with two alternative ways to write the same code:</p>
+<p>If you are convinced by the pipe approach, you can stop reading here and jump to the next section <a href="more-on-r-programming.html">More about R Programming</a>. If not, let us compare the pipe approach with two alternative ways to write the same code:</p>
 <ul>
 <li><p>a nested approach</p></li>
 <li><p>a sequential approach</p></li>
@@ -1270,337 +1267,28 @@ Figure&nbsp;3.1: tidyverse package collection
 </div>
 <p>…or, formatted:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb89-2"><a href="#cb89-2"></a>  psych<span class="sc">::</span><span class="fu">describe</span>(ex_dat[, <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"Y"</span>)],</span>
-<span id="cb89-3"><a href="#cb89-3"></a>                  <span class="at">fast=</span><span class="cn">TRUE</span>),</span>
-<span id="cb89-4"><a href="#cb89-4"></a>  <span class="at">digits =</span> <span class="dv">2</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-label="1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb89-2"><a href="#cb89-2" aria-label="2"></a>  psych<span class="sc">::</span><span class="fu">describe</span>(ex_dat[, <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"Y"</span>)],</span>
+<span id="cb89-3"><a href="#cb89-3" aria-label="3"></a>                  <span class="at">fast=</span><span class="cn">TRUE</span>),</span>
+<span id="cb89-4"><a href="#cb89-4" aria-label="4"></a>  <span class="at">digits =</span> <span class="dv">2</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Although, the second version slightly improves clarity through formatting, both versions require the reader to parse the code from the inside out. This is less readable and less intuitive than the pipe approach.</p>
 <p>The <strong>sequential approach</strong> looks like this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1"></a>ex_dat_sub <span class="ot">&lt;-</span> ex_dat[, <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"Y"</span>)]</span>
-<span id="cb90-2"><a href="#cb90-2"></a>ex_descr <span class="ot">&lt;-</span> psych<span class="sc">::</span><span class="fu">describe</span>(ex_dat_sub, </span>
-<span id="cb90-3"><a href="#cb90-3"></a>                            <span class="at">fast=</span><span class="cn">TRUE</span>)</span>
-<span id="cb90-4"><a href="#cb90-4"></a></span>
-<span id="cb90-5"><a href="#cb90-5"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(ex_descr, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-label="1"></a>ex_dat_sub <span class="ot">&lt;-</span> ex_dat[, <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"Y"</span>)]</span>
+<span id="cb90-2"><a href="#cb90-2" aria-label="2"></a>ex_descr <span class="ot">&lt;-</span> psych<span class="sc">::</span><span class="fu">describe</span>(ex_dat_sub, </span>
+<span id="cb90-3"><a href="#cb90-3" aria-label="3"></a>                            <span class="at">fast=</span><span class="cn">TRUE</span>)</span>
+<span id="cb90-4"><a href="#cb90-4" aria-label="4"></a></span>
+<span id="cb90-5"><a href="#cb90-5" aria-label="5"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(ex_descr, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>This approach is readable and intuitive because it explicitly separates all processing steps. However, creating a lot of so-called intermediate objects (i.e., <code>ex_dat_sub</code>, <code>ex_descr</code>), <em>clutter</em> the workspace/environment and becomes messy and difficult to comprehend when the project grows. To avoid this, you should consider putting such code sequences into self-written (wrapper) functions (see the next section <a href="#function-in-r">What is a function in R?</a>).</p>
-</div>
-</div>
-</div>
-</section>
-<section id="more-about-r" class="level2 page-columns page-full" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="more-about-r"><span class="header-section-number">3.4</span> More about R Programming</h2>
-<p>When you are familiar with the basics of R, you might want to learn more about two fundamental programming concepts (in R):</p>
-<ol type="1">
-<li><strong>functions</strong> and</li>
-<li><strong>loops</strong>.</li>
-</ol>
-<p>The combination thereof allows you to automate repetitive tasks (e.g., calculating scale scores, running different analyses) which makes your code more efficient, easier to maintain, and enhances reproducibility. This idea is also highlighted in <strong>R for Data Science</strong> (2e), Chapter <a href="https://r4ds.hadley.nz/functions">25</a>:</p>
-<blockquote class="blockquote">
-<p>[…] <span class="fragment highlight-blue">Functions allow you to automate common tasks in a more powerful and general way than copy-and-pasting</span>. Writing a function has four big advantages over using copy-and-paste:</p>
-<ol type="1">
-<li><p>You can give a function an evocative name that makes your code easier to understand.</p></li>
-<li><p>As requirements change, you only need to update code in one place, instead of many.</p></li>
-<li><p>You eliminate the chance of making incidental mistakes when you copy and paste (i.e.&nbsp;updating a variable name in one place, but not in another).</p></li>
-<li><p>It makes it easier to reuse work from project-to-project, increasing your productivity over time.</p></li>
-</ol>
-</blockquote>
-<section id="functions" class="level3 page-columns page-full" data-number="3.4.1">
-<h3 data-number="3.4.1" class="anchored" data-anchor-id="functions"><span class="header-section-number">3.4.1</span> Functions</h3>
-<section id="function-in-r" class="level4 page-columns page-full" data-number="3.4.1.1">
-<h4 data-number="3.4.1.1" class="anchored" data-anchor-id="function-in-r"><span class="header-section-number">3.4.1.1</span> What is a function in R?</h4>
-<div class="large-callout callout callout-style-default callout-tip callout-titled" title="Definition: Function">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Definition: Function
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A function is an object that may contain multiple related operations, statements and functions. These are executed in a predefined order.</p>
-</div>
-</div>
-
-<div class="no-row-height column-margin column-container"><div class="margin-aside">
-<p><a href="https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Function-objects" class="uri">https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Function-objects</a></p>
-</div></div><p>In R, functions can be created using the <code>function()</code> statement and they consist of 3 parts:</p>
-<ol type="1">
-<li><strong>name</strong> of the function</li>
-<li><strong>arguments and parameters</strong>: may vary across calls of the function</li>
-<li><strong>body</strong> that contains the code which is executed across function calls</li>
-</ol>
-<div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1"></a>name <span class="ot">&lt;-</span> <span class="cf">function</span>( arguments ) {</span>
-<span id="cb91-2"><a href="#cb91-2"></a></span>
-<span id="cb91-3"><a href="#cb91-3"></a>  body </span>
-<span id="cb91-4"><a href="#cb91-4"></a></span>
-<span id="cb91-5"><a href="#cb91-5"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="how-to-write-a-function" class="level4" data-auto-animate="true" data-number="3.4.1.2">
-<h4 data-auto-animate="true" data-number="3.4.1.2" class="anchored" data-anchor-id="how-to-write-a-function"><span class="header-section-number">3.4.1.2</span> How to write a function?</h4>
-<p>To demonstrate how to write a function, we will use the following example. A common (repetitive) task is to recode item indicators. Consider two variables which need to be recoded (i.e., from 1 → 4, 2 → 3, 3 → 2, 4 → 1):</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1"></a>ex_rec <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb92-2"><a href="#cb92-2"></a>  <span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>,</span>
-<span id="cb92-3"><a href="#cb92-3"></a>  <span class="at">item1 =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="cn">NA</span>, <span class="dv">3</span>),</span>
-<span id="cb92-4"><a href="#cb92-4"></a>  <span class="at">item2 =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">3</span>, <span class="cn">NA</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">1</span>)</span>
-<span id="cb92-5"><a href="#cb92-5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Step 1: Name</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Step 2: Inputs</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Step 3: Body</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Step 4: Testing</a></li></ul>
-<div class="tab-content">
-<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<p>Provide a concise and meaningful name (here: <code>rec_items</code>). The name of the function object will–after defining the function–appear in the R environment.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1"></a>rec_items <span class="ot">&lt;-</span> <span class="cf">function</span>( inputs ) {</span>
-<span id="cb93-2"><a href="#cb93-2"></a></span>
-<span id="cb93-3"><a href="#cb93-3"></a>  <span class="co"># body</span></span>
-<span id="cb93-4"><a href="#cb93-4"></a></span>
-<span id="cb93-5"><a href="#cb93-5"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<p>Next, we need to define the inputs (also known as arguments or parameters) of the function. These inputs provide the necessary data and information and concurrently define how the function operates. The inputs are written within regular parentheses <code>(...)</code>.</p>
-<p>To recode an item, we need the following inputs:</p>
-<ul>
-<li><strong>Dataset</strong>: A data frame containing the items.</li>
-<li><strong>Item</strong>: A character input specifying the names of the items.</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1"></a>rec_items <span class="ot">&lt;-</span> <span class="cf">function</span>( data,</span>
-<span id="cb94-2"><a href="#cb94-2"></a>                       item ) {</span>
-<span id="cb94-3"><a href="#cb94-3"></a></span>
-<span id="cb94-4"><a href="#cb94-4"></a>  <span class="co"># Check if data is a data frame</span></span>
-<span id="cb94-5"><a href="#cb94-5"></a>  <span class="fu">stopifnot</span>(<span class="fu">is.data.frame</span>(data))</span>
-<span id="cb94-6"><a href="#cb94-6"></a>  </span>
-<span id="cb94-7"><a href="#cb94-7"></a>  <span class="co"># Check if item exists in the dataset</span></span>
-<span id="cb94-8"><a href="#cb94-8"></a>  <span class="cf">if</span> (<span class="sc">!</span>item <span class="sc">%in%</span> <span class="fu">colnames</span>(data)) {</span>
-<span id="cb94-9"><a href="#cb94-9"></a>    <span class="fu">stop</span>(<span class="fu">sprintf</span>(<span class="st">"Item '%s' not found in dataset."</span>, item), <span class="at">call. =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb94-10"><a href="#cb94-10"></a>  }</span>
-<span id="cb94-11"><a href="#cb94-11"></a></span>
-<span id="cb94-12"><a href="#cb94-12"></a> <span class="co"># body goes here</span></span>
-<span id="cb94-13"><a href="#cb94-13"></a></span>
-<span id="cb94-14"><a href="#cb94-14"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Optional: A function profits from input validation. This means we can include checks and error messages within the function body (e.g., check if the dataset is a data frame, check if the item exists in the dataset, etc.).</p>
-</div>
-<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
-<p>Third, provide the actual code in the body of the function. This code is written inside the curly brackets <code>{ }</code>. Do not forget to return the results.</p>
-<p>In this recoding approach, we subtract the item from the sum of the maximum and minimum of the item. Note that this approach is not very robust across different recoding strategies. This approach fails when the sample size is small and the categories are not used completely.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1"></a>rec_items <span class="ot">&lt;-</span> <span class="cf">function</span>( data,</span>
-<span id="cb95-2"><a href="#cb95-2"></a>                       item ) {</span>
-<span id="cb95-3"><a href="#cb95-3"></a></span>
-<span id="cb95-4"><a href="#cb95-4"></a>  <span class="co"># Check if data is a data frame</span></span>
-<span id="cb95-5"><a href="#cb95-5"></a>  <span class="fu">stopifnot</span>(<span class="fu">is.data.frame</span>(data))</span>
-<span id="cb95-6"><a href="#cb95-6"></a>  </span>
-<span id="cb95-7"><a href="#cb95-7"></a>  <span class="co"># Check if item exists in the dataset</span></span>
-<span id="cb95-8"><a href="#cb95-8"></a>  <span class="cf">if</span> (<span class="sc">!</span>item <span class="sc">%in%</span> <span class="fu">colnames</span>(data)) {</span>
-<span id="cb95-9"><a href="#cb95-9"></a>    <span class="fu">stop</span>(<span class="st">"Item not found in dataset"</span>)</span>
-<span id="cb95-10"><a href="#cb95-10"></a>  }</span>
-<span id="cb95-11"><a href="#cb95-11"></a></span>
-<span id="cb95-12"><a href="#cb95-12"></a>  x <span class="ot">&lt;-</span> data[[item]]</span>
-<span id="cb95-13"><a href="#cb95-13"></a>  </span>
-<span id="cb95-14"><a href="#cb95-14"></a>  <span class="cf">if</span> (<span class="fu">all</span>(<span class="fu">is.na</span>(x))) {</span>
-<span id="cb95-15"><a href="#cb95-15"></a>    <span class="fu">stop</span>(<span class="fu">sprintf</span>(<span class="st">"Item '%s' contains only NA values."</span>, item), <span class="at">call. =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb95-16"><a href="#cb95-16"></a>  }</span>
-<span id="cb95-17"><a href="#cb95-17"></a></span>
-<span id="cb95-18"><a href="#cb95-18"></a>  max_x <span class="ot">&lt;-</span> <span class="fu">max</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb95-19"><a href="#cb95-19"></a>  min_x <span class="ot">&lt;-</span> <span class="fu">min</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb95-20"><a href="#cb95-20"></a></span>
-<span id="cb95-21"><a href="#cb95-21"></a>  ret <span class="ot">&lt;-</span> (max_x <span class="sc">+</span> min_x) <span class="sc">-</span> x</span>
-<span id="cb95-22"><a href="#cb95-22"></a>  ret <span class="co"># or return(ret)</span></span>
-<span id="cb95-23"><a href="#cb95-23"></a></span>
-<span id="cb95-24"><a href="#cb95-24"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-<div id="tabset-2-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-4-tab">
-<p>Lastly, we test the function by executing it on the example dataset <code>ex_rec</code> and check if the item was recoded correctly.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1"></a>ex_rec<span class="sc">$</span>item1_r <span class="ot">&lt;-</span> <span class="fu">rec_items</span>(<span class="at">data =</span> ex_rec,</span>
-<span id="cb96-2"><a href="#cb96-2"></a>                            <span class="at">item =</span> <span class="st">"item1"</span>)</span>
-<span id="cb96-3"><a href="#cb96-3"></a></span>
-<span id="cb96-4"><a href="#cb96-4"></a><span class="fu">with</span>(ex_rec,</span>
-<span id="cb96-5"><a href="#cb96-5"></a>     <span class="fu">table</span>(item1, item1_r,</span>
-<span id="cb96-6"><a href="#cb96-6"></a>           <span class="at">useNA =</span> <span class="st">"ifany"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>      item1_r
-item1  1 2 3 4 &lt;NA&gt;
-  1    0 0 0 1    0
-  2    0 0 2 0    0
-  3    0 1 0 0    0
-  4    1 0 0 0    0
-  &lt;NA&gt; 0 0 0 0    1</code></pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!--
-add section on input validation, warning and error messages
-Lastly, you might want to include warning, and/or error messages...
-
--->
-</section>
-</section>
-<section id="loops-in-r" class="level3 page-columns page-full" data-number="3.4.2">
-<h3 data-number="3.4.2" class="anchored" data-anchor-id="loops-in-r"><span class="header-section-number">3.4.2</span> Loops</h3>
-<section id="what-is-a-loop-in-r" class="level4 page-columns page-full" data-number="3.4.2.1">
-<h4 data-number="3.4.2.1" class="anchored" data-anchor-id="what-is-a-loop-in-r"><span class="header-section-number">3.4.2.1</span> What is a loop in R?</h4>
-<div class="large-callout callout callout-style-default callout-tip callout-titled" title="Definition: Loop">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Definition: Loop
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Looping is the repeated evaluation of a statement or block of statements. Base R provides functions for explicit (i.e., <code>for</code>, <code>while</code>, <code>repeat</code>) and implicit looping (e.g., <code>apply</code>, <code>sapply</code>, <code>lapply</code>,…).</p>
-</div>
-</div>
-<p>There are also other packages (e.g., <code>parallel</code>, <code>purrr</code>, <code>furrr</code>) that offer more advanced or parallelized looping capabilities, providing more efficient and convenient ways to iterate over data, particularly for complex workflows or large datasets.</p>
-
-<div class="no-row-height column-margin column-container"><div class="margin-aside">
-<p><a href="https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Looping" class="uri">https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Looping</a></p>
-</div></div></section>
-<section id="lapply" class="level4" data-number="3.4.2.2">
-<h4 data-number="3.4.2.2" class="anchored" data-anchor-id="lapply"><span class="header-section-number">3.4.2.2</span> lapply</h4>
-<p>We begin by using the <code>lapply</code> function because it is a little bit beginner-friendly than for loops. The <code>lapply</code> function applies a(nother) function over a list or vector. It needs 2 arguments as inputs:</p>
-<ul>
-<li><strong>X</strong>: a vector (atomic or list)</li>
-<li><strong>FUN</strong>: the function to be applied to each element of <strong>X</strong></li>
-</ul>
-<p><code>lapply</code> returns a list of the same length as the input <strong>X</strong> (see <code>?lapply</code>).</p>
-<p>Two (nearly equivalent) examples with <code>lapply</code> are shown in the following. The first example is shorter, but the second example is often preferred because it offers the option to further customize the operations within the applied function (e.g., calculating the square of <code>x</code>).</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Example 1 (short)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Example 2 (a bit longer, but preferred)</a></li></ul>
-<div class="tab-content">
-<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
-<div class="cell" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1"></a>printList1 <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="at">X =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
-<span id="cb98-2"><a href="#cb98-2"></a>                     <span class="at">FUN =</span> print) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 1
-[1] 2
-[1] 3</code></pre>
-</div>
-</div>
-</div>
-<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
-<div class="cell" data-code-annotations="hover" data-output-location="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-102"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-102-1"><a href="#annotated-cell-102-1"></a>printList2 <span class="ot">&lt;-</span>  <span class="fu">lapply</span>(<span class="at">X =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-102" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-102-2" class="code-annotation-target"><a href="#annotated-cell-102-2"></a>                      <span class="at">FUN =</span> <span class="cf">function</span>(x) {</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-102" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-102-3" class="code-annotation-target"><a href="#annotated-cell-102-3"></a>                        ret <span class="ot">&lt;-</span> x<span class="sc">^</span><span class="dv">2</span> <span class="sc">|&gt;</span></span>
-<span id="annotated-cell-102-4"><a href="#annotated-cell-102-4"></a>                                <span class="fu">print</span>()</span>
-<span id="annotated-cell-102-5"><a href="#annotated-cell-102-5"></a>                        <span class="fu">return</span>(ret) </span>
-<span id="annotated-cell-102-6"><a href="#annotated-cell-102-6"></a>                       }</span>
-<span id="annotated-cell-102-7"><a href="#annotated-cell-102-7"></a>                    ) </span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-102" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-102" data-code-lines="2" data-code-annotation="1">Defines an so-called anonymous function that takes an argument <code>x</code>.</span>
-</dd>
-<dt data-target-cell="annotated-cell-102" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-102" data-code-lines="3,4" data-code-annotation="2">This approach offers further customization of operations such as calculating the square of <code>x</code> (for more see <a href="#function-in-r">Functions in R</a>).</span>
-</dd>
-</dl>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 1
-[1] 4
-[1] 9</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled" title="Use your own function with apply family.">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Use your own function with apply family.
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>If the <code>function()</code> to be applied becomes more complex, it might be reasonable to define it first and then apply it with <code>lapply</code> (or other apply functions).</p>
-</div>
-</div>
+<p>This approach is readable and intuitive because it explicitly separates all processing steps. However, creating a lot of so-called intermediate objects (i.e., <code>ex_dat_sub</code>, <code>ex_descr</code>), <em>clutter</em> the workspace/environment and becomes messy and difficult to comprehend when the project grows. To avoid this, you should consider putting such code sequences into self-written (wrapper) functions (see the next section <a href="more-on-r-programming.html#function-in-r">What is a function in R?</a>).</p>
 </div>
 </div>
 </div>
 </section>
-<section id="for-loops" class="level4" data-number="3.4.2.3">
-<h4 data-number="3.4.2.3" class="anchored" data-anchor-id="for-loops"><span class="header-section-number">3.4.2.3</span> for loops</h4>
-<p>work in progress…</p>
-</section>
-<section id="when-not-to-loop" class="level4 page-columns page-full" data-number="3.4.2.4">
-<h4 data-number="3.4.2.4" class="anchored" data-anchor-id="when-not-to-loop"><span class="header-section-number">3.4.2.4</span> When not to loop?</h4>
-<p>The typical answer is <em>if vectorization is possible</em>. To demonstrate the difference between a loop and vectorization, we will use the following (<em>“stupid”</em>) example. We create a large vector (10 million random values) …</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">999</span>)</span>
-<span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="fl">1e7</span>)  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>… and multiply it by 2 using first a loop and then vectorization.</p>
-<div class="columns column-body-outset">
-<div class="column" style="width:49.5%;">
-<p><strong>Loop approach</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1"></a><span class="fu">system.time</span>({</span>
-<span id="cb102-2"><a href="#cb102-2"></a></span>
-<span id="cb102-3"><a href="#cb102-3"></a>  y <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">length</span>(x))</span>
-<span id="cb102-4"><a href="#cb102-4"></a></span>
-<span id="cb102-5"><a href="#cb102-5"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(x)) {</span>
-<span id="cb102-6"><a href="#cb102-6"></a>    y[i] <span class="ot">&lt;-</span> x[i] <span class="sc">*</span> <span class="dv">2</span></span>
-<span id="cb102-7"><a href="#cb102-7"></a>  }</span>
-<span id="cb102-8"><a href="#cb102-8"></a></span>
-<span id="cb102-9"><a href="#cb102-9"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   user  system elapsed 
-  0.248   0.006   0.254 </code></pre>
-</div>
-</div>
-</div><div class="column" style="width:1%;">
-
-</div><div class="column" style="width:49.5%;">
-<p><strong>Vectorizized approach</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1"></a><span class="fu">system.time</span>({</span>
-<span id="cb104-2"><a href="#cb104-2"></a></span>
-<span id="cb104-3"><a href="#cb104-3"></a>  y <span class="ot">&lt;-</span> x <span class="sc">*</span> <span class="dv">2</span></span>
-<span id="cb104-4"><a href="#cb104-4"></a></span>
-<span id="cb104-5"><a href="#cb104-5"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   user  system elapsed 
-  0.003   0.003   0.005 </code></pre>
-</div>
-</div>
-</div>
-</div>
-
-<div class="no-row-height column-margin column-container"><div class="margin-aside">
-<p>For more see here: <a href="https://stackoverflow.com/questions/58568392/how-do-i-know-a-function-or-an-operation-in-r-is-vectorized" class="uri">https://stackoverflow.com/questions/58568392/how-do-i-know-a-function-or-an-operation-in-r-is-vectorized</a></p>
-<p>and</p>
-<p><a href="https://www.noamross.net/archives/2014-04-16-vectorization-in-r-why/" class="uri">https://www.noamross.net/archives/2014-04-16-vectorization-in-r-why/</a></p>
-</div></div><p>The next question is then how can we know that vectorization is possible? Vectorization is possible whenever an operation is defined element-wise or column-wise on an entire object (e.g., vector, matrix, data frame). Examples include:</p>
-<ul>
-<li>Arithmetic operations (e.g., <code>+</code>, <code>-</code>, …)</li>
-<li>Logical comparisons (e.g., <code>==</code>, <code>&gt;</code>, …)</li>
-<li>Mathematical functions (e.g., <code>sqrt()</code>, <code>log()</code>, …)</li>
-</ul>
-<p>If an operation requires sequential dependence (e.g., each iteration depends on a previous result), then vectorization is usually not possible, and a loop is required.</p>
-</section>
-</section>
-</section>
-<section id="some-questions" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="some-questions"><span class="header-section-number">3.5</span> Some Questions</h2>
-<div class="callout callout-style-default callout-note callout-titled" title="This is work in progress...">
+<section id="some-questions" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="some-questions"><span class="header-section-number">3.4</span> Some Questions</h2>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1681,34 +1369,34 @@ levels(fac)
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
 <div id="ref-R-magrittr" class="csl-entry" role="listitem">
-Bache, S. M., &amp; Wickham, H. (2025). <em>Magrittr: A forward-pipe operator for r</em>. <a href="https://magrittr.tidyverse.org">https://magrittr.tidyverse.org</a>
+Bache, S. M., &amp; Wickham, H. (2026). <em>Magrittr: A forward-pipe operator for r</em>. <a href="https://magrittr.tidyverse.org">https://magrittr.tidyverse.org</a>
 </div>
 <div id="ref-R-lme4" class="csl-entry" role="listitem">
-Bates, D., Maechler, M., Bolker, B., &amp; Walker, S. (2025). <em>lme4: Linear mixed-effects models using eigen and S4</em>. <a href="https://github.com/lme4/lme4/">https://github.com/lme4/lme4/</a>
+Bates, D., Maechler, M., Bolker, B., Walker, S., Ly, A., &amp; Jagan, M. (2026). <em>lme4: Linear mixed-effects models using eigen and S4</em>. <a href="https://github.com/lme4/lme4/">https://github.com/lme4/lme4/</a>
 </div>
 <div id="ref-R-pak" class="csl-entry" role="listitem">
-Csárdi, G., &amp; Hester, J. (2025). <em>Pak: Another approach to package installation</em>. <a href="https://pak.r-lib.org/">https://pak.r-lib.org/</a>
+Csárdi, G., &amp; Hester, J. (2026). <em>Pak: Another approach to package installation</em>. <a href="https://pak.r-lib.org/">https://pak.r-lib.org/</a>
 </div>
 <div id="ref-R-survey" class="csl-entry" role="listitem">
-Lumley, T., Gao, P., &amp; Schneider, B. (2025). <em>Survey: Analysis of complex survey samples</em>. <a href="http://r-survey.r-forge.r-project.org/survey/">http://r-survey.r-forge.r-project.org/survey/</a>
+Gao, P., Schneider, B., &amp; Kolenkikov, S. (2026). <em>Survey: Analysis of complex survey samples</em>. <a href="http://r-survey.r-forge.r-project.org/survey/">http://r-survey.r-forge.r-project.org/survey/</a>
 </div>
 <div id="ref-R-psych" class="csl-entry" role="listitem">
 Revelle, W. (2026). <em>Psych: Procedures for psychological, psychometric, and personality research</em>. <a href="https://personality-project.org/r/psych/">https://personality-project.org/r/psych/</a>
 </div>
 <div id="ref-R-lavaan" class="csl-entry" role="listitem">
-Rosseel, Y., Jorgensen, T. D., &amp; De Wilde, L. (2025). <em>Lavaan: Latent variable analysis</em>. <a href="https://lavaan.ugent.be">https://lavaan.ugent.be</a>
+Rosseel, Y., Jorgensen, T. D., &amp; De Wilde, L. (2026). <em>Lavaan: Latent variable analysis</em>. <a href="https://lavaan.ugent.be">https://lavaan.ugent.be</a>
 </div>
 <div id="ref-R-tidyverse" class="csl-entry" role="listitem">
 Wickham, H. (2023). <em>Tidyverse: Easily install and load the tidyverse</em>. <a href="https://tidyverse.tidyverse.org">https://tidyverse.tidyverse.org</a>
 </div>
 <div id="ref-R-ggplot2" class="csl-entry" role="listitem">
-Wickham, H., Chang, W., Henry, L., Pedersen, T. L., Takahashi, K., Wilke, C., Woo, K., Yutani, H., Dunnington, D., &amp; van den Brand, T. (2026). <em>ggplot2: Create elegant data visualisations using the grammar of graphics</em>. <a href="https://ggplot2.tidyverse.org">https://ggplot2.tidyverse.org</a>
+<span class="nocase">Wickham, H., Chang, W., Henry, L., Pedersen, T. L., Takahashi, K., Wilke, C., Woo, K., Yutani, H., Dunnington, D., &amp; van den Brand, T.</span> (2026). <em>ggplot2: Create elegant data visualisations using the grammar of graphics</em>. <a href="https://ggplot2.tidyverse.org">https://ggplot2.tidyverse.org</a>
 </div>
 <div id="ref-R-dplyr" class="csl-entry" role="listitem">
 Wickham, H., François, R., Henry, L., Müller, K., &amp; Vaughan, D. (2026). <em>Dplyr: A grammar of data manipulation</em>. <a href="https://dplyr.tidyverse.org">https://dplyr.tidyverse.org</a>
 </div>
 <div id="ref-R-knitr" class="csl-entry" role="listitem">
-Xie, Y. (2025). <em>Knitr: A general-purpose package for dynamic report generation in r</em>. <a href="https://yihui.org/knitr/">https://yihui.org/knitr/</a>
+Xie, Y. (2026). <em>Knitr: A general-purpose package for dynamic report generation in r</em>. <a href="https://yihui.org/knitr/">https://yihui.org/knitr/</a>
 </div>
 </div>
 </section>
@@ -1721,7 +1409,7 @@ Xie, Y. (2025). <em>Knitr: A general-purpose package for dynamic report generati
 </ol>
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script>
 
 /* update total correct if #webex-total_correct exists */
@@ -2002,11 +1690,30 @@ window.onload = function() {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2020,8 +1727,70 @@ window.onload = function() {
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2035,6 +1804,7 @@ window.onload = function() {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -2197,44 +1967,54 @@ window.onload = function() {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2333,15 +2113,18 @@ window.onload = function() {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../software/choose-an-ide.html" class="pagination-link" aria-label="Choose an IDE (for R)">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Choose an IDE (for R)</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../software/introduction-to-quarto.html" class="pagination-link" aria-label="A not so short introduction to Quarto">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A not so short introduction to Quarto</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../software/more-on-r-programming.html" class="pagination-link" aria-label="More on R Programming">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">More on R Programming</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
