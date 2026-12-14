@@ -22,7 +22,7 @@ up_date_package <- FALSE
 
 ::: {#ai-transparency-statement .callout-note icon="true" appearance="simple" title="Transparency statement regarding the use of AI tools"}
 
-The updated version of this library was written with the help of AI tools (ChatGPT 5, GitHub Copilot). All AI-generated text was carefully reviewed and edited by the author. Any errors or inaccuracies are the author's own.
+The updated version of this library was written with the help of AI tools (ChatGPT 6, GitHub Copilot). All AI-generated text was carefully reviewed and edited by the author. Any errors or inaccuracies are the author's own.
 
 :::
 

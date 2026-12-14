@@ -13,9 +13,18 @@ book:
     email: sven.rieger@uni-tuebingen.de
     email-obfuscation: javascript
     orcid: 0000-0002-0339-0695
+  sidebar:
+    style: "floating"
+    background: "none"
+    border: false
+    collapse-level: 1
+    tools:
+      - icon: bluesky
+        href: https://bsky.app
   reader-mode: true
   repo-url: https://github.com/RiegerSven/library
   repo-actions: [edit, issue, source]
+  back-to-top-navigation: true
   page-footer:
     center: Copyright 2025
     left: This book is build with [Quarto](<https://www.quarto.org>).

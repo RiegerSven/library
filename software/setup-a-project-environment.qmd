@@ -15,6 +15,10 @@ To follow this chapter, I assume that you are familiar with the basic functional
 
 ## Working Directory
 
+> In computing, a **directory** is a file system cataloging structure that contains references to other computer files, and possibly other directories. On many computers, directories are known as folders or drawers, [...] ([wikipedia](https://en.wikipedia.org/wiki/Directory_(computing)))
+
+> [...], the **working directory** is the directory of a file system to which a relative path is relative. ([wikipedia](https://en.wikipedia.org/wiki/Working_directory))
+
 ### Structured Organization 
 
 A reproducible project environment begins with a structured organization of data, code and output files within a working directory. This means, you should create a dedicated project folder with an informative name. The structure of this folder should look anything like in the following examples. 
@@ -33,12 +37,13 @@ A reproducible project environment begins with a structured organization of data
 project_name/ # aka root of the directory
 ├── data/
 │   ├── raw/ # Original datasets (read-only)
-│   │   ├── raw_data_1.csv 
-│   │   ├── raw_data_2.csv 
+│   │   ├── raw_data_student.csv 
+│   │   ├── raw_data_teacher.csv 
 │   │   └── ...
 │   ├── processed/ # Cleaned, processed and final datasets
-│   │   ├── data_cleaned.csv
-│   │   ├── data_transformed.csv
+│   │   ├── cleaning_students.csv
+│   │   ├── cleaning_teachers.csv
+│   │   ├── transform_students.csv
 │   │   ├── ...
 │   │   └── data_to_share.csv
 ├── R/ # reusable (custom) functions
@@ -56,11 +61,11 @@ project_name/ # aka root of the directory
 ├── codebook.md # documentation of the dataset
 ├── images/ # images that need to be included
 ├── AGENTS.md # (optional) instructions for AI
-├── README.md # should provide a good description and overview
+├── README.md # should provide a good description (overview)
 └── ...
 ```
 
-Within `data/`, original datasets are stored unchanged in `raw/`, while cleaned and transformed datasets are stored in `processed/`. (Reusable) R functions are kept in `R/`, and `report.qmd` combines narrative, code, and results to produce a report, thesis, or other document. The rendered report and generated figures and tables are stored in `_output/`, whereas `images/` contains graphical resources used as inputs to the report.
+Within `data/`, original datasets are stored unchanged in `raw/`, while cleaned and transformed datasets are stored in `processed/`. (Reusable) R functions are kept in `R/`. Generated figures and tables are stored in `_output/`, whereas `images/` contains graphical resources used as inputs.
 
 Documentation accompanies this structure: `README.md` provides an overview of the project and instructions for working with it, while `codebook.md` describes the dataset variables and their coding conventions. An optional `AGENTS.md` provides project-specific instructions for AI coding assistants.
 
@@ -71,12 +76,13 @@ Documentation accompanies this structure: `README.md` provides an overview of th
 project_name/ # aka root of the directory
 ├── data/
 │   ├── raw/ # Original datasets (read-only)
-│   │   ├── raw_data_1.csv 
-│   │   ├── raw_data_2.csv 
+│   │   ├── raw_data_student.csv 
+│   │   ├── raw_data_teacher.csv 
 │   │   └── ...
 │   ├── processed/ # Cleaned, processed and final datasets
-│   │   ├── data_cleaned.csv
-│   │   ├── data_transformed.csv
+│   │   ├── cleaning_students.csv
+│   │   ├── cleaning_teachers.csv
+│   │   ├── transform_students.csv
 │   │   ├── ...
 │   │   └── data_to_share.csv
 ├── R/ # reusable (custom) functions
@@ -111,7 +117,7 @@ project_name/ # aka root of the directory
 └── ...
 ```
 
-Within `data/`, original datasets are stored unchanged in `raw/`, while cleaned and transformed datasets are stored in `processed/`. (Reusable) R functions are kept in `R/`, and `report.qmd` combines narrative, code, and results to produce a report, thesis, or other document. The rendered report and generated figures and tables are stored in `_output/`, whereas `images/` contains graphical resources used as inputs to the report.
+Within `data/`, original datasets are stored unchanged in `raw/`, while cleaned and transformed datasets are stored in `processed/`. (Reusable) R functions are kept in `R/`, and `report.qmd` (assuming you are working with [Quarto](https://quarto.org/)) combines narrative, code, and results to produce a report, thesis, or other document. The rendered report and generated figures and tables are stored in `_output/`, whereas `images/` contains graphical resources used as inputs to the report.
 
 Documentation accompanies this structure: `README.md` provides an overview of the project and instructions for working with it, while `codebook.md` describes the dataset variables and their coding conventions. An optional `AGENTS.md` provides project-specific instructions for AI coding assistants.
 
@@ -145,7 +151,7 @@ The easiest way to create (and manage) a working directory is to use the project
 
 ::: {.column-margin}
 
-For more on R projects, see also [Chapter 6](https://r4ds.hadley.nz/workflow-scripts.html#projects): Workflow: scripts and projects of [R for Data Science](https://r4ds.hadley.nz)
+For more on R projects, see also [Chapter 6](https://r4ds.hadley.nz/workflow-scripts.html#projects): Workflow: scripts and projects of [R for Data Science](https://r4ds.hadley.nz) or [Chapter 3](https://rstats.wtf/projects): Project-oriented workflow of the online book [What They Forgot to Teach You About R](https://rstats.wtf/).
 
 :::
 
@@ -166,7 +172,7 @@ For more on R projects, see also [Chapter 6](https://r4ds.hadley.nz/workflow-scr
 
 :::
 
-During project initialization, you can choose to create a Git^[The Git option may not be available if Git is not installed on your system. How to install Git and a (very) brief overview of its functionality can be found below in the section [Version control via Git](#sec-version-control-git).] repository and/or to use the `renv` package [@R-renv]. For a reproducible project setup, it is best practice to use both: Git for version control (see [@sec-version-control-git]) and the renv package for project environment management (see [@sec-renv]).
+During project initialization, you can choose to create a Git^[The Git option may not be available if Git is not installed on your system. How to install Git and a (very) brief overview of its functionality can be found below in the section [Version control via Git](#sec-version-control-git).] repository and/or to use the `renv` package [@R-renv]. For a reproducible project setup, it is best practice to use both: Git for version control (see [@sec-version-control-git]) and the `renv` package for project environment management (see [@sec-renv]).
 
 
 ### Create (sub)directories (programmatically)
@@ -280,7 +286,8 @@ create_dirs <- function(directories, mode = "0755", showWarnings = TRUE) {
 
 ## Version Control via Git []{.bi .bi-git} {#sec-version-control-git}
 
-First of all, there are several version control systems, such as Git, Subversion, and Mercurial (for a comprehensive list, see [wikipedia](https://en.wikipedia.org/wiki/List_of_version-control_software)). Git has become the standard for version control, due to its widespread use, its integration with development tools and code hosting platforms (see [below](#hosting-platforms)).
+First of all, there are **several version control systems**, such as Subversion, Mercurial, and Git (for a comprehensive list, see [wikipedia](https://en.wikipedia.org/wiki/List_of_version-control_software)). Git has become the standard for version control, due to its widespread use, its integration with development tools and **code hosting platform** such as [<u>Git</u>Hub](https://github.com/), [<u>Git</u>Lab](https://gitlab.com/) or [Codeberg](https://codeberg.org/). Generally, it is a good idea to combine Git with a code hosting platform, as this allows you to collaborate with others and provides a remote backup of your work.
+
 
 ::: {.column-margin} 
 
@@ -323,7 +330,7 @@ Happy Git and GitHub for the useR: <https://happygitwithr.com/>
 
 :::
 
-Two analogies may help to understand version control. First, think of it as a time machine [@Hunt2011] for your project. Each time you create a commit, you save a snapshot of your project that you can revisit later. Secondly, Git is described as the...
+Two analogies may help to understand version control. First, think of it as a time machine [@Hunt2011] for your project (i.e., all files that are not listed in `.gitignore` ). Each time you create a commit, you save a snapshot of your project that you can revisit later. Secondly, Git is described as the...
 
 > “Track Changes” features from Microsoft Word on steroids (<https://happygitwithr.com/big-picture>)
 
@@ -398,7 +405,7 @@ graph TD
 4. **Branch**: A separate line of development with its own sequence of commits. Branches share a history up to the point where they diverge. For example, `develop` can hold *"experimental"* work while `main` contains the stable version.
 :::
 
-::: {.column-margin}
+::: {.column-margin .callout-tip icon="true" title="Some git commands" collapse="true" appearance="simple"}
 
 List all branches in the local repository
 
@@ -418,6 +425,17 @@ Create and switch to a new branch
 git switch -c develop
 ```
 
+<br>
+
+Switch to the `main` branch and merge the `develop` branch into it
+
+```{bash}
+#| label: merge-branches
+#| eval: false
+#| code-line-numbers: false
+git switch main
+git merge develop
+```
 :::
 
 :::: {.columns}
@@ -476,15 +494,7 @@ gitGraph
 
 ::: {.column-margin styles="padding-top: 1em;"}
 
-Switch to the `main` branch and merge the `develop` branch into it
 
-```{bash}
-#| label: merge-branches
-#| eval: false
-#| code-line-numbers: false
-git switch main
-git merge develop
-```
 
 :::
 
@@ -499,6 +509,141 @@ git merge develop
 :::
 
 
+::: {.fragment}
+
+8. `.gitignore` file: A text file that specifies which files and directories Git should ignore. This is useful for excluding temporary files, sensitive information, or large datasets that should not be tracked in version control.
+
+::: {style="margin-inline-start: 2rem;"} 
+
+<!-- aligned with list css setting -->
+
+```{bash}
+#| label: gitignore-example
+#| lst-label: lst-gitignore
+#| lst-cap: "Example `.gitignore` file"
+#| eval: false
+#| echo: true
+#| code-fold: true
+#| code-line-numbers: true
+#| code-overflow: scroll
+
+# ----------------------------------------------
+# Quarto build artefacts
+# ----------------------------------------------
+
+.quarto/
+_site/
+_book/
+_output/
+*_files/
+*_cache/
+
+
+# ----------------------------------------------
+# R and RStudio
+# ----------------------------------------------
+
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Rapp.history
+
+# Local R environment files may contain secrets
+.Renviron
+.Renviron.*
+!.Renviron.example
+
+
+# ----------------------------------------------
+# renv
+# ----------------------------------------------
+
+renv/library/
+renv/staging/
+renv/python/
+renv/local/
+renv/cellar/
+
+# Keep these under version control:
+# renv.lock
+# renv/activate.R
+# renv/settings.json
+
+# ----------------------------------------------
+# targets
+# ----------------------------------------------
+
+/_targets/
+
+# ----------------------------------------------
+# Environment variables and secrets
+# ----------------------------------------------
+
+.env
+.env.*
+!.env.example
+
+secrets/
+*.key
+*.pem
+
+
+# ----------------------------------------------
+# Temporary and cache files
+# ----------------------------------------------
+
+.cache/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*~
+
+
+# ----------------------------------------------
+# LaTeX intermediate files
+# ----------------------------------------------
+
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+
+# ----------------------------------------------
+# Operating systems
+# ----------------------------------------------
+
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+
+# ----------------------------------------------
+# IDEs and editors
+# ----------------------------------------------
+
+.vscode/
+.idea/
+/.quarto/
+**/*.quarto_ipynb
+
+```
+
+:::
+
+:::
 
 ::: {.callout-warning title="Work in progress: Collaboration with Git"}
 
@@ -506,11 +651,7 @@ Clone, Push, Fetch, Pull...
 
 :::
 
-::: {.callout-tip title="Combine Git with a Code Hosting Platform" collapse="show" #hosting-platforms}
 
-Code Hosting Platforms such as Codeberg (<https://codeberg.org/>), GitHub (<https://github.com/>), or GitLab (<https://gitlab.com/>) provide a remote location to host and manage Git repositories, facilitating collaboration and distributed version control.
-
-:::
 
 <!--
 
@@ -564,7 +705,7 @@ Clone → Create a branch → Edit, stage, and commit → Push → Open a pull r
 ###  Git in RStudio/Positron
 
 
-::: {.column-margin}
+::: {.column-margin .callout-tip icon="true" title="Install Git" collapse="true" appearance="simple"}
 
 Download and install Git: <https://git-scm.com/downloads>
 
@@ -577,7 +718,10 @@ On **macOS**, install Apple's Command Line Tools by running
 These tools include Git. Alternatively, if you already use
 [Homebrew](https://brew.sh/), run `brew install git`.
 
-<br>
+
+:::
+
+::: {.column-margin}
 
 To check your installation, run the following command in Terminal.
 
@@ -587,7 +731,6 @@ To check your installation, run the following command in Terminal.
 #| code-line-numbers: false
 git --version
 ```
-
 
 :::
 
@@ -810,12 +953,19 @@ Ensure that `renv.lock`, `.Rprofile`, `renv/settings.json`, and `renv/activate.R
 
 ## Computational Pipelines
 
+
+::: {.callout-warning title="Chapter is under active development.."}
+
+
+
+:::
+
 ### What are pipelines and why you should construe them
 
 > A pipeline is a series of interconnected (computational) steps/tasks that perform a specific operation and are executed in a specific order.  ([missing reference](https://en.wikipedia.org/wiki/Pipeline_(computing)))
 
 
-As the definition suggests, there is no predefined structure for pipelines; they can be designed according to the specific requirements of the project. In our context, we often focus either on data processing pipelines (see @fig-pipeline-data) or on research project (i.e., a single paper) pipelines (see @fig-pipeline-research). 
+As the definition suggests, there is no predefined structure for pipelines; they can be designed according to the specific requirements of the project. In our context, we often focus either on data processing pipelines (see @fig-pipeline-data) or on research project pipelines (e.g., a single paper; see @fig-pipeline-research). 
 
 ::: {layout-ncol=2}
 
@@ -825,6 +975,7 @@ As the definition suggests, there is no predefined structure for pipelines; they
 %%| label: fig-pipeline-data
 %%| fig-cap: "A simplified workflow for data processing pipelines."
 %%| echo: false
+%%| eval: false
 ---
 config:
   layout: elk
@@ -853,6 +1004,7 @@ flowchart TB
 %%| label: fig-pipeline-research
 %%| fig-cap: "A simplified workflow for research project pipelines."
 %%| echo: false
+%%| eval: false
 ---
 config:
   layout: elk
@@ -977,14 +1129,13 @@ stateDiagram-v2
 ```
 
 
-Using pipelines for data projects comes with several benefits:
+Using pipelines when processing and analyzing data comes with several benefits:
 
-- Improve maintainability. Organize the analysis into clearly defined, reusable steps. In R, a typical approach with targets is to write a small function for each task.
-- Support reproducibility. Specify the inputs, code, and dependencies for each step so that others can rerun the analysis with the same data and software environment.
-- Make results traceable. Follow a reported estimate, table, or figure back to the data and processing decisions that produced it.
-- Simplify validation and debugging. Check intermediate outputs and pinpoint where a problem first appears, such as a merge that unexpectedly duplicates student records.
-- Reduce computation time. Workflow managers such as targets can reuse up-to-date results, rerun steps affected by a change, and run independent tasks in parallel.
-- Facilitate collaboration. Explicit inputs and outputs help team members work on separate steps and see which downstream tasks depend on their changes.
+- **Maintainability**. Clearly defined steps make it easier to revise and reuse code for tasks such as data cleaning and transformation.
+- **Reproducibility**. Documenting each step’s inputs, code, and dependencies helps others rerun the analysis with the same data and software environment (see @sec-renv for managing R package dependencies with `renv`).
+- **Traceability**. You can trace a reported estimate, table, or figure back to the source data and the processing decisions recorded in the code (see @sec-inspect-pipeline: *Inspect the Pipeline*).
+- **Computation time**. After a change, pipeline tools such as `targets` rerun only the affected steps and reuse results that are still up to date. Depending on the configuration, independent steps can also run in parallel.
+- **Collaboration**. Team members can work on separate steps. The inputs and outputs show how the steps depend on one another.
 
 
 
@@ -1008,6 +1159,8 @@ Do not forget to install the `targets` package before using it.
 #| label: targets-version
 #| code-line-numbers: false
 # install.packages("targets")
+# or even better use
+# renv::install("targets")
 packageVersion("targets")
 ```
 
@@ -1054,12 +1207,14 @@ targets::use_targets()
 #| eval: false
 #| echo: true
 
-library(targets)
-
-tar_option_set(packages = "tibble")
-
-tar_source("R")
+library(targets) #<1>
+tar_option_set(packages = "tibble") #<2>
+tar_source("R") #<3>
 ```
+
+1. Load the `targets` package.
+2. Set global options for the pipeline, such as the required packages, storage format, and other settings.
+3. Source all R scripts in the `R/` folder.
 
 ```{r}
 #| label: targets-script-altered
@@ -1068,20 +1223,22 @@ tar_source("R")
 #| eval: false
 #| echo: true
 
-list( # pipeline definition
-  tar_target(
-    name = data,
-    command = tibble(x = rnorm(100), y = rnorm(100))
-  ),
-  tar_target(
-    name = model,
-    command = coefficients(lm(y ~ x, data = data))
-  )
+list( # <1> 
+  tar_target( # <2> 
+    name = data, # <2> 
+    command = tibble(x = rnorm(100), y = rnorm(100)) # <2> 
+  ), # <2> 
+  tar_target( # <3> 
+    name = model, # <3> 
+    command = coefficients(lm(y ~ x, data = data)) # <3> 
+  ) # <3> 
 )
 ```
 
-The first target is the `data` target which generates two independent standard normal distributed variables. The `model` target fits a regression and returns its estimated coefficients. Because its command uses `data`, `targets` knows which step must run first.
 
+1. Define the pipeline as a `list` of targets.
+2. The first target, `data`, creates a `tibble` with 100 random values for `x` and `y`.
+3. The second target, `model`, fits a linear model to the data and extracts the coefficients.
 
 ```{r}
 #| label: write-initial-pipeline
@@ -1099,7 +1256,7 @@ The first call to `tar_make()` runs the pipeline and caches the results in `_tar
 tar_make()
 ```
 
-When you run the pipeline again, `targets` checks whether any target code or inputs have changed. If targets are up-to-date, it skips them and the cached results are reused. If something changes, it reruns only the affected targets and updates the cache.
+When you run the pipeline again, `targets` checks whether any target code or inputs have changed. If targets are up to date, it skips them and the cached results are reused. If something changes, it reruns only the affected targets and updates the cache.
 
 ```{r}
 #| label: tar-make-rerun
@@ -1109,15 +1266,17 @@ tar_make()
 
 ### Working on the Pipeline
 
-The next step is to extend the pipeline. In the present example, , we made a change to second target (i.e., `summary()`) and extend the pipeline by adding a third target. The third target creates a table of the estimated coefficients. The `table` target depends on the `model` target, so it will run after `model` is complete.
+The next natural step is to extend the pipeline. In the present example, we made a change to second target (i.e., adding `summary()`) and extend the pipeline by adding a third target which creates a table of the estimated coefficients. The `table` target depends on the `model` target, so it will run after `model` is complete.
 
-2 changes
 
 ```{r}
 #| label: targets-script-table
+#| lst-label: lst-targets-script-table
+#| lst-cap: "Updated _targets.R template with a third target"
 #| eval: false
+#| echo: true
 
-list( # pipeline definition
+list( 
   tar_target(
     name = data,
     command = tibble(x = rnorm(100), y = rnorm(100))
@@ -1141,7 +1300,7 @@ list( # pipeline definition
 write_pipeline("targets-script-table")
 ```
 
-
+Run the pipeline again.
 
 ```{r}
 #| label: tar-make-table
@@ -1150,17 +1309,33 @@ write_pipeline("targets-script-table")
 tar_make()
 ```
 
-To access the results, read the stored objects by using either the `tar_read` or `tar_load`function. For example, to retrieve the `table` target, use:
+### Accessing Objects
 
+To access the results, read the stored objects by using either the `tar_read` or `tar_load`function. For example, to retrieve the `model` or `table` target, use:
+
+::: {.panel-tabset}
+
+#### model
+
+```{r}
+#| label: tar-model-table
+#| code-line-numbers: false
+tar_read(model)
+```
+
+
+#### table
 ```{r}
 #| label: tar-read-table
 #| code-line-numbers: false
 tar_read(table)
 ```
 
+:::
+
 ### Use Functions instead of Inline Commands
 
-As commands grow, it is recommended to move them into functions and keep the dependencies visible in `_targets.R`. Save each function below in its own file under `R/`. This version also changes the simulation. The default slope is now 2, so the fitted slope estimates a known nonzero value.
+As commands grow, it is recommended to move them into functions and keep the dependencies visible in `_targets.R`. Save each function below in its own file under `R/`. 
 
 ```{r}
 #| label: prepare-target-functions
@@ -1197,7 +1372,7 @@ stopifnot(all(file.copy(file.path(helper_dir, helper_files), "R", overwrite = TR
 
 :::
 
-Keep the first part at the top of `_targets.R` and replace its target list with the function calls.
+Keep the first part at the top of `_targets.R` (of course you can delete `tibble` from the package list as it is no longer needed) and replace its target list with the function calls. This version of the pipeline also changes the `data` target (i.e, data generation; two input parameters namely `n`and `b`).
 
 ```{r}
 #| label: targets-script-sim-data
@@ -1215,7 +1390,7 @@ list(
 write_pipeline("targets-script-sim-data")
 ```
 
-All three commands have changed, so all targets are outdated. Which targets are outdated can be checked with `tar_outdated()`. 
+All three commands have changed, so all targets are outdated. Which targets are *"outdated"* can be checked with `tar_outdated()`. 
 
 ```{r}
 #| label: tar-outdated
@@ -1223,7 +1398,7 @@ All three commands have changed, so all targets are outdated. Which targets are 
 tar_outdated()
 ```
 
-The output shows the names of the targets. 
+The output shows the names of the targets. Hence, when you run `tar_make()`, all three targets will be rerun.
 
 ```{r}
 #| label: tar-make-2
@@ -1231,7 +1406,7 @@ The output shows the names of the targets.
 tar_make()
 ```
 
-### Inspect the Pipeline
+### Inspect the Pipeline {#sec-inspect-pipeline}
 
 Use `tar_manifest()` to inspect the commands that define the current pipeline.
 
@@ -1241,7 +1416,7 @@ Use `tar_manifest()` to inspect the commands that define the current pipeline.
 tar_manifest()
 ```
 
-With the optional `visNetwork` package installed, use `tar_visnetwork()` to see how the inputs to each target connect the three steps.
+To visualize the pipeline, use `tar_visnetwork()`^[The `visNetwork` package [@R-visNetwork] is required.] (or `tar_glimpse`) to see how the inputs to each target connect the three steps.
 
 ```{r}
 #| label: tar-visnetwork
