@@ -130,7 +130,7 @@ The remaining files and directories are associated with the tools used in the pr
 
 
 
-::: {.callout-important title="No files outside the project folder!"}
+::: {.callout-important .small-callout title="No files outside the project folder!"}
 
 Keep all project-related files inside the project folder (except sensitive information and data that require separate storage). This ensures that the project is self-contained and can be shared or moved without breaking file references. This means, within a project, do not *hard-code* absolute paths (e.g., `C:/Users/YourName/Documents/ProjectName/data/raw/...`). Instead, use paths relative to the project root (e.g., `data/raw/...`). Accordingly, using `setwd()` inside project code is usually a sign of *fragile* code, as it introduces a hidden state and makes execution dependent on where and how the code is run.
 
@@ -286,7 +286,7 @@ create_dirs <- function(directories, mode = "0755", showWarnings = TRUE) {
 
 ## Version Control via Git []{.bi .bi-git} {#sec-version-control-git}
 
-First of all, there are **several version control systems**, such as Subversion, Mercurial, and Git (for a comprehensive list, see [wikipedia](https://en.wikipedia.org/wiki/List_of_version-control_software)). Git has become the standard for version control, due to its widespread use, its integration with development tools and **code hosting platform** such as [<u>Git</u>Hub](https://github.com/), [<u>Git</u>Lab](https://gitlab.com/) or [Codeberg](https://codeberg.org/). Generally, it is a good idea to combine Git with a code hosting platform, as this allows you to collaborate with others and provides a remote backup of your work.
+First of all, there are **several version control systems**, such as Subversion, Mercurial, and Git (for a comprehensive list, see [wikipedia](https://en.wikipedia.org/wiki/List_of_version-control_software)). Git has become the standard for version control, due to its widespread use, its integration with development tools and **code hosting platform** such as [<u>Git</u>Hub](https://github.com/), [<u>Git</u>Lab](https://gitlab.com/) or [Codeberg](https://codeberg.org/). It is generally a good idea to combine Git with a code hosting platform, as this allows you to collaborate with others and provides a remote backup of your work.
 
 
 ::: {.column-margin} 
@@ -330,7 +330,7 @@ Happy Git and GitHub for the useR: <https://happygitwithr.com/>
 
 :::
 
-Two analogies may help to understand version control. First, think of it as a time machine [@Hunt2011] for your project (i.e., all files that are not listed in `.gitignore` ). Each time you create a commit, you save a snapshot of your project that you can revisit later. Secondly, Git is described as the...
+Two analogies may help to understand version control. First, think of it as a time machine [@Hunt2011] for your project (i.e., all files that are not listed in `.gitignore`^[For more information about the `.gitignore` file see below and @lst-gitignore]). Each time you create a commit, you save a snapshot of your project that you can revisit later. Secondly, Git is described as the...
 
 > “Track Changes” features from Microsoft Word on steroids (<https://happygitwithr.com/big-picture>)
 
@@ -341,35 +341,7 @@ Two analogies may help to understand version control. First, think of it as a ti
 
 ### Git Basics
 
-
-
-::: {.fragment .fade-up}
-1. **Repository (repo)**: A project's version-controlled files and their history. A local repository lives on your computer.
-:::
-
-:::: {.columns}
-
-:::{.column width="55%"} 
-
-::: {.fragment .fade-up}
-2. **Staging area**: The changes selected for your next commit. Staging lets you decide which changes belong together.
-
-:::
-
-::: {.fragment .fade-up}
-3. **Commit**: A recorded snapshot of your project, created from the staging area. Each commit has a unique identifier and a message explaining the changes (see @fig-local-workflow).
-
-:::
-
-
-
-:::
-
-:::{.column width="1%"} 
-:::
-
-:::{.column width="44%"} 
-
+::: {.column-margin}
 
 ```{mermaid}
 %%| label: fig-local-workflow
@@ -395,9 +367,21 @@ graph TD
 
 :::
 
+::: {.fragment .fade-up}
+1. **Repository (repo)**: A project's version-controlled files and their history. A local repository lives on your computer.
+:::
+
+::: {.fragment .fade-up}
+2. **Staging area**: The changes selected for your next commit. Staging lets you decide which changes belong together.
+
+:::
 
 
-::::
+
+::: {.fragment .fade-up}
+3. **Commit**: A recorded snapshot of your project, created from the staging area. Each commit has a unique identifier and a message explaining the changes (see @fig-local-workflow).
+
+:::
 
 
 
@@ -438,9 +422,6 @@ git merge develop
 ```
 :::
 
-:::: {.columns}
-::: {.column width="55%"}
-
 
 
 ::: {.fragment .fade-up}
@@ -449,14 +430,7 @@ git merge develop
 
 
 
-
-:::
-
-:::{.column width="1%"} 
-:::
-
-:::{.column width="44%"} 
-
+::: {style="margin-inline-start: 2rem;"} 
 
 ```{mermaid}
 %%| label: fig-git-graph
@@ -487,14 +461,6 @@ gitGraph
    commit
 
 ```
-
-:::
-
-::::
-
-::: {.column-margin styles="padding-top: 1em;"}
-
-
 
 :::
 
@@ -777,16 +743,16 @@ Positron usually detects Git automatically if it is installed. Because Positron 
 
 
 
-## Package and Dependency Management
+## Package and Dependency Management {#sec-package-dependency-management}
 
 While project organization (i.e., the structure of the working directory) and version control apply across programming languages, dependency management relies on language-specific tools. In R, this can be implemented with the `renv` [@R-renv] and the `pak` [@R-pak] package.
 
 ### `renv` Overview {#sec-renv}
 
-The `renv` package helps make projects reproducible by managing project-specific package dependencies. It can also use `pak` for package installation (see below [.Rprofile](#rprofile)), which provides efficient package installation and dependency resolution.
+The `renv` package helps make projects reproducible by managing project-specific package dependencies. It can also use `pak` for package installation (see below [.Rprofile](#rprofile)), which provides efficient package installation and dependency resolution (see also @nte-pak in @sec-introduction-to-r: *Introduction to R*).
 
 ::: {.column-margin}
-For more information, see the [renv documentation](https://rstudio.github.io/renv/articles/renv.html).
+For a more comprehensive overview, you might want to check out the [renv documentation](https://rstudio.github.io/renv/articles/renv.html) site.
 :::
 
 
@@ -953,102 +919,114 @@ Ensure that `renv.lock`, `.Rprofile`, `renv/settings.json`, and `renv/activate.R
 
 ## Computational Pipelines
 
-
-::: {.callout-warning title="Chapter is under active development.."}
-
-
-
-:::
-
 ### What are pipelines and why you should construe them
 
 > A pipeline is a series of interconnected (computational) steps/tasks that perform a specific operation and are executed in a specific order.  ([missing reference](https://en.wikipedia.org/wiki/Pipeline_(computing)))
 
 
-As the definition suggests, there is no predefined structure for pipelines; they can be designed according to the specific requirements of the project. In our context, we often focus either on data processing pipelines (see @fig-pipeline-data) or on research project pipelines (e.g., a single paper; see @fig-pipeline-research). 
+As the definition suggests, there is no predefined structure for pipelines; they can be designed according to the specific requirements of the project. In our context, we often focus either on *research project pipelines*[^rpp] (e.g., a single paper; see @fig-pipeline-research) or on *data processing pipelines*[^dpp] (see @fig-pipeline-data) or. 
 
-::: {layout-ncol=2}
+[^rpp]: A research project pipeline often starts with an already processed dataset. Although the data may have undergone cleaning and quality checks, you still need to verify that the dataset meets the requirements of your specific research question. Depending on the study, additional steps may be required.
 
+[^dpp]: A data processing pipeline typically starts with raw data and aims to produce a consistent, well-documented dataset that can be used across multiple research projects.
+
+::: {.panel-tabset}
+
+#### Research Project Pipeline
+
+```{mermaid}
+%%| label: fig-pipeline-research
+%%| fig-cap: "A simplified data workflow for research project pipelines."
+%%| echo: false
+%%| eval: true
+---
+config:
+  layout: elk
+  flowchart:
+    htmlLabels: true
+    useMaxWidth: false
+    nodeSpacing: 10
+    rankSpacing: 30
+    padding: 10
+    diagramPadding: 1
+  themeVariables:
+    fontSize: "14px"
+---
+flowchart TB
+    D["<b>Import Data</b>"]
+    D --> DPDA
+
+    subgraph DPDA[" "]
+      direction LR
+
+      subgraph DP["<b>Data Processing</b>"]
+        direction TB
+        V["<b>Validation</b><br/><span style='display:inline-block; text-align:left'>• Check data<br/>• Confirm data quality</span>"]
+        T["<b>Transformation</b><br/><span style='display:inline-block; text-align:left'>• Recode categories<br/>• Standardize variables<br/>• ...</span>"]
+        Comp["<b>Derived variables</b><br/><span style='display:inline-block; text-align:left'>• Sum item scores<br/>• Create binary indicators<br/>• Aggregate by group</span>"]
+        V --> T --> Comp
+      end
+
+      subgraph DA["<b>Data Analysis</b>"]
+        direction TB
+        Descr["<b>Descriptives</b><br/><span style='display:inline-block; text-align:left'>• Count observations<br/>• Calculate means, sds, ...<br/>• Correlations</span>"]
+        Mod["<b>Modeling</b><br/><span style='display:inline-block; text-align:left'>• Specify a model<br/>• Fit the model<br/>• Robustness checks</span>"]
+        Results["<b>Results</b><br/><span style='display:inline-block; text-align:left'>• Summarize findings<br/>• Create tables<br/>• Generate plots</span>"]
+        Descr --> Mod --> Results
+      end
+
+      DP --> DA
+    end
+
+    R["<b>Report</b>"]
+    DPDA --> R
+```
+
+
+#### Data Processing Pipeline
 
 
 ```{mermaid}
 %%| label: fig-pipeline-data
-%%| fig-cap: "A simplified workflow for data processing pipelines."
+%%| fig-cap: "A simplified data workflow for data processing pipelines."
 %%| echo: false
-%%| eval: false
+%%| eval: true
+%%| mermaid-format: png
+
 ---
 config:
   layout: elk
   flowchart:
+    useMaxWidth: true
     nodeSpacing: 10
     rankSpacing: 20
-    padding: 5
+    padding: 10
     diagramPadding: 1
   themeVariables:
     fontSize: "14px"
 ---
 flowchart TB
-    RD[Raw Data] --> DP
-    subgraph DP[Data Processing]
+    RD --> DP
+    subgraph DP["<b>Data Processing</b>"]
     direction TB
-        C[Cleaning] --> T[Transformation]
-        T --> Comp[Derived variables]
-        Comp --> M[Merging]
+        C --> T
+        T --> Comp
+        Comp --> M
     end
-    DP --> PD[Data]
+    DP --> PD
+
+    C["<b>Cleaning</b><br/><span style='display:inline-block; text-align:left'>• Flag duplicate rows<br/>• Check value ranges<br/>• Identify missing values</span>"]
+    T["<b>Transformation</b><br/><span style='display:inline-block; text-align:left'>• Recode categories<br/>• Standardize variables<br/>• ...</span>"]
+    Comp["<b>Derived variables</b><br/><span style='display:inline-block; text-align:left'>• Sum item scores<br/>• Create binary indicators<br/>• Aggregate by group</span>"]
+    M["<b>Merging</b><br/><span style='display:inline-block; text-align:left'>• Combine datasets<br/>• Add administrative data</br>•...</span>"]
+    RD["<b>Raw Data Sources</b>"]
+    PD["<b> Processed Data</b>"]
 ```
-
-
-
-```{mermaid}
-%%| label: fig-pipeline-research
-%%| fig-cap: "A simplified workflow for research project pipelines."
-%%| echo: false
-%%| eval: false
----
-config:
-  layout: elk
-  flowchart:
-    nodeSpacing: 10
-    rankSpacing: 30
-    padding: 5
-    diagramPadding: 1
-  themeVariables:
-    fontSize: "14px"
----
-flowchart TB
-    D[Data] --> DPDA
-
-    subgraph DPDA["<br/>"]
-      direction LR
-
-    subgraph DP["Data Processing<br/>"]
-      direction TB
-        V[Validation] --> T[Transformation]
-        T --> Comp[Derived variables]
-    end
-
-
-    subgraph DA["Data Analysis<br/>"]
-    direction TB
-        Descr[Descriptives] --> Mod[Modeling]
-        Mod --> Results 
-        Results --> Viz[Visualization]
-    end
-    DP --> DA
-    end
-    DPDA --> R[Report]
-    
-    style V text-align:left
-    style T text-align:left
-    style Comp text-align:left
-    style Descr text-align:left
-    style Mod text-align:left
-```
-
 
 
 :::
+
+
 
 ```{mermaid}
 %%| label: pipeline-data
