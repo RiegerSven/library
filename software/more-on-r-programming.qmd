@@ -1,5 +1,5 @@
 
-# More on R Programming {#more-about-r}
+# More on R Programming {#sec-more-about-r}
 
 When you are familiar with the basics of R, you might want to learn more about two fundamental programming concepts (in R):
 
@@ -24,19 +24,10 @@ The combination thereof allows you to automate repetitive tasks (e.g., calculati
 ## Functions 
 
 
-### What is a function in R? {#function-in-r}
+### What is a function in R? {#sec-function-in-r}
 
-::: {.callout-tip .large-callout title="Definition: Function"}
 
-A function is an object that may contain multiple related operations, statements and functions. These are executed in a predefined order. 
-
-:::
-
-::: aside
-
-<https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Function-objects>
-
-:::
+> A function is an object that may contain multiple related operations, statements and functions. These are executed in a predefined order. ([The R Language Definition](https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Function-objects))
 
 
 In R, functions can be created using the `function()` statement and they consist of 3 parts:
@@ -53,7 +44,7 @@ In R, functions can be created using the `function()` statement and they consist
 #| output-location: column
 name <- function( arguments ) {
 
-  body 
+  # body 
 
 }
 
@@ -191,23 +182,14 @@ Lastly, you might want to include warning, and/or error messages...
 
 -->
 
-## Loops {#loops-in-r}
+## Loops {#sec-loops-in-r}
 
-### What is a loop in R?
+### What is a Loop in R?
 
-::: {.callout-tip .large-callout title="Definition: Loop"}
+Looping is the repeated evaluation of a statement or block of statements. Base R provides functions for explicit (i.e., `for`, `while`, `repeat`)  and implicit looping (e.g., `apply`, `sapply`, `lapply`,...) ([The R Language Definition](https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Looping)). 
 
-Looping is the repeated evaluation of a statement or block of statements. Base R provides functions for explicit (i.e., `for`, `while`, `repeat`)  and implicit looping (e.g., `apply`, `sapply`, `lapply`,...). 
+There are other packages (e.g., `parallel`, `purrr`, `furrr`) that offer more advanced or parallelized looping capabilities, providing more efficient and convenient ways to iterate over data, particularly for complex workflows or large datasets. 
 
-:::
-
-There are also other packages (e.g., `parallel`, `purrr`, `furrr`) that offer more advanced or parallelized looping capabilities, providing more efficient and convenient ways to iterate over data, particularly for complex workflows or large datasets. 
-
-::: aside
-
-<https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Looping>
-
-:::
 
 ### lapply
 
@@ -251,8 +233,8 @@ printList2 <-  lapply(X = 1:3,
 ```
 
 
-1. Defines an so-called anonymous function that takes an argument `x`. 
-2. This approach offers further customization of operations such as calculating the square of `x` (for more see [Functions in R](#function-in-r)).
+1. Defines a so-called anonymous function that takes an argument `x`. 
+2. This approach offers further customization of operations such as calculating the square of `x` (for more see [Functions in R](#sec-function-in-r)).
 
 
 ::: {.callout-note title="Use your own function with apply family."}
@@ -264,12 +246,13 @@ If the `function()` to be applied becomes more complex, it might be reasonable t
 :::
 
 
-### for loops
+### for Loops
 
-work in progress...
+::: {.callout-warning title="Work in progress."}
 
+:::
 
-### When not to loop?
+### When Not to Loop?
 
 The typical answer is *if vectorization is possible*. To demonstrate the difference between a loop and vectorization, we will use the following (*"stupid"*) example. We create a large vector (10 million random values) ...
 
@@ -311,7 +294,7 @@ system.time({
 
 ::: {.column width="49.5%"}
 
-**Vectorizized approach**
+**Vectorized approach**
 
 ```{r}
 #| label: vectorization-2
