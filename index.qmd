@@ -2,14 +2,13 @@
 toc: true
 date: "`r Sys.Date()`"
 published-title: "Last updated on"
-abstract: "This is the new repository for my coding and teaching materials. I gradually transfer them from my github page to this Quarto book."
 abstract-title: "Information"
 code-tools: false
 ---
 
 ## Preface {.unnumbered}
 
-This book serves as a library for my coding and teaching materials that I have developed over the years. The material is based on textbooks (references will be provided), websites ([stackexchange](https://stats.stackexchange.com/), [stackoverflow](https://stackoverflow.com/), ...), and various online resources (e.g., blogs, books). Since AI tools have *taken over coding*, all my code is written and reviewed with the help of AI tools (see the transparency statement below).
+This book serves as a library for my coding and teaching materials that I have developed over the years. The material is based on textbooks (references will be provided), websites ([stackexchange](https://stats.stackexchange.com/), [stackoverflow](https://stackoverflow.com/), ...), and various online resources (e.g., blogs, books). Since AI tools became available, all my code has been written and reviewed with the help of AI tools (see the transparency statement below).
 
 ```{r}
 #| label: update
@@ -22,7 +21,7 @@ up_date_package <- FALSE
 
 ::: {#ai-transparency-statement .callout-note icon="true" appearance="simple" title="Transparency statement regarding the use of AI tools"}
 
-The updated version of this library was written with the help of AI tools (ChatGPT 6, GitHub Copilot). All AI-generated text was carefully reviewed and edited by the author. Any errors or inaccuracies are the author's own.
+This library was written with the help of AI tools (ChatGPT 6.3, GitHub Copilot). All AI-generated text was carefully reviewed and edited by the author. Any errors or inaccuracies are the author's own.
 
 :::
 
