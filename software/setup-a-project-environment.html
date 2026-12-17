@@ -323,7 +323,7 @@ div.csl-indent {
   <li><a href="#git-basics" id="toc-git-basics" class="nav-link" data-scroll-target="#git-basics"><span class="header-section-number">7.2.2</span> Git Basics</a></li>
   <li><a href="#git-in-rstudiopositron" id="toc-git-in-rstudiopositron" class="nav-link" data-scroll-target="#git-in-rstudiopositron"><span class="header-section-number">7.2.3</span> Git in RStudio/Positron</a></li>
   </ul></li>
-  <li><a href="#package-and-dependency-management" id="toc-package-and-dependency-management" class="nav-link" data-scroll-target="#package-and-dependency-management"><span class="header-section-number">7.3</span> Package and Dependency Management</a>
+  <li><a href="#sec-package-dependency-management" id="toc-sec-package-dependency-management" class="nav-link" data-scroll-target="#sec-package-dependency-management"><span class="header-section-number">7.3</span> Package and Dependency Management</a>
   <ul class="collapse">
   <li><a href="#sec-renv" id="toc-sec-renv" class="nav-link" data-scroll-target="#sec-renv"><span class="header-section-number">7.3.1</span> <code>renv</code> Overview</a></li>
   <li><a href="#initialize-renv" id="toc-initialize-renv" class="nav-link" data-scroll-target="#initialize-renv"><span class="header-section-number">7.3.2</span> Initialize <code>renv</code></a></li>
@@ -481,7 +481,7 @@ div.csl-indent {
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-important callout-titled">
+<div class="small-callout callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -658,7 +658,7 @@ Listing&nbsp;7.1: Helper function for creating directories
 </section>
 <section id="sec-version-control-git" class="level2 page-columns page-full" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="sec-version-control-git"><span class="header-section-number">7.2</span> Version Control via Git <span class="bi bi-git"></span></h2>
-<p>First of all, there are <strong>several version control systems</strong>, such as Subversion, Mercurial, and Git (for a comprehensive list, see <a href="https://en.wikipedia.org/wiki/List_of_version-control_software">wikipedia</a>). Git has become the standard for version control, due to its widespread use, its integration with development tools and <strong>code hosting platform</strong> such as <a href="https://github.com/"><u>Git</u>Hub</a>, <a href="https://gitlab.com/"><u>Git</u>Lab</a> or <a href="https://codeberg.org/">Codeberg</a>. Generally, it is a good idea to combine Git with a code hosting platform, as this allows you to collaborate with others and provides a remote backup of your work.</p>
+<p>First of all, there are <strong>several version control systems</strong>, such as Subversion, Mercurial, and Git (for a comprehensive list, see <a href="https://en.wikipedia.org/wiki/List_of_version-control_software">wikipedia</a>). Git has become the standard for version control, due to its widespread use, its integration with development tools and <strong>code hosting platform</strong> such as <a href="https://github.com/"><u>Git</u>Hub</a>, <a href="https://gitlab.com/"><u>Git</u>Lab</a> or <a href="https://codeberg.org/">Codeberg</a>. It is generally a good idea to combine Git with a code hosting platform, as this allows you to collaborate with others and provides a remote backup of your work.</p>
 
 <div class="no-row-height column-margin column-container"><div class="">
 <p>Find the <strong>Book on Git</strong> here: <a href="https://git-scm.com/book/en/v2" class="uri">https://git-scm.com/book/en/v2</a></p>
@@ -691,39 +691,21 @@ Listing&nbsp;7.1: Helper function for creating directories
 <p><img src="images/back_to_the_future_GIF.gif" class="img-fluid figure-img"></p>
 </figure>
 </div>
-</div></div><p>Two analogies may help to understand version control. First, think of it as a time machine <span class="citation" data-cites="Hunt2011">(<a href="../references.html#ref-Hunt2011" role="doc-biblioref">Hunt &amp; Thomas, 2011</a>)</span> for your project (i.e., all files that are not listed in <code>.gitignore</code> ). Each time you create a commit, you save a snapshot of your project that you can revisit later. Secondly, Git is described as the…</p>
+</div></div><p>Two analogies may help to understand version control. First, think of it as a time machine <span class="citation" data-cites="Hunt2011">(<a href="../references.html#ref-Hunt2011" role="doc-biblioref">Hunt &amp; Thomas, 2011</a>)</span> for your project (i.e., all files that are not listed in <code>.gitignore</code><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>). Each time you create a commit, you save a snapshot of your project that you can revisit later. Secondly, Git is described as the…</p>
 <blockquote class="blockquote">
 <p>“Track Changes” features from Microsoft Word on steroids (<a href="https://happygitwithr.com/big-picture" class="uri">https://happygitwithr.com/big-picture</a>)</p>
 </blockquote>
 </section>
 <section id="git-basics" class="level3 page-columns page-full" data-number="7.2.2">
 <h3 data-number="7.2.2" class="anchored" data-anchor-id="git-basics"><span class="header-section-number">7.2.2</span> Git Basics</h3>
-<div class="fragment fade-up">
-<ol type="1">
-<li><strong>Repository (repo)</strong>: A project’s version-controlled files and their history. A local repository lives on your computer.</li>
-</ol>
-</div>
-<div class="columns">
-<div class="column" style="width:55%;">
-<div class="fragment fade-up">
-<ol start="2" type="1">
-<li><strong>Staging area</strong>: The changes selected for your next commit. Staging lets you decide which changes belong together.</li>
-</ol>
-</div>
-<div class="fragment fade-up">
-<ol start="3" type="1">
-<li><strong>Commit</strong>: A recorded snapshot of your project, created from the staging area. Each commit has a unique identifier and a message explaining the changes (see <a href="#fig-local-workflow" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>).</li>
-</ol>
-</div>
-</div><div class="column" style="width:1%;">
 
-</div><div class="column" style="width:44%;">
+<div class="no-row-height column-margin column-container"><div class="">
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-local-workflow" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-local-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.1: An Example Local Git Workflow<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>
+Figure&nbsp;7.1: An Example Local Git Workflow<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>
 </figcaption>
 <div aria-describedby="fig-local-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
@@ -749,7 +731,20 @@ graph TD
 </div>
 </div>
 </div>
+</div></div><div class="fragment fade-up">
+<ol type="1">
+<li><strong>Repository (repo)</strong>: A project’s version-controlled files and their history. A local repository lives on your computer.</li>
+</ol>
 </div>
+<div class="fragment fade-up">
+<ol start="2" type="1">
+<li><strong>Staging area</strong>: The changes selected for your next commit. Staging lets you decide which changes belong together.</li>
+</ol>
+</div>
+<div class="fragment fade-up">
+<ol start="3" type="1">
+<li><strong>Commit</strong>: A recorded snapshot of your project, created from the staging area. Each commit has a unique identifier and a message explaining the changes (see <a href="#fig-local-workflow" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>).</li>
+</ol>
 </div>
 <div class="fragment fade-up">
 <ol start="4" type="1">
@@ -785,22 +780,18 @@ graph TD
 </div>
 </div>
 </div>
-</div></div><div class="columns">
-<div class="column" style="width:55%;">
-<div class="fragment fade-up">
+</div></div><div class="fragment fade-up">
 <ol start="5" type="1">
 <li><strong>Merge</strong>: Integrating changes from one branch into another. For example, when work on <code>develop</code> is finished, merge it back into <code>main</code>. Git combines the changes (see <a href="#fig-git-graph" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>); conflicting edits require resolution (see next bullet).</li>
 </ol>
 </div>
-</div><div class="column" style="width:1%;">
-
-</div><div class="column" style="width:44%;">
+<div style="margin-inline-start: 2rem;">
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-git-graph" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-git-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.2: An Example Git diagram<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>
+Figure&nbsp;7.2: An Example Git diagram<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>
 </figcaption>
 <div aria-describedby="fig-git-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
@@ -836,11 +827,7 @@ gitGraph
 </div>
 </div>
 </div>
-</div>
-
-<div class="no-row-height column-margin column-container"><div class="" data-styles="padding-top: 1em;">
-
-</div></div><div class="fragment fade-up">
+<div class="fragment fade-up">
 <ol start="6" type="1">
 <li><strong>Merge conflict</strong>: A situation in which Git cannot automatically combine changes. You must review the affected files and resolve the conflicting edits.</li>
 </ol>
@@ -857,7 +844,7 @@ gitGraph
 <div style="margin-inline-start: 2rem;">
 <!-- aligned with list css setting -->
 <div class="cell">
-<div id="lst-gitignore" class="bash cell-code code-overflow-scroll listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-line-numbers="true">
+<div id="lst-gitignore" class="bash cell-code code-overflow-scroll listing quarto-float quarto-figure quarto-figure-left anchored" data-code-line-numbers="true" data-code-fold="true">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gitignore-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;7.2: Example <code>.gitignore</code> file
@@ -1108,15 +1095,15 @@ Clone → Create a branch → Edit, stage, and commit → Push → Open a pull r
 </div>
 </section>
 </section>
-<section id="package-and-dependency-management" class="level2 page-columns page-full" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="package-and-dependency-management"><span class="header-section-number">7.3</span> Package and Dependency Management</h2>
+<section id="sec-package-dependency-management" class="level2 page-columns page-full" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-package-dependency-management"><span class="header-section-number">7.3</span> Package and Dependency Management</h2>
 <p>While project organization (i.e., the structure of the working directory) and version control apply across programming languages, dependency management relies on language-specific tools. In R, this can be implemented with the <code>renv</code> <span class="citation" data-cites="R-renv">(<a href="../references.html#ref-R-renv" role="doc-biblioref">Ushey &amp; Wickham, 2026</a>)</span> and the <code>pak</code> <span class="citation" data-cites="R-pak">(<a href="../references.html#ref-R-pak" role="doc-biblioref">Csárdi &amp; Hester, 2026</a>)</span> package.</p>
 <section id="sec-renv" class="level3 page-columns page-full" data-number="7.3.1">
 <h3 data-number="7.3.1" class="anchored" data-anchor-id="sec-renv"><span class="header-section-number">7.3.1</span> <code>renv</code> Overview</h3>
-<p>The <code>renv</code> package helps make projects reproducible by managing project-specific package dependencies. It can also use <code>pak</code> for package installation (see below <a href="#rprofile">.Rprofile</a>), which provides efficient package installation and dependency resolution.</p>
+<p>The <code>renv</code> package helps make projects reproducible by managing project-specific package dependencies. It can also use <code>pak</code> for package installation (see below <a href="#rprofile">.Rprofile</a>), which provides efficient package installation and dependency resolution (see also <a href="introduction-to-r.html#nte-pak" class="quarto-xref">Note&nbsp;<span>3.1</span></a> in <a href="introduction-to-r.html" class="quarto-xref"><span>Chapter 3</span></a>: <em>Introduction to R</em>).</p>
 
 <div class="no-row-height column-margin column-container"><div class="">
-<p>For more information, see the <a href="https://rstudio.github.io/renv/articles/renv.html">renv documentation</a>.</p>
+<p>For a more comprehensive overview, you might want to check out the <a href="https://rstudio.github.io/renv/articles/renv.html">renv documentation</a> site.</p>
 </div></div><p>Initializing a project with <code>renv</code>…</p>
 <ul>
 <li>creates a project-specific package library, allowing different projects to use different package versions;</li>
@@ -1161,7 +1148,7 @@ Clone → Create a branch → Edit, stage, and commit → Push → Open a pull r
 </section>
 <section id="the-renv.lock-file" class="level3" data-number="7.3.3">
 <h3 data-number="7.3.3" class="anchored" data-anchor-id="the-renv.lock-file"><span class="header-section-number">7.3.3</span> The <code>renv.lock</code> File</h3>
-<p>The <code>renv.lock</code> file captures the exact state of an R project’s environment. The file contains information about the R version, package versions, installation sources, and other metadata necessary to reproduce the project environment. The information is stored in a <a href="https://en.wikipedia.org/wiki/JSON"><strong>JSON</strong></a><a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> format (see <a href="#lst-content-renv-lock" class="quarto-xref">Listing&nbsp;<span>7.3</span></a>).</p>
+<p>The <code>renv.lock</code> file captures the exact state of an R project’s environment. The file contains information about the R version, package versions, installation sources, and other metadata necessary to reproduce the project environment. The information is stored in a <a href="https://en.wikipedia.org/wiki/JSON"><strong>JSON</strong></a><a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> format (see <a href="#lst-content-renv-lock" class="quarto-xref">Listing&nbsp;<span>7.3</span></a>).</p>
 <div id="lst-content-renv-lock" class="json listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-content-renv-lock-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1304,56 +1291,90 @@ Listing&nbsp;7.4: Example <code>.Rprofile</code>
 </section>
 <section id="computational-pipelines" class="level2 page-columns page-full" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="computational-pipelines"><span class="header-section-number">7.4</span> Computational Pipelines</h2>
-<div class="callout callout-style-default callout-warning callout-empty-content callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Chapter is under active development..
-</div>
-</div>
-<div class="callout-body-container callout-body">
-
-</div>
-</div>
 <section id="what-are-pipelines-and-why-you-should-construe-them" class="level3" data-number="7.4.1">
 <h3 data-number="7.4.1" class="anchored" data-anchor-id="what-are-pipelines-and-why-you-should-construe-them"><span class="header-section-number">7.4.1</span> What are pipelines and why you should construe them</h3>
 <blockquote class="blockquote">
 <p>A pipeline is a series of interconnected (computational) steps/tasks that perform a specific operation and are executed in a specific order. (<a href="https://en.wikipedia.org/wiki/Pipeline_(computing)">missing reference</a>)</p>
 </blockquote>
-<p>As the definition suggests, there is no predefined structure for pipelines; they can be designed according to the specific requirements of the project. In our context, we often focus either on data processing pipelines (see <a href="#fig-pipeline-data" class="quarto-xref">Figure&nbsp;<span>7.3</span></a>) or on research project pipelines (e.g., a single paper; see <a href="#fig-pipeline-research" class="quarto-xref">Figure&nbsp;<span>7.4</span></a>).</p>
-<div class="quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="cell quarto-layout-cell" data-eval="false" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="cell-output-display">
-<div id="fig-pipeline-data" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pipeline-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.3: A simplified workflow for data processing pipelines.
-</figcaption>
-<div aria-describedby="fig-pipeline-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div>
-
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell quarto-layout-cell" data-eval="false" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p>As the definition suggests, there is no predefined structure for pipelines; they can be designed according to the specific requirements of the project. In our context, we often focus either on <em>research project pipelines</em><a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> (e.g., a single paper; see <a href="#fig-pipeline-research" class="quarto-xref">Figure&nbsp;<span>7.3</span></a>) or on <em>data processing pipelines</em><a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> (see <a href="#fig-pipeline-data" class="quarto-xref">Figure&nbsp;<span>7.4</span></a>) or.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">Research Project Pipeline</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">Data Processing Pipeline</a></li></ul>
+<div class="tab-content">
+<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
+<div class="cell" data-eval="true" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-pipeline-research" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pipeline-research-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.4: A simplified workflow for research project pipelines.
+Figure&nbsp;7.3: A simplified data workflow for research project pipelines.
 </figcaption>
 <div aria-describedby="fig-pipeline-research-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
 
+<pre class="mermaid mermaid-js" data-label="fig-pipeline-research">---
+config:
+  layout: elk
+  flowchart:
+    htmlLabels: true
+    useMaxWidth: false
+    nodeSpacing: 10
+    rankSpacing: 30
+    padding: 10
+    diagramPadding: 1
+  themeVariables:
+    fontSize: "14px"
+---
+flowchart TB
+    D["&lt;b&gt;Import Data&lt;/b&gt;"]
+    D --&gt; DPDA
+
+    subgraph DPDA[" "]
+      direction LR
+
+      subgraph DP["&lt;b&gt;Data Processing&lt;/b&gt;"]
+        direction TB
+        V["&lt;b&gt;Validation&lt;/b&gt;&lt;br/&gt;&lt;span style='display:inline-block; text-align:left'&gt;• Check data&lt;br/&gt;• Confirm data quality&lt;/span&gt;"]
+        T["&lt;b&gt;Transformation&lt;/b&gt;&lt;br/&gt;&lt;span style='display:inline-block; text-align:left'&gt;• Recode categories&lt;br/&gt;• Standardize variables&lt;br/&gt;• ...&lt;/span&gt;"]
+        Comp["&lt;b&gt;Derived variables&lt;/b&gt;&lt;br/&gt;&lt;span style='display:inline-block; text-align:left'&gt;• Sum item scores&lt;br/&gt;• Create binary indicators&lt;br/&gt;• Aggregate by group&lt;/span&gt;"]
+        V --&gt; T --&gt; Comp
+      end
+
+      subgraph DA["&lt;b&gt;Data Analysis&lt;/b&gt;"]
+        direction TB
+        Descr["&lt;b&gt;Descriptives&lt;/b&gt;&lt;br/&gt;&lt;span style='display:inline-block; text-align:left'&gt;• Count observations&lt;br/&gt;• Calculate means, sds, ...&lt;br/&gt;• Correlations&lt;/span&gt;"]
+        Mod["&lt;b&gt;Modeling&lt;/b&gt;&lt;br/&gt;&lt;span style='display:inline-block; text-align:left'&gt;• Specify a model&lt;br/&gt;• Fit the model&lt;br/&gt;• Robustness checks&lt;/span&gt;"]
+        Results["&lt;b&gt;Results&lt;/b&gt;&lt;br/&gt;&lt;span style='display:inline-block; text-align:left'&gt;• Summarize findings&lt;br/&gt;• Create tables&lt;br/&gt;• Generate plots&lt;/span&gt;"]
+        Descr --&gt; Mod --&gt; Results
+      end
+
+      DP --&gt; DA
+    end
+
+    R["&lt;b&gt;Report&lt;/b&gt;"]
+    DPDA --&gt; R
+</pre>
 </div>
 </div>
 </figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
+<div class="cell" data-eval="true" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-pipeline-data" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pipeline-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.4: A simplified data workflow for data processing pipelines.
+</figcaption>
+<div aria-describedby="fig-pipeline-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+<p><img src="setup-a-project-environment_files/figure-html/mermaid-figure-1.png" style="width:2.45in;height:7.5in" class="figure-img"></p>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </div>
 </div>
@@ -1557,14 +1578,14 @@ Listing&nbsp;7.7: The second part of _targets.R template (simple pipeline)
 ✔ data completed [3ms, 1.74 kB]
 + model dispatched
 ✔ model completed [1ms, 108 B]
-✔ ended pipeline [60ms, 2 completed, 0 skipped]</code></pre>
+✔ ended pipeline [70ms, 2 completed, 0 skipped]</code></pre>
 </div>
 </div>
 <p>When you run the pipeline again, <code>targets</code> checks whether any target code or inputs have changed. If targets are up to date, it skips them and the cached results are reused. If something changes, it reruns only the affected targets and updates the cache.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar_make</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>✔ skipped pipeline [30ms, 2 skipped]</code></pre>
+<pre><code>✔ skipped pipeline [27ms, 2 skipped]</code></pre>
 </div>
 </div>
 </section>
@@ -1603,7 +1624,7 @@ Listing&nbsp;7.8: Updated _targets.R template with a third target
 <pre><code>+ model dispatched
 ✔ model completed [1ms, 224 B]
 + table dispatched
-✔ table completed [1ms, 240 B]
+✔ table completed [2ms, 240 B]
 ✔ ended pipeline [63ms, 2 completed, 1 skipped]</code></pre>
 </div>
 </div>
@@ -1612,9 +1633,9 @@ Listing&nbsp;7.8: Updated _targets.R template with a third target
 <h3 data-number="7.4.5" class="anchored" data-anchor-id="accessing-objects"><span class="header-section-number">7.4.5</span> Accessing Objects</h3>
 <p>To access the results, read the stored objects by using either the <code>tar_read</code> or <code>tar_load</code>function. For example, to retrieve the <code>model</code> or <code>table</code> target, use:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">model</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">table</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">model</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">table</a></li></ul>
 <div class="tab-content">
-<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
+<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar_read</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1624,7 +1645,7 @@ x           -0.19271782 0.09899331 -1.9467761 0.05442465</code></pre>
 </div>
 </div>
 </div>
-<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
+<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar_read</span>(table)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -1665,9 +1686,9 @@ x           -0.19271782 0.09899331 -1.9467761 0.05442465</code></pre>
 <h3 data-number="7.4.6" class="anchored" data-anchor-id="use-functions-instead-of-inline-commands"><span class="header-section-number">7.4.6</span> Use Functions instead of Inline Commands</h3>
 <p>As commands grow, it is recommended to move them into functions and keep the dependencies visible in <code>_targets.R</code>. Save each function below in its own file under <code>R/</code>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">sim_data_targets.R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">fit_model.R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-3" role="tab" aria-controls="tabset-7-3" aria-selected="false" href="">make_results_table.R</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href="">sim_data_targets.R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href="">fit_model.R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-3" role="tab" aria-controls="tabset-8-3" aria-selected="false" href="">make_results_table.R</a></li></ul>
 <div class="tab-content">
-<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
+<div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-label="1"></a>sim_data_targets <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">n =</span> <span class="dv">100</span>, <span class="at">b =</span> <span class="dv">2</span>) {</span>
 <span id="cb25-2"><a href="#cb25-2" aria-label="2"></a>  x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
@@ -1677,7 +1698,7 @@ x           -0.19271782 0.09899331 -1.9467761 0.05442465</code></pre>
 <span id="cb25-6"><a href="#cb25-6" aria-label="6"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
+<div id="tabset-8-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-2-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a>fit_model <span class="ot">&lt;-</span> <span class="cf">function</span>(data) {</span>
 <span id="cb26-2"><a href="#cb26-2" aria-label="2"></a>  coef <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> data) <span class="sc">|&gt;</span></span>
@@ -1688,7 +1709,7 @@ x           -0.19271782 0.09899331 -1.9467761 0.05442465</code></pre>
 <span id="cb26-7"><a href="#cb26-7" aria-label="7"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div id="tabset-7-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-3-tab">
+<div id="tabset-8-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-3-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-label="1"></a>make_results_table <span class="ot">&lt;-</span> <span class="cf">function</span>(model) {</span>
 <span id="cb27-2"><a href="#cb27-2" aria-label="2"></a>  tab <span class="ot">&lt;-</span> knitr<span class="sc">::</span><span class="fu">kable</span>(model, <span class="at">digits =</span> <span class="dv">3</span>)</span>
@@ -1742,15 +1763,15 @@ x           -0.19271782 0.09899331 -1.9467761 0.05442465</code></pre>
 3 table make_results_table(model)</code></pre>
 </div>
 </div>
-<p>To visualize the pipeline, use <code>tar_visnetwork()</code><a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> (or <code>tar_glimpse</code>) to see how the inputs to each target connect the three steps.</p>
+<p>To visualize the pipeline, use <code>tar_visnetwork()</code><a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> (or <code>tar_glimpse</code>) to see how the inputs to each target connect the three steps.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-label="1"></a><span class="fu">tar_visnetwork</span>(</span>
 <span id="cb35-2"><a href="#cb35-2" aria-label="2"></a>  <span class="at">targets_only =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb35-3"><a href="#cb35-3" aria-label="3"></a>  <span class="at">outdated =</span> <span class="cn">TRUE</span></span>
 <span id="cb35-4"><a href="#cb35-4" aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div class="visNetwork html-widget html-fill-item" id="htmlwidget-5830ebfee344b330b53b" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-5830ebfee344b330b53b">{"x":{"nodes":{"name":["data","fit_model","make_results_table","model","sim_data_targets","table"],"type":["stem","function","function","stem","function","stem"],"description":[null,null,null,null,null,null],"status":["uptodate","uptodate","uptodate","uptodate","uptodate","uptodate"],"seconds":[0.002,null,null,0.002,null,0.001],"bytes":[1740,null,null,224,null,242],"branches":[null,null,null,null,null,null],"label":["data","fit_model","make_results_table","model","sim_data_targets","table"],"color":["#354823","#354823","#354823","#354823","#354823","#354823"],"id":["data","fit_model","make_results_table","model","sim_data_targets","table"],"level":[2,1,1,3,1,4],"shape":["dot","triangle","triangle","dot","triangle","dot"]},"edges":{"from":["sim_data_targets","data","fit_model","make_results_table","model"],"to":["data","model","model","table","table"],"color":["#354823","#354823","#354823","#354823","#354823"],"arrows":["to","to","to","to","to"]},"nodesToDataframe":true,"edgesToDataframe":true,"options":{"width":"100%","height":"100%","nodes":{"shape":"dot","physics":false},"manipulation":{"enabled":false},"edges":{"smooth":{"type":"cubicBezier","forceDirection":"horizontal"}},"physics":{"stabilization":false},"interaction":{"zoomSpeed":1},"layout":{"hierarchical":{"enabled":true,"levelSeparation":150,"direction":"LR"}}},"groups":null,"width":null,"height":null,"idselection":{"enabled":false,"style":"width: 150px; height: 26px","useLabels":true,"main":"Select by id"},"byselection":{"enabled":false,"style":"width: 150px; height: 26px","multiple":false,"hideColor":"rgba(200,200,200,0.5)","highlight":false},"main":{"text":"","style":"font-family:Georgia, Times New Roman, Times, serif;font-weight:bold;font-size:20px;text-align:center;"},"submain":null,"footer":null,"background":"rgba(0, 0, 0, 0)","highlight":{"enabled":true,"hoverNearest":false,"degree":{"from":1,"to":1},"algorithm":"hierarchical","hideColor":"rgba(200,200,200,0.5)","labelOnly":true},"collapse":{"enabled":true,"fit":false,"resetHighlight":true,"clusterOptions":null,"keepCoord":true,"labelSuffix":"(cluster)"},"legend":{"width":0.2,"useGroups":false,"position":"right","ncol":1,"stepX":100,"stepY":100,"zoom":true,"nodes":{"label":["Up to date","Regular\ntarget","Function"],"color":["#354823","#899DA4","#899DA4"],"shape":["dot","dot","triangle"]},"nodesToDataframe":true},"tooltipStay":300,"tooltipStyle":"position: fixed;visibility:hidden;padding: 5px;white-space: nowrap;font-family: verdana;font-size:14px;font-color:#000000;background-color: #f5f4ed;-moz-border-radius: 3px;-webkit-border-radius: 3px;border-radius: 3px;border: 1px solid #808074;box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);"},"evals":[],"jsHooks":[]}</script>
+<div class="visNetwork html-widget html-fill-item" id="htmlwidget-dc9f7e7d2bea79d9cce1" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-dc9f7e7d2bea79d9cce1">{"x":{"nodes":{"name":["data","fit_model","make_results_table","model","sim_data_targets","table"],"type":["stem","function","function","stem","function","stem"],"description":[null,null,null,null,null,null],"status":["uptodate","uptodate","uptodate","uptodate","uptodate","uptodate"],"seconds":[0.002,null,null,0.002,null,0.001],"bytes":[1740,null,null,224,null,242],"branches":[null,null,null,null,null,null],"label":["data","fit_model","make_results_table","model","sim_data_targets","table"],"color":["#354823","#354823","#354823","#354823","#354823","#354823"],"id":["data","fit_model","make_results_table","model","sim_data_targets","table"],"level":[2,1,1,3,1,4],"shape":["dot","triangle","triangle","dot","triangle","dot"]},"edges":{"from":["sim_data_targets","data","fit_model","make_results_table","model"],"to":["data","model","model","table","table"],"color":["#354823","#354823","#354823","#354823","#354823"],"arrows":["to","to","to","to","to"]},"nodesToDataframe":true,"edgesToDataframe":true,"options":{"width":"100%","height":"100%","nodes":{"shape":"dot","physics":false},"manipulation":{"enabled":false},"edges":{"smooth":{"type":"cubicBezier","forceDirection":"horizontal"}},"physics":{"stabilization":false},"interaction":{"zoomSpeed":1},"layout":{"hierarchical":{"enabled":true,"levelSeparation":150,"direction":"LR"}}},"groups":null,"width":null,"height":null,"idselection":{"enabled":false,"style":"width: 150px; height: 26px","useLabels":true,"main":"Select by id"},"byselection":{"enabled":false,"style":"width: 150px; height: 26px","multiple":false,"hideColor":"rgba(200,200,200,0.5)","highlight":false},"main":{"text":"","style":"font-family:Georgia, Times New Roman, Times, serif;font-weight:bold;font-size:20px;text-align:center;"},"submain":null,"footer":null,"background":"rgba(0, 0, 0, 0)","highlight":{"enabled":true,"hoverNearest":false,"degree":{"from":1,"to":1},"algorithm":"hierarchical","hideColor":"rgba(200,200,200,0.5)","labelOnly":true},"collapse":{"enabled":true,"fit":false,"resetHighlight":true,"clusterOptions":null,"keepCoord":true,"labelSuffix":"(cluster)"},"legend":{"width":0.2,"useGroups":false,"position":"right","ncol":1,"stepX":100,"stepY":100,"zoom":true,"nodes":{"label":["Up to date","Regular\ntarget","Function"],"color":["#354823","#899DA4","#899DA4"],"shape":["dot","dot","triangle"]},"nodesToDataframe":true},"tooltipStay":300,"tooltipStyle":"position: fixed;visibility:hidden;padding: 5px;white-space: nowrap;font-family: verdana;font-size:14px;font-color:#000000;background-color: #f5f4ed;-moz-border-radius: 3px;-webkit-border-radius: 3px;border-radius: 3px;border: 1px solid #808074;box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 
@@ -1782,10 +1803,13 @@ Ushey, K., &amp; Wickham, H. (2026). <em>Renv: Project environments</em>. <a hre
 <ol>
 <li id="fn1"><p>The Git option may not be available if Git is not installed on your system. How to install Git and a (very) brief overview of its functionality can be found below in the section <a href="#sec-version-control-git">Version control via Git</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>Retrieved from <a href="https://giphy.com">giphy</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p><em>Note:</em> A commit records changes locally; it does not upload them to a remote.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>Retrieved from <a href="https://mermaid.ai/open-source/syntax/gitgraph.html">Mermaid GitGraph Diagrams</a>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>From wikipedia: <strong>J</strong>ava<strong>S</strong>cript <strong>O</strong>bject <strong>N</strong>otation is an open standard file format and data interchange format that uses human-readable text to store and transmit data objects consisting of attribute–value pairs and arrays (or other serializable values)<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>The <code>visNetwork</code> package <span class="citation" data-cites="R-visNetwork">(<a href="../references.html#ref-R-visNetwork" role="doc-biblioref">Almende B.V. and Contributors &amp; Thieurmel, 2025</a>)</span> is required.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>For more information about the <code>.gitignore</code> file see below and <a href="#lst-gitignore" class="quarto-xref">Listing&nbsp;<span>7.2</span></a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><em>Note:</em> A commit records changes locally; it does not upload them to a remote.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Retrieved from <a href="https://mermaid.ai/open-source/syntax/gitgraph.html">Mermaid GitGraph Diagrams</a>.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>From wikipedia: <strong>J</strong>ava<strong>S</strong>cript <strong>O</strong>bject <strong>N</strong>otation is an open standard file format and data interchange format that uses human-readable text to store and transmit data objects consisting of attribute–value pairs and arrays (or other serializable values)<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>A research project pipeline often starts with an already processed dataset. Although the data may have undergone cleaning and quality checks, you still need to verify that the dataset meets the requirements of your specific research question. Depending on the study, additional steps may be required.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>A data processing pipeline typically starts with raw data and aims to produce a consistent, well-documented dataset that can be used across multiple research projects.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>The <code>visNetwork</code> package <span class="citation" data-cites="R-visNetwork">(<a href="../references.html#ref-R-visNetwork" role="doc-biblioref">Almende B.V. and Contributors &amp; Thieurmel, 2025</a>)</span> is required.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 

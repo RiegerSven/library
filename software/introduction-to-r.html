@@ -335,8 +335,8 @@ window.Quarto = {
   <li><a href="#data-types" id="toc-data-types" class="nav-link" data-scroll-target="#data-types"><span class="header-section-number">3.2.2</span> Data Types</a></li>
   <li><a href="#data-structure" id="toc-data-structure" class="nav-link" data-scroll-target="#data-structure"><span class="header-section-number">3.2.3</span> Data Structures</a></li>
   </ul></li>
-  <li><a href="#baseR-tidyverse" id="toc-baseR-tidyverse" class="nav-link" data-scroll-target="#baseR-tidyverse"><span class="header-section-number">3.3</span> Base {{&lt; fa brands r-project size=l &gt;}}, Additional Packages and tidyverse</a></li>
-  <li><a href="#some-questions" id="toc-some-questions" class="nav-link" data-scroll-target="#some-questions"><span class="header-section-number">3.4</span> Some Questions</a></li>
+  <li><a href="#baseR-tidyverse" id="toc-baseR-tidyverse" class="nav-link" data-scroll-target="#baseR-tidyverse"><span class="header-section-number">3.3</span> Base R, Additional Packages and tidyverse</a></li>
+  <li><a href="#some-questions-regarding-r" id="toc-some-questions-regarding-r" class="nav-link" data-scroll-target="#some-questions-regarding-r"><span class="header-section-number">3.4</span> Some Questions regarding R</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/RiegerSven/library/edit/main/software/introduction-to-r.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/RiegerSven/library/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/RiegerSven/library/blob/main/software/introduction-to-r.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -496,7 +496,7 @@ window.Quarto = {
 <div id="tbl-data-type-R" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-type-R-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3.1: Basic data types in {{&lt; fa brands r-project size=l &gt;}}
+Table&nbsp;3.1: Basic data types in R
 </figcaption>
 <div aria-describedby="tbl-data-type-R-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -605,13 +605,13 @@ Table&nbsp;3.1: Basic data types in {{&lt; fa brands r-project size=l &gt;}}
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip callout-titled">
+<div id="tip-more-on-vectors" class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>More on Handling Vectors
+Tip&nbsp;3.1: More on Handling Vectors
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -699,13 +699,13 @@ Table&nbsp;3.1: Basic data types in {{&lt; fa brands r-project size=l &gt;}}
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip callout-titled">
+<div id="tip-more-on-matrices" class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>More on Handling Matrices
+Tip&nbsp;3.2: More on Handling Matrices
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -763,13 +763,13 @@ Table&nbsp;3.1: Basic data types in {{&lt; fa brands r-project size=l &gt;}}
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip callout-titled">
+<div id="tip-more-on-arrays" class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>More on Handling Arrays
+Tip&nbsp;3.3: More on Handling Arrays
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -876,13 +876,13 @@ NULL</code></pre>
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip callout-titled">
+<div id="tip-more-on-lists" class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>More on Handling Lists
+Tip&nbsp;3.4: More on Handling Lists
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -975,7 +975,6 @@ NULL</code></pre>
 </div>
 </div>
 </div>
-<p>You might want to check</p>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
 <div class="columns">
@@ -1006,13 +1005,13 @@ NULL</code></pre>
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip callout-titled">
+<div id="tip-more-on-df" class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>More on Handling Data Frames
+Tip&nbsp;3.5: More on Handling Data Frames
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1087,7 +1086,7 @@ NULL</code></pre>
 </section>
 </section>
 <section id="baseR-tidyverse" class="level2 page-columns page-full" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="baseR-tidyverse"><span class="header-section-number">3.3</span> Base {{&lt; fa brands r-project size=l &gt;}}, Additional Packages and tidyverse</h2>
+<h2 data-number="3.3" class="anchored" data-anchor-id="baseR-tidyverse"><span class="header-section-number">3.3</span> Base R, Additional Packages and tidyverse</h2>
 <p>R has a large ecosystem of libraries (often called packages) that extend the functionality of base R. Base R itself consists of a set of packages that are loaded by default when you start an R session. These can be checked with the <code>sessionInfo()</code> function.</p>
 
 <div class="no-row-height column-margin column-container"><div class="">
@@ -1099,22 +1098,22 @@ NULL</code></pre>
 [7] "base"     </code></pre>
 </div>
 </div>
-<p>On the Comprehensive R Archive Network (CRAN), there are <em>innumerable</em> packages available that can be installed and loaded to add specific functionalities such as enhanced data manipulation, specific data analyses (e.g., linear mixed models, structural equation modeling), or data visualization to R. The following example demonstrates how to install a package (i.e., <code>ggplot2</code> for data visualization) from CRAN, and load it into a R session.</p>
+<p>On the Comprehensive R Archive Network (CRAN), there are <em>innumerable</em> packages available that can be installed and loaded to add specific functionalities such as enhanced data manipulation, specific data analyses (e.g., linear mixed models, structural equation modeling), or data visualization to R. The following example demonstrates how to install a package (i.e., <code>ggplot2</code> for data visualization) from CRAN, and load it into an R session.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-label="1"></a><span class="fu">install.packages</span>(<span class="st">"ggplot2"</span>) </span>
 <span id="cb86-2"><a href="#cb86-2" aria-label="2"></a><span class="fu">library</span>(ggplot2) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled">
+<div id="nte-pak" class="callout callout-style-default callout-note callout-titled" style="font-size: 1em;">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Modern package manager for R
+Note&nbsp;3.1: Modern package manager for R
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>You might also want to consider using the <code>pak</code> package <span class="citation" data-cites="R-pak">(<a href="../references.html#ref-R-pak" role="doc-biblioref">Csárdi &amp; Hester, 2026</a>)</span> for installing packages. <code>pak</code> is a modern package manager and is a faster, a more efficient (e.g., regarding dependency management) and a more user-friendly (e.g., improved error handling) way to install and manage R packages than the <code>install.packages()</code> function.</p>
+<p>You might also want to consider using the <code>pak</code> package <span class="citation" data-cites="R-pak">(<a href="../references.html#ref-R-pak" role="doc-biblioref">Csárdi &amp; Hester, 2026</a>)</span> for installing packages (see also <a href="setup-a-project-environment.html#sec-package-dependency-management" class="quarto-xref"><span>Section 7.3</span></a>). <code>pak</code> is a modern package manager and is a faster, a more efficient (e.g., regarding dependency management) and a more user-friendly (e.g., improved error handling) way to install and manage R packages than the <code>install.packages()</code> function.</p>
 </div>
 </div>
 <p>For educational research, you may be interested in the following list of packages that are well established and can be used <em>without concerns</em> regarding their reliability and maintenance:</p>
@@ -1142,13 +1141,13 @@ Figure&nbsp;3.1: tidyverse package collection
 </figure>
 </div>
 <p>Within the <code>tidyverse</code> package collection, the <code>dplyr</code> package <span class="citation" data-cites="R-dplyr">(<a href="../references.html#ref-R-dplyr" role="doc-biblioref">Wickham, François, et al., 2026</a>)</span> provides a set of convenient functions for manipulating data. Together with the pipe operator <code>%&gt;%</code> from the <code>magrittr</code> package <span class="citation" data-cites="R-magrittr">(<a href="../references.html#ref-R-magrittr" role="doc-biblioref">Bache &amp; Wickham, 2026</a>)</span>, it is an extremely powerful approach to manipulate data in a clear and comprehensible way. The native<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> R pipe <code>|&gt;</code> was introduced with R <a href="https://cran.r-project.org/bin/windows/base/old/4.1.0/NEWS.R-4.1.0.html">v4.1.0</a> and since <a href="https://cran.r-project.org/bin/windows/base/old/4.3.0/NEWS.R-4.3.0.html">R 4.3.0</a>, the base pipe provides all the features from <code>magrittr</code>.</p>
-<div id="what-is-pipe-op" class="callout callout-style-default callout-tip callout-titled">
+<div id="tip-what-is-pipe-op" class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>What does the pipe operator |&gt; do?
+Tip&nbsp;3.6: What does the pipe operator |&gt; do?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1199,7 +1198,7 @@ Figure&nbsp;3.1: tidyverse package collection
 <col style="width: 7%">
 <col style="width: 7%">
 <col style="width: 10%">
-<col style="width: 7%">
+<col style="width: 9%">
 <col style="width: 7%">
 <col style="width: 9%">
 <col style="width: 9%">
@@ -1227,36 +1226,36 @@ Figure&nbsp;3.1: tidyverse package collection
 <td style="text-align: left;">X</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">2.07</td>
-<td style="text-align: right;">0.92</td>
-<td style="text-align: right;">2.05</td>
-<td style="text-align: right;">0.22</td>
-<td style="text-align: right;">5.56</td>
-<td style="text-align: right;">5.35</td>
-<td style="text-align: right;">0.58</td>
-<td style="text-align: right;">1.22</td>
-<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">1.97</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">1.99</td>
+<td style="text-align: right;">-0.19</td>
+<td style="text-align: right;">4.52</td>
+<td style="text-align: right;">4.71</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">-0.29</td>
+<td style="text-align: right;">0.10</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Y</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">3.08</td>
-<td style="text-align: right;">1.03</td>
-<td style="text-align: right;">3.02</td>
-<td style="text-align: right;">0.73</td>
-<td style="text-align: right;">5.10</td>
-<td style="text-align: right;">4.37</td>
+<td style="text-align: right;">2.89</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">2.85</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">4.71</td>
+<td style="text-align: right;">4.31</td>
+<td style="text-align: right;">-0.29</td>
 <td style="text-align: right;">-0.26</td>
-<td style="text-align: right;">-0.57</td>
-<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.09</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <p><br></p>
-<p>If you are convinced by the pipe approach, you can stop reading here and jump to the next section <a href="more-on-r-programming.html">More about R Programming</a>. If not, let us compare the pipe approach with two alternative ways to write the same code:</p>
+<p>If you are convinced by the pipe approach, you can stop reading here and jump to the next section <a href="#more-about-r">More about R Programming</a>. If not, let us compare the pipe approach with two alternative ways to write the same code:</p>
 <ul>
 <li><p>a nested approach</p></li>
 <li><p>a sequential approach</p></li>
@@ -1281,29 +1280,29 @@ Figure&nbsp;3.1: tidyverse package collection
 <span id="cb90-4"><a href="#cb90-4" aria-label="4"></a></span>
 <span id="cb90-5"><a href="#cb90-5" aria-label="5"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(ex_descr, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>This approach is readable and intuitive because it explicitly separates all processing steps. However, creating a lot of so-called intermediate objects (i.e., <code>ex_dat_sub</code>, <code>ex_descr</code>), <em>clutter</em> the workspace/environment and becomes messy and difficult to comprehend when the project grows. To avoid this, you should consider putting such code sequences into self-written (wrapper) functions (see the next section <a href="more-on-r-programming.html#function-in-r">What is a function in R?</a>).</p>
+<p>This approach is readable and intuitive because it explicitly separates all processing steps. However, creating a lot of so-called intermediate objects (i.e., <code>ex_dat_sub</code>, <code>ex_descr</code>), <em>clutter</em> the workspace/environment and becomes messy and difficult to comprehend when the project grows. To avoid this, you should consider putting such code sequences into self-written (wrapper) functions (see the next section <a href="more-on-r-programming.html#sec-function-in-r">What is a function in R?</a>).</p>
 </div>
 </div>
 </div>
 </section>
-<section id="some-questions" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="some-questions"><span class="header-section-number">3.4</span> Some Questions</h2>
-<div class="callout callout-style-default callout-note callout-titled">
+<section id="some-questions-regarding-r" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="some-questions-regarding-r"><span class="header-section-number">3.4</span> Some Questions regarding R</h2>
+<p>Is the R language a dialect of the S programming language? <select class="webex-select"><option value="blank"></option><option value="">FALSE</option><option value="answer">TRUE</option></select></p>
+<p>Is R case-sensitive? <select class="webex-select"><option value="blank"></option><option value="">FALSE</option><option value="answer">TRUE</option></select></p>
+<p>What is NOT considered a data type in R? <select class="webex-select"><option value="blank"></option><option value="">Vector</option><option value="">Matrix</option><option value="">Array</option><option value="">List</option><option value="answer">Table</option></select></p>
+<div class="callout callout-style-default callout-warning callout-empty-content callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>This is work in progress…
+<span class="screen-reader-only">Warning</span>Work in progress.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>… and needs to be completed.</p>
+
 </div>
 </div>
-<p>Is the R language a dialect of the S programming language? <select class="webex-select"><option value="blank"></option><option value="">FALSE</option><option value="answer">TRUE</option></select></p>
-<p>Is R case-sensitive? <select class="webex-select"><option value="blank"></option><option value="">FALSE</option><option value="answer">TRUE</option></select></p>
-<p>What is NOT considered a data type in R? <select class="webex-select"><option value="blank"></option><option value="">Vector</option><option value="">Matrix</option><option value="">Array</option><option value="">List</option><option value="answer">Table</option></select></p>
 <!--
 ::: {.callout-note collapse="true"}
 ## Why might factors be useful?

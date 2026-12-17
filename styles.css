@@ -19,11 +19,15 @@
     border: 1px solid black;
   }
 
-.callout.large-callout .callout-title-container {
-  font-size: 1.2em;
+/* Match the surrounding font size */
+.callout.callout-style-default > div.callout-header,
+.callout.callout-style-simple > div.callout-header,
+.callout.callout-style-default .callout-body,
+.callout.callout-style-simple .callout-body {
+  font-size: inherit;
 }
 
-.callout.large-callout .callout-body {
-  font-size: 1em;
-  padding-top: 1em;
+/* Optional: manually reduce individual callouts */
+.callout.small-callout {
+  font-size: 0.9em;
 }

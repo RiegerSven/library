@@ -305,7 +305,7 @@ div.csl-indent {
   <ul>
   <li><a href="#definition-of-reproducibility" id="toc-definition-of-reproducibility" class="nav-link active" data-scroll-target="#definition-of-reproducibility"><span class="header-section-number">1.1</span> Definition of Reproducibility</a></li>
   <li><a href="#what-threatens-computational-reproducibility" id="toc-what-threatens-computational-reproducibility" class="nav-link" data-scroll-target="#what-threatens-computational-reproducibility"><span class="header-section-number">1.2</span> What Threatens Computational Reproducibility?</a></li>
-  <li><a href="#simplified-workflow-for-data-projects" id="toc-simplified-workflow-for-data-projects" class="nav-link" data-scroll-target="#simplified-workflow-for-data-projects"><span class="header-section-number">1.3</span> Simplified Workflow for Data Projects</a></li>
+  <li><a href="#key-components-of-a-reproducible-workflow" id="toc-key-components-of-a-reproducible-workflow" class="nav-link" data-scroll-target="#key-components-of-a-reproducible-workflow"><span class="header-section-number">1.3</span> Key Components of a Reproducible Workflow</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/RiegerSven/library/edit/main/software/road-to-reproducible-projects.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/RiegerSven/library/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/RiegerSven/library/blob/main/software/road-to-reproducible-projects.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -347,21 +347,9 @@ div.csl-indent {
 <div class="no-row-height column-margin column-container"><div class="">
 <p>Retrieved from <a href="https://en.wikipedia.org/wiki/Reproducibility" class="uri">https://en.wikipedia.org/wiki/Reproducibility</a> on February 13, 2026</p>
 </div></div><p>This Wikipedia definition is on a different level of granularity as it reflects the reproducibility of scientific findings in general. The following book chapters are not about this general concept. Instead, we focus on reproducibility in a narrower sense. The committee on Reproducibility and Replicability in Science, for example, defines reproducibility as follows <span class="citation" data-cites="nationalacademiesofsciencesengineeringandmedicine2019">(<a href="../references.html#ref-nationalacademiesofsciencesengineeringandmedicine2019" role="doc-biblioref">National Academies of Sciences, Engineering, and Medicine, 2019, p. 6</a>)</span>:</p>
-<div class="large-callout callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Definition: Computational Reproducibility
-</div>
-</div>
-<div class="callout-body-container callout-body">
 <blockquote class="blockquote">
-<p>Reproducibility is obtaining consistent results using the same input data; computational steps, methods, and code; and conditions of analysis. This definition is synonymous with “computational reproducibility” […]</p>
+<p>Reproducibility is obtaining consistent results using the same input data; computational steps, methods, and code; and conditions of analysis. This definition is synonymous with <strong>“computational reproducibility”</strong> […]</p>
 </blockquote>
-</div>
-</div>
 </section>
 <section id="what-threatens-computational-reproducibility" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="what-threatens-computational-reproducibility"><span class="header-section-number">1.2</span> What Threatens Computational Reproducibility?</h2>
@@ -375,27 +363,9 @@ div.csl-indent {
 </ol>
 <p>While factors 1 to 3 largely depend on the goodwill (data availability) and integrity (adhering to good research practices) of researchers, the fourth and fifth factors can be addressed by setting up a robust workflow and using software tools that make it easier to document and share one’s work.</p>
 </section>
-<section id="simplified-workflow-for-data-projects" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="simplified-workflow-for-data-projects"><span class="header-section-number">1.3</span> Simplified Workflow for Data Projects</h2>
-<p><a href="#fig-road-v2" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> shows a general, albeit simplified and not yet reproducible, workflow for working with data. It starts with choosing an Integrated Development Environment (IDE), such as RStudio or Positron. Then, with the “help” of the IDE, you create a project environment where you can use R and/or Python for data analysis. Finally, you <em>should</em> use a publishing system (e.g., Quarto, RMarkdown, or Jupyter) to create reports, or theses.</p>
-<div class="cell" data-eval="false" data-layout-align="default">
-<div class="cell-output-display">
-<div id="road-fig-old">
-<div>
-
-</div>
-</div>
-</div>
-</div>
-<div class="cell" data-eval="false" data-layout-align="default">
-<div class="cell-output-display">
-<div id="road-fig-v2">
-<div>
-
-</div>
-</div>
-</div>
-</div>
+<section id="key-components-of-a-reproducible-workflow" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="key-components-of-a-reproducible-workflow"><span class="header-section-number">1.3</span> Key Components of a Reproducible Workflow</h2>
+<p><a href="#fig-road" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> shows the components and tools of a not yet fully reproducible research workflow. It starts with choosing an Integrated Development Environment (IDE), such as RStudio or Positron. Then, with the “help” of the IDE, you create a project environment where you can use R and/or Python for data analysis. Finally, you <em>should</em> use a publishing system (e.g., Quarto, RMarkdown, or Jupyter) to create reports, or theses.</p>
 <div class="cell" data-layout-align="default">
 <details class="code-fold">
 <summary>Code</summary>
@@ -428,15 +398,15 @@ div.csl-indent {
 <span id="cb1-27"><a href="#cb1-27" aria-label="27"></a>    PUB --&gt; REP</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="fig-road-v2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-road" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-road-v2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.1: A simplified workflow for data projects.
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-road-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: Key components and tools of a reproducible research workflow.
 </figcaption>
-<div aria-describedby="fig-road-v2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="fig-road-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
 
-<pre class="mermaid mermaid-js" data-label="fig-road-v2">---
+<pre class="mermaid mermaid-js" data-label="fig-road">---
 config:
   layout: elk
   flowchart:
