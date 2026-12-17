@@ -21,13 +21,10 @@ Retrieved from <https://en.wikipedia.org/wiki/Reproducibility> on February 13, 2
 
 This Wikipedia definition is on a different level of granularity as it reflects the reproducibility of scientific findings in general. The following book chapters are not about this general concept. Instead, we focus on reproducibility in a narrower sense. The committee on Reproducibility and Replicability in Science, for example, defines reproducibility as follows  [@nationalacademiesofsciencesengineeringandmedicine2019, p.6]:
 
-::: {.callout-tip .large-callout title="Definition: Computational Reproducibility" }
+
+> Reproducibility is obtaining consistent results using the same input data; computational steps, methods, and code; and conditions of analysis. This definition is synonymous with **“computational reproducibility”** [...] 
 
 
-> Reproducibility is obtaining consistent results using the same input data; computational steps, methods, and code; and conditions of analysis. This definition is synonymous with “computational reproducibility” [...] 
-
-
-:::
 
 ## What Threatens Computational Reproducibility?
 
@@ -42,76 +39,14 @@ The main factors that threaten computational reproducibility are:
 
 While factors 1 to 3 largely depend on the goodwill (data availability) and integrity (adhering to good research practices) of researchers, the fourth and fifth factors can be addressed by setting up a robust workflow and using software tools that make it easier to document and share one's work.
 
-## Simplified Workflow for Data Projects
+## Key Components of a Reproducible Workflow
 
-@fig-road-v2 shows a general, albeit simplified and not yet reproducible, workflow for working with data. It starts with choosing an Integrated Development Environment (IDE), such as RStudio or Positron. Then, with the "help" of the IDE, you create a project environment where you can use R and/or Python for data analysis. Finally, you *should* use a publishing system (e.g., Quarto, RMarkdown, or Jupyter) to create reports, or theses.
-
-
-```{mermaid}
-%%| label: road-fig-old
-%%| echo: false
-%%| eval: false
-flowchart TB
-    IDE["Choose an IDE"] --> RStudio["RStudio"]
-    IDE --> Positron["Positron"]
-    RStudio & Positron --> P
-    P["Create a Project<br>Environment"] --> PL["Use R and/or Python"]
-    PL --> PS["Publishing System<br>(Quarto)"]
-    PS --> Reports & Thesis & ...
-```
+@fig-road shows the components and tools of a not yet fully reproducible research workflow. It starts with choosing an Integrated Development Environment (IDE), such as RStudio or Positron. Then, with the "help" of the IDE, you create a project environment where you can use R and/or Python for data analysis. Finally, you *should* use a publishing system (e.g., Quarto, RMarkdown, or Jupyter) to create reports, or theses.
 
 
 ```{mermaid}
-%%| label: road-fig-v2
-%%| echo: false
-%%| eval: false
-flowchart TB
-    subgraph IDE[" "]
-    direction TB
-    OPT --> RStudio
-    OPT --> Positron
-    OPT --> PyCharm
-    OPT --> VSCode
-    OPT --> OIDE["..."]
-    end
-
-    subgraph CENV[" "]
-    direction TB
-    ENV --> R
-    ENV --> Python
-    R --> renv 
-    R --> targets
-    R --> pak
-    R --> RP["..."]
-    Python --> venv
-    Python --> uv
-    Python --> redun
-    Python --> PR["..."]
-    end
-
-    subgraph CDOC[" "]
-    direction TB
-    PS --> RMarkdown
-    PS --> Jupyter
-    PS --> Quarto
-
-    RMarkdown --> Reports 
-    Jupyter --> Reports         
-    Quarto --> Reports 
-
-    end 
-
-    IDE --> CENV
-    CENV --> CDOC
-
-OPT["IDEs"]
-ENV["Setup Project Environment"]
-PS["Publishing System"] 
-```
-
-```{mermaid}
-%%| label: fig-road-v2
-%%| fig-cap: "A simplified workflow for data projects."
+%%| label: fig-road
+%%| fig-cap: "Key components and tools of a reproducible research workflow."
 %%| echo: true
 %%| code-fold: true
 ---
