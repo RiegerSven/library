@@ -235,7 +235,7 @@ The basic data types in R are depicted in @tbl-data-type-R.
 |                   |                   cell value              |                       |
 +-------------------+-------------------------------------------+-----------------------+
 
-: Basic data types in {{< fa brands r-project size=l >}} {#tbl-data-type-R}
+: Basic data types in R {#tbl-data-type-R}
 
 [^1]: "In mathematics, a complex number is an element of a number system that extends the real numbers with a specific element denoted i, called the imaginary unit and satisfying the equation $i^2 = -1$; every complex number can be expressed in the form $a+bi$, where a and b are real numbers." ([wikipedia](<https://en.wikipedia.org/wiki/Complex_number>))
 
@@ -310,7 +310,7 @@ vec
 ::::
 
 
-::: {.callout-tip collapse="true" appearance="simple" title="More on Handling Vectors"}
+::: {#tip-more-on-vectors .callout-tip collapse="true" appearance="simple" title="More on Handling Vectors"}
 
 Create a vector with the `c()` function
 
@@ -405,7 +405,7 @@ matrix(
 
 ::::
 
-::: {.callout-tip collapse="true" appearance="simple" title="More on Handling Matrices"}
+::: {#tip-more-on-matrices .callout-tip collapse="true" appearance="simple" title="More on Handling Matrices"}
 
 The `matrix()` function creates a matrix from the given set of values
 
@@ -466,7 +466,7 @@ arr
 ::::
 
 
-::: {.callout-tip collapse="true" appearance="simple" title="More on Handling Arrays"}
+::: {#tip-more-on-arrays .callout-tip collapse="true" appearance="simple" title="More on Handling Arrays"}
 
 Create an array with the array function (here 3×4 matrix):
 
@@ -549,7 +549,7 @@ list("hi", 2, NULL)
 
 ::::
 
-::: {.callout-tip collapse="true" appearance="simple" title="More on Handling Lists"}
+::: {#tip-more-on-lists .callout-tip collapse="true" appearance="simple" title="More on Handling Lists"}
 
 Create lists (with different elements, i.e., numbers and letters) with the `list()` function
 
@@ -614,7 +614,7 @@ length(unlist(l4))
 
 :::
 
-You might want to check 
+
 
 #### Data frames
 
@@ -655,7 +655,7 @@ data.frame(
 
 ::::
 
-::: {.callout-tip collapse="true" appearance="simple" title="More on Handling Data Frames"}
+::: {#tip-more-on-df .callout-tip collapse="true" appearance="simple" title="More on Handling Data Frames"}
 
 ```{r}
 #| label: demo-df-0
@@ -729,7 +729,7 @@ str(ex_df)
 
 
 
-## Base {{< fa brands r-project size=l >}}, Additional Packages and tidyverse {#baseR-tidyverse}
+## Base R, Additional Packages and tidyverse {#baseR-tidyverse}
 
 R has a large ecosystem of libraries (often called packages) that extend the functionality of base R. Base R itself consists of a set of packages that are loaded by default when you start an R session. These can be checked with the `sessionInfo()` function.
 
@@ -746,7 +746,7 @@ sessionInfo()$basePkgs
 
 ```
 
-On the Comprehensive R Archive Network (CRAN), there are *innumerable* packages available that can be installed and loaded to add specific functionalities such as enhanced data manipulation, specific data analyses (e.g., linear mixed models, structural equation modeling), or data visualization to R. The following example demonstrates how to install a package (i.e., `ggplot2` for data visualization) from CRAN, and load it into a R session.
+On the Comprehensive R Archive Network (CRAN), there are *innumerable* packages available that can be installed and loaded to add specific functionalities such as enhanced data manipulation, specific data analyses (e.g., linear mixed models, structural equation modeling), or data visualization to R. The following example demonstrates how to install a package (i.e., `ggplot2` for data visualization) from CRAN, and load it into an R session.
 
 ```{r}
 #| label: install-load
@@ -757,9 +757,9 @@ library(ggplot2)
 
 ```
 
-::: {.callout-note title="Modern package manager for R"}
+::: {#nte-pak .callout-note title="Modern package manager for R" style="font-size: 1em;"}
 
-You might also want to consider using the `pak` package [@R-pak] for installing packages. `pak` is a modern package manager and is a faster, a more efficient (e.g., regarding dependency management) and a more user-friendly (e.g., improved error handling) way to install and manage R packages than the `install.packages()` function.
+You might also want to consider using the `pak` package [@R-pak] for installing packages (see also @sec-package-dependency-management). `pak` is a modern package manager and is a faster, a more efficient (e.g., regarding dependency management) and a more user-friendly (e.g., improved error handling) way to install and manage R packages than the `install.packages()` function.
 
 :::
 
@@ -788,7 +788,7 @@ See <https://www.tidyverse.org/>
 
 Within the `tidyverse` package collection, the `dplyr` package [@R-dplyr] provides a set of convenient functions for manipulating data. Together with the pipe operator `%>%` from the `magrittr` package [@R-magrittr], it is an extremely powerful approach to manipulate data in a clear and comprehensible way. The native^[for the initial difference between `|>` and `%>%` see <https://ivelasq.rbind.io/blog/understanding-the-r-pipe/>] R pipe `|>` was introduced with R [v4.1.0](https://cran.r-project.org/bin/windows/base/old/4.1.0/NEWS.R-4.1.0.html) and since [R 4.3.0](https://cran.r-project.org/bin/windows/base/old/4.3.0/NEWS.R-4.3.0.html), the base pipe provides all the features from `magrittr`.
 
-::: {#what-is-pipe-op .callout-tip collapse="true" title="What does the pipe operator |> do?"}
+::: {#tip-what-is-pipe-op .callout-tip collapse="true" title="What does the pipe operator |> do?"}
 
 [The tidyverse style guide](https://style.tidyverse.org/) suggests using the pipe operator *"to emphasize a sequence of actions"*. The pipe operator can be understood as *"take the object and then"* pass it to the next function. To illustrate the idea behind the pipe operator, we will use the following example dataset (`ex_dat`) which contains two numeric variables (`X` and `Y`).
 
@@ -870,20 +870,16 @@ ex_descr <- psych::describe(ex_dat_sub,
 knitr::kable(ex_descr, digits = 2)
 ```
 
-This approach is readable and intuitive because it explicitly separates all processing steps. However, creating a lot of so-called intermediate objects (i.e., `ex_dat_sub`, `ex_descr`), *clutter* the workspace/environment and becomes messy and difficult to comprehend when the project grows. To avoid this, you should consider putting such code sequences into self-written (wrapper) functions (see the next section [What is a function in R?](#function-in-r)).
+This approach is readable and intuitive because it explicitly separates all processing steps. However, creating a lot of so-called intermediate objects (i.e., `ex_dat_sub`, `ex_descr`), *clutter* the workspace/environment and becomes messy and difficult to comprehend when the project grows. To avoid this, you should consider putting such code sequences into self-written (wrapper) functions (see the next section [What is a function in R?](#sec-function-in-r)).
 
 :::
 
 
 
 
-## Some Questions
+## Some Questions regarding R
 
-::: {.callout-note title="This is work in progress..."}
 
-... and needs to be completed.
-
-:::
 
 ```{r}
 #| label: r-q-1
@@ -926,6 +922,9 @@ What is NOT considered a data type in R? `r r_intro_q3`
 ```
 
 
+::: {.callout-warning title="Work in progress."}
+
+:::
 
 <!--
 ::: {.callout-note collapse="true"}
